@@ -223,3 +223,16 @@ body{background:#080706;color:#fff8f1}
 .shop-notice{margin-top:24px;padding:17px 20px;border:1px solid #754021;background:#1a100b;color:#d5b9aa;font-size:11px;line-height:1.8}
 .shop-notice strong{color:#ff8b50}
 @media(max-width:760px){.shop-grid{grid-template-columns:1fr}.shop-card{min-height:300px}}
+
+/* SHOP CATEGORY DETAIL PAGES */
+.shop-go{display:block;text-align:center;text-decoration:none;margin-top:0;padding:13px;border:1px solid #b44a26;background:linear-gradient(90deg,#8c1c0b,#c43c18);color:#fff!important;font-size:10px;font-weight:950;letter-spacing:1.8px;transition:.2s}
+.shop-go:hover{filter:brightness(1.2);transform:translateY(-2px)}
+.back-shop{display:inline-block;margin-bottom:22px;color:#ff9a6a;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:1.5px}
+.detail-store{max-width:900px;margin:0 auto}
+.detail-store-card{max-width:650px;margin:0 auto;padding:42px 32px;text-align:center;background:linear-gradient(145deg,#21140f,#100c0a);border:1px solid #754021;box-shadow:0 20px 55px #0008}
+.detail-store-icon{width:76px;height:76px;display:grid;place-items:center;margin:0 auto 22px;border:1px solid #a94a25;background:#211009;color:#ff9a6a;font-size:38px}
+.detail-store-card h2{margin:10px 0;font-family:var(--display);font-size:clamp(32px,6vw,52px);color:#fff}
+.detail-store-card p{max-width:470px;margin:0 auto 25px;color:#c5b2a8;font-size:13px;line-height:1.9}
+.detail-coming{padding:18px;border:1px solid #493027;background:#160e0a;color:#e2c8b9;font-size:12px;line-height:1.8}
+.detail-status{margin-top:18px;color:#ff9a6a;font-size:10px;font-weight:950;letter-spacing:2px}
+@media(max-width:600px){.detail-store-card{padding:32px 20px}}
