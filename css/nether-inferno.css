@@ -387,3 +387,26 @@ img{max-width:100%}
 .key-prime:hover{border-color:#39df72}.key-premium:hover{border-color:#42dcf4}.key-legendary:hover{border-color:#ff4b55}.key-falcon:hover{border-color:#bd78ff}
 @media(max-width:900px){.key-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.key-grid{grid-template-columns:minmax(0,1fr)}.key-card{min-height:0;padding:27px 18px}.key-card .rank-price{font-size:26px}}
+
+/* V15 — Falcon Coin packages, colour-coded tiers; shares Key Store layout */
+.coin-store{max-width:1120px;margin:0 auto}
+.coin-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.coin-card{min-height:245px;padding:27px 16px}
+.coin-card:before{background:var(--coin-color)}
+.coin-card .rank-card-mark{border-color:var(--coin-border);background:var(--coin-bg);color:var(--coin-color)}
+.coin-card .rank-card-kicker{color:var(--coin-color)}
+.coin-card h3{margin:8px 0 7px}
+.coin-amount{margin:0 0 9px;color:#fff3e9;font-size:clamp(14px,1.5vw,18px);font-weight:900;letter-spacing:.3px}
+.coin-card .rank-price{color:var(--coin-color);font-size:clamp(22px,2vw,27px);white-space:nowrap}
+.coin-card .rank-price-note{color:#c0b0a8}
+.coin-wallet{--coin-color:#49df83;--coin-border:#258d4a;--coin-bg:#0d2818;border-color:#258d4a}
+.coin-vein{--coin-color:#42dcf4;--coin-border:#238da0;--coin-bg:#0b252c;border-color:#238da0}
+.coin-bundle{--coin-color:#bd86ff;--coin-border:#7543a8;--coin-bg:#21132f;border-color:#7543a8}
+.coin-mega{--coin-color:#ffc45c;--coin-border:#a87525;--coin-bg:#30200b;border-color:#a87525}
+.coin-wallet:before{background:linear-gradient(90deg,#16843e,#49df83,#a0ffc0)}
+.coin-vein:before{background:linear-gradient(90deg,#168da0,#42dcf4,#a0f5ff)}
+.coin-bundle:before{background:linear-gradient(90deg,#7133a8,#bd86ff,#e0baff)}
+.coin-mega:before{background:linear-gradient(90deg,#9a6416,#ffc45c,#fff0a8)}
+.coin-wallet:hover{border-color:#49df83}.coin-vein:hover{border-color:#42dcf4}.coin-bundle:hover{border-color:#bd86ff}.coin-mega:hover{border-color:#ffc45c}
+@media(max-width:900px){.coin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.coin-grid{grid-template-columns:minmax(0,1fr)}.coin-card{min-height:0;padding:27px 18px}.coin-card .rank-price{font-size:26px}.coin-amount{font-size:17px}}
