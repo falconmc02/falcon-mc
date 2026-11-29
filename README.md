@@ -49,3 +49,7 @@ Replaced the old hero image (which contained stray baked-in lettering) with clea
 
 ## V8 — Full-screen Nether background
 The homepage now uses the supplied Nether castle artwork as a full-bleed background across the hero instead of a separate right-side image panel. Dark gradients preserve text readability on desktop and mobile.
+
+
+## News & Updates page
+Added `news.html` and linked it from site navigation and the homepage. Starter cards are clearly marked Upcoming/Coming Soon and do not claim unconfirmed event dates or changes. Update the copy when official announcements are ready.

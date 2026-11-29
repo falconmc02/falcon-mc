@@ -1,9 +1,10 @@
 window.FALCON = {
   javaHost: "in1.softhost.in",
-  javaPort: null,       // Set the actual Java port from Softhost if custom.
+  javaPort: 25568,
   bedrockHost: "in1.softhost.in",
-  bedrockPort: null,    // Set the Geyser UDP port from Softhost before advertising Bedrock.
+  bedrockPort: 25568,
   maxPlayers: 50,
   discordInvite: "",
-  statusApi: "https://api.mcstatus.io/v2/status/java/"
+  javaStatusApi: "https://api.mcstatus.io/v2/status/java/",
+  bedrockStatusApi: "https://api.mcstatus.io/v2/status/bedrock/"
 };
