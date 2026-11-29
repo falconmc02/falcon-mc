@@ -41,3 +41,11 @@ A new orange, lava and crimson visual theme is loaded through `css/nether-infern
 
 ## Staff page update
 The Staff page now has separate Founder/Owner, Admin Team, and Moderator Team sections. Admin and Moderator cards are marked as open placeholders until real staff names are provided.
+
+
+## V7 homepage refinement
+Replaced the old hero image (which contained stray baked-in lettering) with clean Nether fortress artwork. Refined desktop and mobile hero spacing so the headline and artwork no longer overlap.
+
+
+## V8 — Full-screen Nether background
+The homepage now uses the supplied Nether castle artwork as a full-bleed background across the hero instead of a separate right-side image panel. Dark gradients preserve text readability on desktop and mobile.

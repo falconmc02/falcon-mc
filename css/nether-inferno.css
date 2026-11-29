@@ -73,3 +73,123 @@ body{background:#080706;color:#fff8f1}
 .role-vacant:after{content:"";position:absolute;inset:auto -30px -55px auto;width:130px;height:130px;border-radius:50%;background:#ff4a1e20;filter:blur(22px);pointer-events:none}
 .role-status{display:inline-block;margin-top:8px;padding:6px 9px;border:1px solid #8d3b20;background:#211009;color:#ff9a6a;font-size:7px;font-weight:900;letter-spacing:1.5px}
 @media(max-width:640px){.staff-role-section{margin-top:42px;padding-top:25px}}
+
+/* V7 HOME HERO REFINEMENT */
+.hero{
+  max-width:1400px;
+  min-height:690px;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(22px,4vw,58px);
+  padding:70px 5% 68px;
+}
+.hero-copy{max-width:560px;padding:25px 0;z-index:3}
+.hero h1{font-size:clamp(72px,8.1vw,116px);line-height:.82;letter-spacing:-1px;margin:30px 0 24px}
+.hero-copy>p{max-width:450px;font-size:13px;line-height:1.95;color:#d1c0b6}
+.hero-art{
+  min-height:0;
+  height:clamp(350px,39vw,520px);
+  width:100%;
+  border:1px solid #8d3b20;
+  border-radius:5px;
+  overflow:hidden;
+  background:#100805;
+  box-shadow:0 24px 70px #000a,0 0 42px #ff4a1e20;
+  isolation:isolate;
+}
+.hero-art:before{
+  content:"";
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,#08070655,transparent 30%),linear-gradient(0deg,#08070655,transparent 28%);
+  filter:none;
+}
+.hero-art>img:first-child{
+  width:100%;height:100%;max-width:none;max-height:none;
+  object-fit:cover;object-position:57% center;
+  mask-image:none;filter:none;
+  transition:transform 8s ease;
+}
+.hero-art:hover>img:first-child{transform:scale(1.035)}
+.hero-logo{
+  z-index:2;width:82px;height:82px;right:18px;bottom:18px;
+  border:1px solid #b95a31;background:#090706;
+  box-shadow:0 8px 28px #000b,0 0 18px #ff4a1e40;
+}
+.hero:after{opacity:.12}
+@media(min-width:1200px){.hero{padding-left:6%;padding-right:6%}}
+@media(max-width:850px) and (min-width:641px){
+ .hero{grid-template-columns:1fr 1fr;gap:20px;min-height:560px;padding-top:48px;padding-bottom:48px}
+ .hero h1{font-size:clamp(60px,8vw,78px)}
+ .hero-art{height:360px}
+}
+@media(max-width:640px){
+ .hero{grid-template-columns:1fr;gap:22px;padding:24px 6% 38px;min-height:0}
+ .hero-art{grid-row:1;height:auto;min-height:0;aspect-ratio:16/10;margin:0;border-radius:4px}
+ .hero-art>img:first-child{width:100%;height:100%;object-fit:cover;object-position:58% center}
+ .hero-copy{grid-row:2;padding:8px 0 0;max-width:none}
+ .hero h1{font-size:clamp(62px,17vw,82px);margin:20px 0 17px;line-height:.83}
+ .hero-copy>p{font-size:11px;line-height:1.85}
+ .hero-logo{width:62px;height:62px;right:10px;bottom:10px}
+ .actions{gap:9px}
+ .actions .btn{padding:13px 14px;font-size:8px}
+}
+
+/* V8 — FULL-BLEED NETHER BACKGROUND (user supplied artwork) */
+.hero{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:min(780px, calc(100vh - 78px));
+  max-width:none;
+  width:100%;
+  padding:clamp(64px,10vh,120px) clamp(24px,8vw,128px);
+  overflow:hidden;
+  isolation:isolate;
+  background-image:
+    linear-gradient(90deg,rgba(5,4,4,.94) 0%,rgba(8,4,4,.78) 37%,rgba(9,3,3,.34) 68%,rgba(8,3,3,.18) 100%),
+    linear-gradient(0deg,rgba(5,4,4,.78) 0%,transparent 36%,rgba(5,4,4,.18) 100%),
+    url("../assets/nether-full-background.webp");
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
+.hero:before{
+  content:"";
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 78% 50%,transparent 0%,rgba(5,3,3,.10) 48%,rgba(5,3,3,.48) 100%);
+}
+.hero:after{
+  content:"";
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  opacity:.14;
+  background:linear-gradient(115deg,transparent 0 48%,#ff5a1b35 48.2%,transparent 48.7%);
+  mix-blend-mode:screen;
+}
+.hero-copy{
+  position:relative;
+  z-index:2;
+  width:min(620px,100%);
+  max-width:620px;
+  padding:0;
+  text-shadow:0 2px 20px #000b;
+}
+.hero h1{font-size:clamp(68px,8.5vw,122px);line-height:.84;max-width:650px}
+.hero-copy>p{max-width:500px;color:#f1ded3;font-size:14px;line-height:1.9}
+.hero .eyebrow{backdrop-filter:blur(8px);background:#160905b8}
+.hero .actions{position:relative;z-index:3}
+.hero-logo{display:none!important}
+.hero-art{display:none!important}
+@media(max-width:640px){
+ .hero{
+   min-height:calc(100svh - 65px);
+   padding:72px 7% 58px;
+   background-position:61% center;
+   background-image:
+     linear-gradient(90deg,rgba(5,4,4,.78),rgba(5,4,4,.36)),
+     linear-gradient(0deg,rgba(5,4,4,.82),transparent 70%),
+     url("../assets/nether-full-background.webp");
+ }
+ .hero-copy{width:100%;max-width:100%}
+ .hero h1{font-size:clamp(62px,16vw,88px);line-height:.86}
+ .hero-copy>p{font-size:12px;line-height:1.8}
+}
