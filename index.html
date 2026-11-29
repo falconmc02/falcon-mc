@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090c">
+  <meta name="description" content="Join Falcon MC, a premium-only Minecraft Lifesteal SMP for Java and Bedrock players. Survive, fight and conquer.">
+  <meta name="keywords" content="Falcon MC, Lifesteal SMP, Minecraft Java Bedrock, Minecraft SMP">
+  <meta property="og:title" content="Falcon MC | Lifesteal SMP">
+  <meta property="og:description" content="Survive. Fight. Conquer. Join Falcon MC.">
+  <meta property="og:type" content="website">
+  <title>Falcon MC | Lifesteal SMP</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/server-status.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Falcon MC home">
+      <img src="assets/logo.png" alt="Falcon MC logo" onerror="this.style.display='none'">
+      <span>FALCON<span class="red"> MC</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#how-to-join">How to Join</a>
+      <a href="#rules">Rules</a><a href="#faq">FAQ</a>
+      <a class="nav-discord" data-discord href="https://discord.gg/ZDAVNEVry4" target="_blank" rel="noopener">Discord ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="pulse"></span> THE LIFESTEAL EXPERIENCE</div>
+        <h1>WELCOME TO<br><span>FALCON MC</span></h1>
+        <p class="tagline">SURVIVE. FIGHT. CONQUER.</p>
+        <p class="hero-copy">Every heart matters. Every battle has a price. Build your legacy in a world where survival is everything.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#how-to-join">JOIN THE SERVER <span>→</span></a>
+          <a class="btn btn-outline" data-discord href="https://discord.gg/ZDAVNEVry4" target="_blank" rel="noopener">JOIN DISCORD ↗</a>
+        </div>
+        <div class="hero-meta"><span>JAVA + BEDROCK</span><i></i><span>PREMIUM ONLY</span><i></i><span>50 PLAYER SLOTS</span></div>
+      </div>
+      <div class="hero-mark" aria-hidden="true"><div class="mark-ring"></div><div class="mark-text">F<span>MC</span></div><div class="mark-caption">LIFESTEAL SMP</div></div>
+      <a class="scroll-cue" href="#status">SCROLL TO EXPLORE <span>↓</span></a>
+    </section>
+
+    <section class="status-wrap section" id="status">
+      <div class="status-card">
+        <div class="status-heading"><span class="status-dot" id="statusDot"></span><div><small>SERVER STATUS</small><strong id="statusText">Checking status...</strong></div></div>
+        <div class="status-stat"><strong id="playerCount">--<span>/ 50</span></strong><small>PLAYERS ONLINE</small></div>
+        <div class="status-address"><small>JAVA SERVER ADDRESS</small><div><code id="serverAddress">in1.softhost.in</code><button class="copy-btn" data-copy="in1.softhost.in" aria-label="Copy server address">COPY</button></div></div>
+      </div>
+      <p class="status-note" id="statusNote">Live status is checked automatically. If the status cannot be reached, try joining directly.</p>
+    </section>
+
+    <section class="section content-section" id="about">
+      <div class="section-label">01 / ABOUT THE SERVER</div>
+      <div class="section-heading"><h2>MORE THAN<br><span>JUST SURVIVAL.</span></h2><p>Welcome to Falcon MC — where alliances are made, rivals are born, and every heart tells a story.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon">♥</div><h3>LIFESTEAL</h3><p>Defeat opponents and make every fight count. Protect your hearts and watch your back.</p></article>
+        <article class="feature-card"><div class="feature-icon">⚔</div><h3>INTENSE PVP</h3><p>Prepare your gear, master your strategy and prove yourself in the arena.</p></article>
+        <article class="feature-card"><div class="feature-icon">♟</div><h3>YOUR LEGACY</h3><p>Build, explore, team up and create your own story in the Falcon MC world.</p></article>
+      </div>
+    </section>
+
+    <section class="join-section section" id="how-to-join">
+      <div class="section-label">02 / ENTER THE WORLD</div>
+      <div class="join-panel">
+        <div><h2>YOUR ADVENTURE<br><span>STARTS HERE.</span></h2><p>Join the community and get ready to fight for every heart.</p></div>
+        <div class="join-details">
+          <div class="join-row"><div><small>JAVA EDITION</small><strong>in1.softhost.in</strong></div><button class="copy-btn" data-copy="in1.softhost.in">COPY IP</button></div>
+          <div class="join-row"><div><small>BEDROCK EDITION</small><strong>Address / port to be confirmed</strong></div><span class="soon-tag">DETAILS SOON</span></div>
+          <div class="join-row"><div><small>ACCESS</small><strong>Premium Minecraft account required</strong></div><span class="access-tag">PREMIUM</span></div>
+        </div>
+      </div>
+      <div class="join-steps">
+        <div><b>01</b><span>Open Minecraft</span><small>Use a supported version.</small></div>
+        <div><b>02</b><span>Add Server</span><small>Enter the Java server address.</small></div>
+        <div><b>03</b><span>Join Falcon MC</span><small>Survive, fight and conquer.</small></div>
+      </div>
+    </section>
+
+    <section class="section content-section" id="rules">
+      <div class="section-label">03 / PLAY FAIR</div>
+      <div class="section-heading"><h2>THE RULES<br><span>OF THE FLOCK.</span></h2><p>Keep Falcon MC fun and fair for everyone. Staff may take action against rule violations.</p></div>
+      <div class="rules-grid">
+        <div class="rule"><b>01</b><div><h3>NO HACKING</h3><p>Hacked clients, cheats and unfair advantages are not allowed.</p></div></div>
+        <div class="rule"><b>02</b><div><h3>NO EXPLOITS</h3><p>No duping, abusing bugs or intentionally exploiting glitches.</p></div></div>
+        <div class="rule"><b>03</b><div><h3>RESPECT PLAYERS</h3><p>Harassment, threats and hateful behaviour are not acceptable.</p></div></div>
+        <div class="rule"><b>04</b><div><h3>NO LAG MACHINES</h3><p>Do not intentionally crash or severely lag the server.</p></div></div>
+        <div class="rule"><b>05</b><div><h3>FOLLOW STAFF</h3><p>Listen to staff instructions and use support channels for disputes.</p></div></div>
+        <div class="rule"><b>06</b><div><h3>PLAY FAIR</h3><p>Do not use x-ray, unauthorized mods or other unfair methods.</p></div></div>
+      </div>
+    </section>
+
+    <section class="community-section section">
+      <div class="community-box"><div class="section-label">04 / BE PART OF THE COMMUNITY</div><h2>THE FLOCK IS<br><span>WAITING FOR YOU.</span></h2><p>Get announcements, connect with players and find out what's happening on Falcon MC.</p><a class="btn btn-primary" data-discord href="https://discord.gg/ZDAVNEVry4" target="_blank" rel="noopener">JOIN OUR DISCORD ↗</a></div>
+    </section>
+
+    <section class="section content-section" id="faq">
+      <div class="section-label">05 / NEED TO KNOW?</div><div class="section-heading"><h2>FREQUENTLY<br><span>ASKED QUESTIONS.</span></h2></div>
+      <div class="faq-list">
+        <details><summary>Is Falcon MC Java or Bedrock?</summary><p>Falcon MC is planned for Java and Bedrock players. Bedrock connection address and port will be published once confirmed.</p></details>
+        <details><summary>Are cracked accounts allowed?</summary><p>No. Falcon MC is premium-only. You need an official Minecraft account to play.</p></details>
+        <details><summary>What is the server version?</summary><p>Falcon MC targets the latest supported Minecraft version. Check the Discord for the exact version before joining.</p></details>
+        <details><summary>How many players can join?</summary><p>The planned server capacity is 50 players. The live player count appears above when the status service responds.</p></details>
+        <details><summary>Where can I get help?</summary><p>Join our Discord server and contact the staff team through the available support channels.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#home"><img src="assets/logo.png" alt="" onerror="this.style.display='none'"><span>FALCON<span class="red"> MC</span></span></a>
+    <p>SURVIVE. FIGHT. CONQUER.</p>
+    <div class="footer-links"><a href="#rules">Rules</a><a href="#faq">FAQ</a><a data-discord href="https://discord.gg/ZDAVNEVry4" target="_blank" rel="noopener">Discord ↗</a></div>
+    <small>© <span id="year"></span> Falcon MC. Not affiliated with Mojang or Microsoft.</small>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
