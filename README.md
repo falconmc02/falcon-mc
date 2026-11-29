@@ -53,3 +53,11 @@ The homepage now uses the supplied Nether castle artwork as a full-bleed backgro
 
 ## News & Updates page
 Added `news.html` and linked it from site navigation and the homepage. Starter cards are clearly marked Upcoming/Coming Soon and do not claim unconfirmed event dates or changes. Update the copy when official announcements are ready.
+
+
+## Cart and payment setup (owner action required)
+- The product pages now have Add to Cart buttons and a shared cart saved in the visitor's browser.
+- `js/config.js` contains intentionally blank `upiId`, `paymentQrImage`, and `orderFormEndpoint` settings. Fill these only when ready.
+- `paymentQrImage` should be a path such as `assets/falcon-upi-qr.png` after adding your QR image to the assets folder.
+- GitHub Pages is static hosting and cannot securely email orders by itself. Set up a trusted form endpoint/service that accepts JSON and sends notifications to the owners, then put its endpoint URL in `orderFormEndpoint`. Until that is configured, the checkout clearly tells players that orders cannot be sent.
+- Verify every UPI transaction in the receiving bank/UPI app before manually delivering ranks, keys or coins. Never ask players for UPI PINs or OTPs.

@@ -14,7 +14,7 @@
 <a class="brand" href="index.html"><img src="assets/falcon-mark.jpg" alt="Falcon MC logo"><span><span class="brandname">FALCON <span>MC</span></span><small>LIFESTEAL NETWORK</small></span></a>
 <button class="hamb" id="hamb" aria-label="Open navigation">☰</button>
 <nav class="nav" id="nav">
-<a href="index.html">HOME</a><a href="lifesteal.html">LIFESTEAL</a><a href="join.html">HOW TO JOIN</a><a href="leaderboard.html">LEADERBOARD</a><a href="shop.html" class="active">SHOP</a><a href="news.html">NEWS</a><a href="rules.html">RULES</a><a href="staff.html">STAFF</a><a class="nav-cta" href="join.html">PLAY NOW ↗</a>
+<a href="index.html">HOME</a><a href="lifesteal.html">LIFESTEAL</a><a href="join.html">HOW TO JOIN</a><a href="leaderboard.html">LEADERBOARD</a><a href="shop.html" class="active">SHOP</a><a href="news.html">NEWS</a><a href="rules.html">RULES</a><a href="staff.html">STAFF</a><a href="cart.html">CART <span class="cart-count" data-cart-count>0</span></a><a class="nav-cta" href="join.html">PLAY NOW ↗</a>
 </nav></header>
 <main>
 <section class="page-hero"><span class="kicker">CHOOSE YOUR STATUS</span><h1 class="page-title">RANK SHOP</h1><p>FALCON MC OFFICIAL STORE</p></section>
@@ -33,7 +33,7 @@
       <h3>Prime</h3>
       <div class="rank-price">₹49/m</div>
       <div class="rank-price-note">Listed rank price</div>
-    </article>
+    <button class="shop-go add-cart-btn" type="button" data-add-cart data-product="Prime" data-price="49" data-period="month">ADD TO CART +</button></article>
 <article class="rank-card">
       
       <div class="rank-card-mark">♛</div>
@@ -41,51 +41,51 @@
       <h3>Premium</h3>
       <div class="rank-price">₹69/m</div>
       <div class="rank-price-note">Listed rank price</div>
-    </article>
+    <button class="shop-go add-cart-btn" type="button" data-add-cart data-product="Premium" data-price="69" data-period="month">ADD TO CART +</button></article>
 <article class="rank-card">
       
       <div class="rank-card-mark">♛</div>
       <span class="rank-card-kicker">FALCON MC RANK</span>
       <h3>VIP</h3>
-      <div class="rank-price">₹99/m</div>
+      <div class="rank-price">₹99</div>
       <div class="rank-price-note">Listed rank price</div>
-    </article>
+    <button class="shop-go add-cart-btn" type="button" data-add-cart data-product="VIP" data-price="99" data-period="once">ADD TO CART +</button></article>
 <article class="rank-card">
       
       <div class="rank-card-mark">♛</div>
       <span class="rank-card-kicker">FALCON MC RANK</span>
       <h3>VIP+</h3>
-      <div class="rank-price">₹119/m</div>
+      <div class="rank-price">₹119</div>
       <div class="rank-price-note">Listed rank price</div>
-    </article>
+    <button class="shop-go add-cart-btn" type="button" data-add-cart data-product="VIP+" data-price="119" data-period="once">ADD TO CART +</button></article>
 <article class="rank-card">
       
       <div class="rank-card-mark">♛</div>
       <span class="rank-card-kicker">FALCON MC RANK</span>
       <h3>Legendary</h3>
-      <div class="rank-price">₹179/m</div>
+      <div class="rank-price">₹179</div>
       <div class="rank-price-note">Listed rank price</div>
-    </article>
+    <button class="shop-go add-cart-btn" type="button" data-add-cart data-product="Legendary" data-price="179" data-period="once">ADD TO CART +</button></article>
 <article class="rank-card">
       
       <div class="rank-card-mark">♛</div>
       <span class="rank-card-kicker">FALCON MC RANK</span>
       <h3>Mistic</h3>
-      <div class="rank-price">₹199/m</div>
+      <div class="rank-price">₹199</div>
       <div class="rank-price-note">Listed rank price</div>
-    </article>
+    <button class="shop-go add-cart-btn" type="button" data-add-cart data-product="Mistic" data-price="199" data-period="once">ADD TO CART +</button></article>
 <article class="rank-card rank-card-top">
       <span class="rank-top-badge">TOP TIER</span>
       <div class="rank-card-mark">♛</div>
       <span class="rank-card-kicker">FALCON MC RANK</span>
       <h3>Falcon</h3>
-      <div class="rank-price">₹249/m</div>
+      <div class="rank-price">₹249</div>
       <div class="rank-price-note">Listed rank price</div>
-    </article>
+    <button class="shop-go add-cart-btn" type="button" data-add-cart data-product="Falcon" data-price="249" data-period="once">ADD TO CART +</button></article>
 </div>
-<p class="rank-store-note">Rank prices are displayed as provided. Purchase links, payment details and rank benefits have not been configured yet.</p>
+<p class="rank-store-note">Add your chosen rank to cart. Monthly ranks are billed for one month per purchase.</p>
 </section>
 </main>
 <footer class="footer"><a class="brand" href="index.html"><img src="assets/falcon-mark.jpg" alt=""><span><span class="brandname">FALCON <span>MC</span></span><small>LIFESTEAL NETWORK</small></span></a><p>Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Microsoft.</p><small>© <span id="year"></span> FALCON MC</small></footer>
-<div class="toast" id="toast" role="status"></div><script src="js/config.js"></script><script src="js/main.js"></script>
+<div class="toast" id="toast" role="status"></div><script src="js/config.js"></script><script src="js/main.js"></script><script src="js/cart.js"></script>
 </body></html>

@@ -6,5 +6,9 @@ window.FALCON = {
   maxPlayers: 50,
   discordInvite: "",
   javaStatusApi: "https://api.mcstatus.io/v2/status/java/",
-  bedrockStatusApi: "https://api.mcstatus.io/v2/status/bedrock/"
+  bedrockStatusApi: "https://api.mcstatus.io/v2/status/bedrock/",
+  // Fill these in when payment setup is ready. Keep blank for now.
+  upiId: "",
+  paymentQrImage: "",
+  orderFormEndpoint: ""
 };
