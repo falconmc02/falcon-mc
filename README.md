@@ -1,0 +1,43 @@
+# Falcon MC — Premium Website
+
+A responsive multi-page Minecraft Lifesteal SMP website using the original Falcon MC logo supplied by the owner.
+
+## Pages
+- `index.html` — home
+- `lifesteal.html` — Lifesteal mode
+- `join.html` — Java and Bedrock joining guide
+- `leaderboard.html` — leaderboard placeholder
+- `rules.html` — starter server rules
+- `staff.html` — founders
+
+## Before public launch
+Edit `js/config.js`:
+- `javaPort`: set the actual Java port if the host uses a custom port.
+- `bedrockPort`: set the Geyser/Floodgate UDP port from Softhost.
+- `discordInvite`: add an invite after Discord is created.
+
+Bedrock cross-play must be configured on the Minecraft server before advertising it as available. The website does not guess ports. The live status widget checks Java status using mcstatus.io and may show unavailable if the external service cannot be reached.
+
+## Publish on GitHub Pages
+1. Keep a backup of the current repository before replacing files.
+2. Upload the contents of this folder into the repository root (not the ZIP itself).
+3. Preserve the `assets`, `css`, and `js` folders.
+4. Commit the changes to `main`.
+5. In Settings → Pages, choose Deploy from a branch → `main` → `/(root)`.
+
+Expected URL: https://falconmc02.github.io/falcon-mc/
+
+## Google Search
+After GitHub Pages is live, verify the site in Google Search Console and submit its sitemap. Search indexing may take time and is not guaranteed.
+
+
+## Visual upgrade
+The homepage now uses `assets/hero-warrior.webp`, a dedicated cinematic Minecraft warrior/castle artwork. Upload this asset with the rest of the `assets` folder.
+
+
+## V5 — Nether Inferno theme
+A new orange, lava and crimson visual theme is loaded through `css/nether-inferno.css` on every page. Existing navigation, server pages, JavaScript and assets are retained. Upload the full folder structure to GitHub Pages.
+
+
+## Staff page update
+The Staff page now has separate Founder/Owner, Admin Team, and Moderator Team sections. Admin and Moderator cards are marked as open placeholders until real staff names are provided.

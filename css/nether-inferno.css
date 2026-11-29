@@ -1,0 +1,75 @@
+
+/* FALCON MC — NETHER INFERNO THEME */
+:root{
+ --bg:#080706;--panel:#15100e;--line:#493027;--muted:#b9a79e;
+ --white:#fff8f1;--red:#ff3b16;--red2:#ff6a24;
+ --display:'Barlow Condensed',Impact,sans-serif;--body:Inter,Arial,sans-serif;
+}
+body{background:#080706;color:#fff8f1}
+.topline{height:3px;background:linear-gradient(90deg,#421007,#ff3b16 35%,#ff9a32 52%,#8c1209 78%,#ff3b16)}
+.header{background:rgba(9,7,6,.94);border-bottom:1px solid #512719;box-shadow:0 8px 30px #0008}
+.brand img{border-color:#9d351b;box-shadow:0 0 22px #ff4a1e44}
+.brandname span{color:#ff5725}
+.nav a:hover,.nav a.active{color:#ff9a60}
+.nav a.active:after{background:linear-gradient(90deg,#ff3b16,#ffb347)}
+.nav .nav-cta,.btn{background:linear-gradient(115deg,#a91d0b,#f04416 55%,#ff8a27);border-color:#ff783d;box-shadow:0 8px 25px #e43b153d}
+.nav .nav-cta:hover,.btn:hover{box-shadow:0 12px 34px #ff4b1d66}
+.btn.secondary{background:#17100d;border-color:#8c4b31}
+.hero{background:#090706;isolation:isolate}
+.hero:before{
+ background:
+ radial-gradient(ellipse at 77% 57%,#e33a164d 0%,transparent 38%),
+ radial-gradient(ellipse at 50% 100%,#8e1c0b38 0%,transparent 45%),
+ linear-gradient(105deg,#080706 0%,#120907 46%,#210b06 100%);
+}
+.hero:after{
+ opacity:.28;
+ background:
+ linear-gradient(135deg,transparent 0 46%,#ff5b1d55 46.2%,transparent 46.7%),
+ linear-gradient(35deg,transparent 0 65%,#ff9b2b44 65.2%,transparent 65.7%);
+ background-size:390px 330px,520px 430px;
+ animation:emberDrift 14s linear infinite;
+}
+@keyframes emberDrift{from{background-position:0 0,0 0}to{background-position:390px 330px,-520px 430px}}
+.eyebrow{border-color:#8d3b20;background:#211009;color:#ffb08a}
+.dot{background:#ff5725;box-shadow:0 0 13px #ff5725}
+.hero h1 span,.section-head h2 span,.page-title span,.cta h2 span{color:#ff5424}
+.hero-art:before{background:#ff4a1e4a;filter:blur(82px)}
+.hero-art>img:first-child{filter:drop-shadow(0 25px 36px #000) drop-shadow(0 0 22px #ff4b1e30)}
+.hero-logo{border-color:#a74725;box-shadow:0 10px 35px #000,0 0 20px #ff4a1e33}
+.stat{background:linear-gradient(135deg,#21140f,#100c0a);border-color:#573424}
+.stat-icon{color:#ff6a2b}.stat small{color:#c3a99b}
+.section-head .kicker,.kicker{color:#ff7944}
+.card{background:linear-gradient(145deg,#21140f,#100c0a);border-color:#513326}
+.card:after{background:#ff4a1e2c}
+.card:hover{border-color:#d45a2d;box-shadow:0 15px 38px #0009,0 0 20px #ff4b1e18}
+.card .icon,.card .micro{color:#ff7944}
+.card .micro{color:#ff9a6a}
+.panel{background:linear-gradient(145deg,#21140f,#100c0a);border-color:#513326}
+.ipline{background:#0a0807;border-color:#513326}
+.copy{background:linear-gradient(115deg,#b51f0d,#f04416);border:1px solid #ff7843}
+.leaderboard th{background:#25150f;color:#ffd1b5}
+.leaderboard td:first-child{color:#ff7944}
+.rule{background:#1b120e;border-color:#513326}
+.rule strong,.staff-card small{color:#ff7944}
+.avatar{background:linear-gradient(135deg,#b72a0d,#351006);border-color:#a94a26}
+.cta{background:radial-gradient(ellipse at center,#7d210d 0,#321208 45%,#110a07 78%);border-color:#9c3c1e;position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 90px,#ff8b3210 91px 93px)}
+.cta>*{position:relative}
+.footer{border-color:#493027}
+.page-hero{background:radial-gradient(ellipse at 50% 130%,#a52b0c 0,transparent 58%),linear-gradient(90deg,#170a06,#361207 50%,#120906);border-color:#75351e}
+.page-hero p{color:#f0c4ad}
+.toast{background:#fff1e8;color:#241008}
+@media(max-width:640px){
+ .nav{background:#100b08;border-color:#573424}
+ .nav a{border-color:#38251c}
+ .hero:after{opacity:.18}
+}
+
+/* Staff roles: admin and moderator sections */
+.staff-role-section{margin-top:58px;padding-top:34px;border-top:1px solid #493027}
+.staff-card p{font-size:9px;line-height:1.7;color:#b9a79e;margin:8px 0}
+.role-vacant{position:relative;overflow:hidden}
+.role-vacant:after{content:"";position:absolute;inset:auto -30px -55px auto;width:130px;height:130px;border-radius:50%;background:#ff4a1e20;filter:blur(22px);pointer-events:none}
+.role-status{display:inline-block;margin-top:8px;padding:6px 9px;border:1px solid #8d3b20;background:#211009;color:#ff9a6a;font-size:7px;font-weight:900;letter-spacing:1.5px}
+@media(max-width:640px){.staff-role-section{margin-top:42px;padding-top:25px}}
