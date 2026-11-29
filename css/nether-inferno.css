@@ -236,3 +236,25 @@ body{background:#080706;color:#fff8f1}
 .detail-coming{padding:18px;border:1px solid #493027;background:#160e0a;color:#e2c8b9;font-size:12px;line-height:1.8}
 .detail-status{margin-top:18px;color:#ff9a6a;font-size:10px;font-weight:950;letter-spacing:2px}
 @media(max-width:600px){.detail-store-card{padding:32px 20px}}
+
+/* V12 — Rank Shop */
+.rank-store{max-width:1120px;margin:0 auto}
+.rank-intro{text-align:center;margin:0 auto 34px}
+.rank-intro h2{margin:10px 0 8px;font-family:var(--display);font-size:clamp(28px,5vw,44px);color:#fff}
+.rank-intro p{margin:0;color:#c5b2a8;font-size:13px;line-height:1.8}
+.rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rank-card{position:relative;min-height:220px;overflow:hidden;padding:28px 20px;text-align:center;background:linear-gradient(145deg,#21140f 0%,#100c0a 75%);border:1px solid #60351f;box-shadow:0 14px 35px #0006;transition:transform .2s,border-color .2s}
+.rank-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#7b2419,#ff6a24,#b52a1d)}
+.rank-card:hover{transform:translateY(-4px);border-color:#c65b2c}
+.rank-card-mark{width:48px;height:48px;display:grid;place-items:center;margin:0 auto 14px;border:1px solid #874326;background:#1c100b;color:#ff9a6a;font-size:25px}
+.rank-card-kicker{color:#b98a72;font-size:9px;font-weight:900;letter-spacing:2px}
+.rank-card h3{margin:8px 0 5px;color:#fff;font-family:var(--display);font-size:27px}
+.rank-price{color:#ff8b4d;font-size:25px;font-weight:950;letter-spacing:.3px}
+.rank-price-note{margin-top:5px;color:#9e887d;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.rank-card-top{border-color:#d27631;background:linear-gradient(145deg,#38200e 0%,#170d08 78%);box-shadow:0 0 0 1px #d2763133,0 18px 45px #0008}
+.rank-card-top:before{height:4px;background:linear-gradient(90deg,#ffb347,#ff5b22,#ffb347)}
+.rank-card-top .rank-card-mark{border-color:#e18b3b;color:#ffc06a;background:#2b1709}
+.rank-top-badge{position:absolute;top:13px;right:13px;padding:5px 8px;background:#a8431c;color:#fff1df;font-size:9px;font-weight:950;letter-spacing:1.3px}
+.rank-store-note{max-width:760px;margin:25px auto 0;padding:15px 18px;border:1px solid #493027;background:#160e0a;color:#bda99d;text-align:center;font-size:11px;line-height:1.8}
+@media(max-width:800px){.rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rank-grid{grid-template-columns:1fr}.rank-card{min-height:190px}.rank-top-badge{top:10px;right:10px}}
