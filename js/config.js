@@ -10,5 +10,5 @@ window.FALCON = {
   // Fill these in when payment setup is ready. Keep blank for now.
   upiId: "",
   paymentQrImage: "",
-  orderFormEndpoint: ""
+  orderFormEndpoint: "https://formsubmit.co/ajax/falconmc02@gmail.com"
 };

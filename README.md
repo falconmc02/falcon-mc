@@ -61,3 +61,16 @@ Added `news.html` and linked it from site navigation and the homepage. Starter c
 - `paymentQrImage` should be a path such as `assets/falcon-upi-qr.png` after adding your QR image to the assets folder.
 - GitHub Pages is static hosting and cannot securely email orders by itself. Set up a trusted form endpoint/service that accepts JSON and sends notifications to the owners, then put its endpoint URL in `orderFormEndpoint`. Until that is configured, the checkout clearly tells players that orders cannot be sent.
 - Verify every UPI transaction in the receiving bank/UPI app before manually delivering ranks, keys or coins. Never ask players for UPI PINs or OTPs.
+
+
+## V17 update
+- Added a centered confirmation popup whenever a product is added to the cart.
+- Popup shows the product, price, current cart total and item count, with Continue Shopping and View Cart actions.
+
+
+## Order email setup (V18)
+- Checkout order submissions use FormSubmit AJAX and send order details to `falconmc02@gmail.com`.
+- On the first real checkout submission, FormSubmit sends an activation email to the owner inbox. Open that email and click its activation link before expecting order emails. Check Spam/Promotions if it is not in the inbox.
+- The order email contains customer name, email, phone, Minecraft username, transaction reference, item names, quantities, prices, total, and a pending-manual-verification status.
+- UPI ID and QR image remain blank in `js/config.js`; add them only after confirming the official payment details.
+- Never deliver an item based only on the submitted transaction ID. Verify the payment in the receiving UPI/bank app first. Never ask players for UPI PINs or OTPs.
