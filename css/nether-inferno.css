@@ -365,3 +365,25 @@ img{max-width:100%}
 /* Respect reduced-motion preferences and avoid hover-only movement on touch */
 @media(hover:none){.card:hover,.shop-go:hover,.rank-card:hover,.news-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* V14 — Key Store colour-coded key cards */
+.key-store{max-width:1120px;margin:0 auto}
+.key-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.key-card{min-height:225px;padding:27px 16px}
+.key-card:before{background:var(--key-color)}
+.key-card .rank-card-mark{border-color:var(--key-border);background:var(--key-bg);color:var(--key-color)}
+.key-card .rank-card-kicker{color:var(--key-color)}
+.key-card .rank-price{color:var(--key-color);font-size:clamp(21px,2vw,26px);white-space:nowrap}
+.key-card .rank-price-note{color:#b9b0ba}
+.key-prime{--key-color:#39df72;--key-border:#258d4a;--key-bg:#0d2818;border-color:#258d4a}
+.key-premium{--key-color:#42dcf4;--key-border:#238da0;--key-bg:#0b252c;border-color:#238da0}
+.key-legendary{--key-color:#ff4b55;--key-border:#a52c35;--key-bg:#2b1014;border-color:#a52c35}
+.key-falcon{--key-color:#bd78ff;--key-border:#7543a8;--key-bg:#21132f;border-color:#7543a8}
+.key-prime:before{background:linear-gradient(90deg,#16843e,#39df72,#8affae)}
+.key-premium:before{background:linear-gradient(90deg,#168da0,#42dcf4,#a0f5ff)}
+.key-legendary:before{background:linear-gradient(90deg,#a51f2a,#ff4b55,#ff9b9f)}
+.key-falcon:before{background:linear-gradient(90deg,#7133a8,#bd78ff,#e0baff)}
+.key-prime:hover{border-color:#39df72}.key-premium:hover{border-color:#42dcf4}.key-legendary:hover{border-color:#ff4b55}.key-falcon:hover{border-color:#bd78ff}
+@media(max-width:900px){.key-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.key-grid{grid-template-columns:minmax(0,1fr)}.key-card{min-height:0;padding:27px 18px}.key-card .rank-price{font-size:26px}}
