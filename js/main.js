@@ -1,14 +1,14 @@
 (() => {
  const c=window.FALCON||{},$=s=>document.querySelector(s),toast=$("#toast");
  const java=`${c.javaHost}:${c.javaPort||25565}`;
- const bedrock=`${c.bedrockHost}:${c.bedrockPort||19132}`;
+ const bedrock=c.bedrockPort?`${c.bedrockHost}:${c.bedrockPort}`:c.bedrockHost;
  if($("#javaIp"))$("#javaIp").textContent=java;
  if($("#bedrockIp"))$("#bedrockIp").textContent=c.bedrockHost;
- if($("#bedrockPort"))$("#bedrockPort").textContent=c.bedrockPort||"Confirm with host";
+ if($("#bedrockPort"))$("#bedrockPort").textContent=c.bedrockPort||"Confirm UDP port with host";
  if($("#year"))$("#year").textContent=new Date().getFullYear();
  const notify=t=>{if(!toast)return;toast.textContent=t;toast.classList.add("show");clearTimeout(notify.t);notify.t=setTimeout(()=>toast.classList.remove("show"),2200)};
  async function copy(v){try{await navigator.clipboard.writeText(v);notify("Server address copied!")}catch{notify("Copy address: "+v)}}
- document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>copy(b.dataset.copy==="bedrock"?`${c.bedrockHost}:${c.bedrockPort}`:java)));
+ document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>copy(b.dataset.copy==="bedrock"?(c.bedrockPort?`${c.bedrockHost}:${c.bedrockPort}`:c.bedrockHost):java)));
  const hamb=$("#hamb"),nav=$("#nav");hamb?.addEventListener("click",()=>nav.classList.toggle("open"));nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
  async function fetchStatus(url,host){
    const r=await fetch(url+encodeURIComponent(host),{cache:"no-store"});

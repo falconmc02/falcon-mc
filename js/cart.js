@@ -8,22 +8,7 @@
  const total=items.reduce((n,x)=>n+x.price*x.qty,0);const totalEl=document.getElementById('cartTotal');if(totalEl)totalEl.textContent=money(total);
  }
  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
- function showAddedPopup(name,price,period){
-   let modal=document.getElementById('cartAddedModal');
-   if(!modal){
-     modal=document.createElement('div');modal.id='cartAddedModal';modal.className='cart-added-overlay';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','cartAddedTitle');
-     modal.innerHTML='<div class="cart-added-dialog"><button type="button" class="cart-added-close" data-popup-close aria-label="Close popup">×</button><div class="cart-added-icon">✓</div><p class="cart-added-kicker">FALCON MC STORE</p><h2 id="cartAddedTitle">Added to cart!</h2><p class="cart-added-product" id="cartAddedProduct"></p><p class="cart-added-subtotal" id="cartAddedSubtotal"></p><div class="cart-added-actions"><button type="button" class="cart-added-continue" data-popup-close>CONTINUE SHOPPING</button><a class="cart-added-view" href="cart.html">VIEW CART →</a></div></div>';
-     document.body.appendChild(modal);
-   }
-   const items=read(),total=items.reduce((n,x)=>n+x.price*x.qty,0);
-   document.getElementById('cartAddedProduct').textContent=name+' · '+money(price)+(period==='month'?' / month':'');
-   document.getElementById('cartAddedSubtotal').textContent='Cart total: '+money(total)+' · '+items.reduce((n,x)=>n+x.qty,0)+' item(s)';
-   modal.classList.add('show');document.body.classList.add('cart-popup-open');
-   const close=modal.querySelector('.cart-added-close');if(close)close.focus();
- }
- function closeAddedPopup(){const modal=document.getElementById('cartAddedModal');if(modal){modal.classList.remove('show');document.body.classList.remove('cart-popup-open')}}
- document.addEventListener('click',e=>{const add=e.target.closest('[data-add-cart]');if(add){const name=add.dataset.product,price=Number(add.dataset.price),period=add.dataset.period||'once';if(!name||!Number.isFinite(price)||price<=0)return;const items=read(),found=items.find(x=>x.name===name&&x.period===period);if(found)found.qty++;else items.push({name,price,period,qty:1});save(items);showAddedPopup(name,price,period);const t=document.getElementById('toast');if(t){t.textContent=name+' added to cart';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}}
- if(e.target.closest('[data-popup-close]')||e.target.id==='cartAddedModal'){closeAddedPopup()}
+ document.addEventListener('click',e=>{const add=e.target.closest('[data-add-cart]');if(add){const name=add.dataset.product,price=Number(add.dataset.price),period=add.dataset.period||'once';if(!name||!Number.isFinite(price)||price<=0)return;const items=read(),found=items.find(x=>x.name===name&&x.period===period);if(found)found.qty++;else items.push({name,price,period,qty:1});save(items);const t=document.getElementById('toast');if(t){t.textContent=name+' added to cart';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}}
  const qty=e.target.closest('[data-qty]');if(qty){const items=read(),i=Number(qty.dataset.qty);if(items[i]){items[i].qty+=Number(qty.dataset.change);if(items[i].qty<=0)items.splice(i,1);save(items)}}
  const rem=e.target.closest('[data-remove]');if(rem){const items=read();items.splice(Number(rem.dataset.remove),1);save(items)}});
  // Populate payment placeholders only when owners later configure them.

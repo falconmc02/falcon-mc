@@ -1,76 +1,38 @@
-# Falcon MC — Premium Website
+# Falcon MC — V24 consolidated package
 
-A responsive multi-page Minecraft Lifesteal SMP website using the original Falcon MC logo supplied by the owner.
+V24 is based on the V23 ZIP found in the project Library. It preserves the existing Nether Inferno theme, pages, assets, cart, UPI QR image, Java status lookup, and FormSubmit AJAX integration. Google Login and Firebase remain excluded.
 
-## Pages
-- `index.html` — home
-- `lifesteal.html` — Lifesteal mode
-- `join.html` — Java and Bedrock joining guide
-- `leaderboard.html` — leaderboard placeholder
-- `rules.html` — starter server rules
-- `staff.html` — founders
+## V23 audit findings
+- All 12 expected HTML pages and the existing CSS/JS/assets were present.
+- `js/config.js` already points to `https://formsubmit.co/ajax/falconmc02@gmail.com`; the checkout JS sends JSON using FormSubmit's documented AJAX pattern. This confirms the endpoint is configured in code, **not** that the email address has been activated or delivery tested.
+- The order payload includes customer name/email/phone, Minecraft username, transaction ID/UTR, item names, quantities, line totals, order total, and `PENDING MANUAL VERIFICATION`.
+- Bedrock port is blank and Discord invite is blank, as they should remain until confirmed.
+- Leaderboard correctly shows Coming Soon rather than fabricated player statistics.
+- Staff page lists Abhishek and Abeer as founders and marks admin/moderator roles open.
+- The QR image is present, but its encoded recipient could not be independently decoded in this inspection. Do not assume the UPI ID and QR payee match.
+- V23 had inconsistent store landing-page copy (Coming Soon despite product pages having prices), and coin products had generic labels. V24 corrects those display inconsistencies.
+- V23 homepage advertised Java + Bedrock as supported despite Bedrock being unverified. V24 labels Bedrock unconfirmed.
 
-## Before public launch
-Edit `js/config.js`:
-- `javaPort`: set the actual Java port if the host uses a custom port.
-- `bedrockPort`: set the Geyser/Floodgate UDP port from Softhost.
-- `discordInvite`: add an invite after Discord is created.
+## Store products retained
+- Ranks: Prime ₹49/month; Premium ₹69/month; VIP ₹99; VIP+ ₹119; Legendary ₹179; Mistic ₹199; Falcon ₹249.
+- Keys: Prime Key ₹19; Premium Key ₹49; Legendary Key ₹99; Falcon Key ₹149.
+- Coins: 1,000 ₹50; 10,000 ₹450; 50,000 ₹2,000; 100,000 ₹3,500.
 
-Bedrock cross-play must be configured on the Minecraft server before advertising it as available. The website does not guess ports. The live status widget checks Java status using mcstatus.io and may show unavailable if the external service cannot be reached.
+## Owner actions before launch
+1. **FormSubmit activation:** make one clearly-labelled test submission from the live site. Check `falconmc02@gmail.com` (including Spam/Promotions) for FormSubmit's activation email and click its activation link. Then submit a second test order and confirm it arrives with all fields. No email delivery has been verified by this package build.
+2. **UPI QR verification:** scan `assets/falcon-upi-qr.jpg` with a second phone. Confirm the payee name and UPI ID shown by the payment app match the intended receiving account before accepting money. The text UPI ID in config is `9877376839@fam`; the QR recipient has not been verified here.
+3. **Bedrock:** ask Softhost whether Geyser/Floodgate is installed and running and obtain the Bedrock UDP port. Only then fill `bedrockPort` in `js/config.js` and change the unconfirmed wording.
+4. **Discord:** create the server and add its real invite URL to `discordInvite` in `js/config.js`.
+5. **Leaderboard:** connect a real stats plugin/API or maintain real stats; until then keep the Coming Soon message.
+6. **Staff:** replace open-role placeholders only when real staff members are appointed.
+7. **Minecraft test:** test Java host `in1.softhost.in:25568` from a Java client. Website status is informational and depends on mcstatus.io.
+8. **Payment safety:** never collect UPI PIN, OTP or bank passwords. A submitted UTR is not proof of payment. Owners must verify incoming funds in their own UPI/bank app and manually deliver purchases.
 
-## Publish on GitHub Pages
-1. Keep a backup of the current repository before replacing files.
-2. Upload the contents of this folder into the repository root (not the ZIP itself).
-3. Preserve the `assets`, `css`, and `js` folders.
-4. Commit the changes to `main`.
-5. In Settings → Pages, choose Deploy from a branch → `main` → `/(root)`.
+## Publish on GitHub Pages (Android)
+1. Download and extract this ZIP. The HTML files, `assets`, `css`, and `js` folders are directly at the ZIP root.
+2. Open the `falcon-mc` GitHub repository and upload these extracted contents to the repository root, keeping `assets`, `css`, and `js` folders.
+3. Commit the changes.
+4. Open the live website in a private/incognito tab and test all pages, navigation, cart quantity changes, totals, and checkout.
 
-Expected URL: https://falconmc02.github.io/falcon-mc/
-
-## Google Search
-After GitHub Pages is live, verify the site in Google Search Console and submit its sitemap. Search indexing may take time and is not guaranteed.
-
-
-## Visual upgrade
-The homepage now uses `assets/hero-warrior.webp`, a dedicated cinematic Minecraft warrior/castle artwork. Upload this asset with the rest of the `assets` folder.
-
-
-## V5 — Nether Inferno theme
-A new orange, lava and crimson visual theme is loaded through `css/nether-inferno.css` on every page. Existing navigation, server pages, JavaScript and assets are retained. Upload the full folder structure to GitHub Pages.
-
-
-## Staff page update
-The Staff page now has separate Founder/Owner, Admin Team, and Moderator Team sections. Admin and Moderator cards are marked as open placeholders until real staff names are provided.
-
-
-## V7 homepage refinement
-Replaced the old hero image (which contained stray baked-in lettering) with clean Nether fortress artwork. Refined desktop and mobile hero spacing so the headline and artwork no longer overlap.
-
-
-## V8 — Full-screen Nether background
-The homepage now uses the supplied Nether castle artwork as a full-bleed background across the hero instead of a separate right-side image panel. Dark gradients preserve text readability on desktop and mobile.
-
-
-## News & Updates page
-Added `news.html` and linked it from site navigation and the homepage. Starter cards are clearly marked Upcoming/Coming Soon and do not claim unconfirmed event dates or changes. Update the copy when official announcements are ready.
-
-
-## Cart and payment setup (owner action required)
-- The product pages now have Add to Cart buttons and a shared cart saved in the visitor's browser.
-- `js/config.js` contains intentionally blank `upiId`, `paymentQrImage`, and `orderFormEndpoint` settings. Fill these only when ready.
-- `paymentQrImage` should be a path such as `assets/falcon-upi-qr.png` after adding your QR image to the assets folder.
-- GitHub Pages is static hosting and cannot securely email orders by itself. Set up a trusted form endpoint/service that accepts JSON and sends notifications to the owners, then put its endpoint URL in `orderFormEndpoint`. Until that is configured, the checkout clearly tells players that orders cannot be sent.
-- Verify every UPI transaction in the receiving bank/UPI app before manually delivering ranks, keys or coins. Never ask players for UPI PINs or OTPs.
-
-
-## V17 update
-- Added a centered confirmation popup whenever a product is added to the cart.
-- Popup shows the product, price, current cart total and item count, with Continue Shopping and View Cart actions.
-
-
-## Order email setup (V18)
-- Checkout order submissions use FormSubmit AJAX and send order details to `falconmc02@gmail.com`.
-- On the first real checkout submission, FormSubmit sends an activation email to the owner inbox. Open that email and click its activation link before expecting order emails. Check Spam/Promotions if it is not in the inbox.
-- The order email contains customer name, email, phone, Minecraft username, transaction reference, item names, quantities, prices, total, and a pending-manual-verification status.
-- UPI ID and QR image remain blank in `js/config.js`; add them only after confirming the official payment details.
-- Never deliver an item based only on the submitted transaction ID. Verify the payment in the receiving UPI/bank app first. Never ask players for UPI PINs or OTPs.
+## Verification limits
+JavaScript syntax and local file/link integrity were checked while building V24. This is not a full real-browser/mobile test. No real checkout was submitted, no FormSubmit activation was performed, no payment was made, and no Bedrock/Discord/server-side configuration was changed. GitHub Pages deployment is not changed by generating this ZIP.
