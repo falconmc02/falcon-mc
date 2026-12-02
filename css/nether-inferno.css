@@ -410,3 +410,15 @@ img{max-width:100%}
 .coin-wallet:hover{border-color:#49df83}.coin-vein:hover{border-color:#42dcf4}.coin-bundle:hover{border-color:#bd86ff}.coin-mega:hover{border-color:#ffc45c}
 @media(max-width:900px){.coin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.coin-grid{grid-template-columns:minmax(0,1fr)}.coin-card{min-height:0;padding:27px 18px}.coin-card .rank-price{font-size:26px}.coin-amount{font-size:17px}}
+
+/* V26 — new Falcon MC identity and founder profile artwork */
+.brand img{object-fit:cover;object-position:center}
+.owner-avatar{display:block;width:116px;height:116px;max-width:100%;object-fit:cover;object-position:center;border-radius:14px;margin:0 auto 13px;border:1px solid #ff3b35;box-shadow:0 0 22px #ff202044}
+@media(max-width:640px){.owner-avatar{width:104px;height:104px}}
+
+/* V27 official Discord community links */
+.discord-nav{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border:1px solid rgba(255,55,65,.55);border-radius:8px;color:#ff5963;font-weight:800;font-size:.78rem;letter-spacing:.04em;text-decoration:none;white-space:nowrap;transition:.2s}
+.discord-nav:hover,.footer-discord:hover{background:rgba(255,35,48,.12);border-color:#ff2638;color:#fff}
+.footer-discord{display:inline-flex;margin:10px 0 14px;padding:10px 14px;border:1px solid rgba(255,55,65,.45);border-radius:8px;color:#ff6871;font-weight:800;font-size:.78rem;letter-spacing:.04em;text-decoration:none}
+.discord-community-panel{padding-top:12px}.discord-community-card{max-width:900px;margin:0 auto;padding:clamp(24px,5vw,48px);border:1px solid rgba(255,45,58,.35);background:linear-gradient(135deg,rgba(70,8,15,.72),rgba(12,10,13,.96));border-radius:18px}.discord-community-card h2{margin:10px 0;font-size:clamp(1.7rem,4vw,2.8rem)}.discord-community-card h2 span{color:#ff3948}.discord-community-card p{max-width:620px;color:#c9c3c5;line-height:1.7}.discord-community-card .btn{display:inline-flex;margin-top:12px}
+@media(max-width:760px){.discord-nav{padding:8px 9px;font-size:.7rem}.footer-discord{font-size:.72rem}}

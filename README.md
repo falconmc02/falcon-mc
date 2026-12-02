@@ -36,3 +36,14 @@ V24 is based on the V23 ZIP found in the project Library. It preserves the exist
 
 ## Verification limits
 JavaScript syntax and local file/link integrity were checked while building V24. This is not a full real-browser/mobile test. No real checkout was submitted, no FormSubmit activation was performed, no payment was made, and no Bedrock/Discord/server-side configuration was changed. GitHub Pages deployment is not changed by generating this ZIP.
+
+## V26 visual update
+- Replaced the site logo and favicon with the newly supplied Falcon MC eagle logo.
+- Added the supplied Abhishek and Abeer owner profile artworks to the Staff page.
+- Preserved all V25 pages, shop, cart, checkout, payment and existing staff roles.
+
+
+## V27 update
+- Added official Discord invite across site navigation and footers: https://discord.gg/CxnbXHZHGv
+- Added dedicated Discord community panels on Home and How to Join pages.
+- Invite opens in a new tab with safe external-link attributes.
