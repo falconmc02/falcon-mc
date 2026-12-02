@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://falconmc02.github.io/falcon-mc/sitemap.xml
