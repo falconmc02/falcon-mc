@@ -4,11 +4,17 @@ window.FALCON = {
   bedrockHost: "in1.softhost.in",
   bedrockPort: "",
   maxPlayers: 50,
-  discordInvite: "",
+  discordInvite: "https://discord.gg/CxnbXHZHGv",
   javaStatusApi: "https://api.mcstatus.io/v2/status/java/",
   bedrockStatusApi: "https://api.mcstatus.io/v2/status/bedrock/",
   // Fill these in when payment setup is ready. Keep blank for now.
   upiId: "9877376839@fam",
   paymentQrImage: "assets/falcon-upi-qr.jpg",
+  // Phase 2 integrations: leave blank until a trusted backend/plugin API is deployed.
+  statsApiBase: "", // e.g. https://api.example.com/falcon/stats
+  profileApiBase: "",
+  eventsApiUrl: "",
+  voteUrl: "",
+  adminDashboardUrl: "", // secure backend only; never put admin passwords in this static site
   orderFormEndpoint: "https://formsubmit.co/ajax/falconmc02@gmail.com"
 };
