@@ -14,6 +14,7 @@ window.FALCON = {
   statsApiBase: "", // e.g. https://api.example.com/falcon/stats
   profileApiBase: "",
   eventsApiUrl: "",
+  feedbackEndpoint: "", // Google Apps Script Web App URL; see DISCORD-FEEDBACK-SETUP.md
   voteUrl: "",
   adminDashboardUrl: "", // secure backend only; never put admin passwords in this static site
   orderFormEndpoint: "https://formsubmit.co/ajax/falconmc02@gmail.com"
