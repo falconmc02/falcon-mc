@@ -13,7 +13,7 @@ window.FALCON = {
   // Phase 2 integrations: leave blank until a trusted backend/plugin API is deployed.
   statsApiBase: "", // e.g. https://api.example.com/falcon/stats
   profileApiBase: "",
-  eventsApiUrl: "",
+  eventsApiUrl: "https://script.google.com/macros/s/AKfycbydAHeCDMBkJkK04fhzKvxXYA22hVQrev7HvYLNLZMT8X_WO7uTkSwurt1I-SujVR1U/exec",
   feedbackEndpoint: "", // Google Apps Script Web App URL; see DISCORD-FEEDBACK-SETUP.md
   voteUrl: "",
   adminDashboardUrl: "", // secure backend only; never put admin passwords in this static site
