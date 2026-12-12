@@ -1,8 +1,8 @@
 window.FALCON = {
-  javaHost: "in1.softhost.in",
-  javaPort: 25568,
-  bedrockHost: "in1.softhost.in",
-  bedrockPort: "",
+  javaHost: "falconmc.softhost.pro",
+  javaPort: 25595,
+  bedrockHost: "falconmc.softhost.pro",
+  bedrockPort: 25568,
   maxPlayers: 50,
   discordInvite: "https://discord.gg/CxnbXHZHGv",
   javaStatusApi: "https://api.mcstatus.io/v2/status/java/",
