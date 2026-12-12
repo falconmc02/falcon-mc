@@ -1,1 +1,79 @@
-<!doctype html><html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080706"><title>Admin Control Center | Falcon MC</title><link rel="icon" href="assets/falcon-logo.jpg"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/nether-inferno.css"></head><body><div class="topline"></div><header class="header"><a class="brand" href="index.html"><img src="assets/falcon-logo.jpg" alt="Falcon MC logo"><span><span class="brandname">FALCON <span>MC</span></span><small>LIFESTEAL NETWORK</small></span></a><button class="hamb" id="hamb" aria-label="Open navigation">☰</button><nav class="nav" id="nav"><a href="index.html">HOME</a><a href="lifesteal.html">LIFESTEAL</a><a href="join.html">HOW TO JOIN</a><a href="leaderboard.html">LEADERBOARD</a><a href="player.html">PLAYER</a><a href="events.html">EVENTS</a><a href="feedback.html">FEEDBACK</a><a href="vote.html">VOTE</a><a href="shop.html">SHOP</a><a href="news.html">NEWS</a><a href="rules.html">RULES</a><a href="staff.html">STAFF</a><a class="discord-nav" href="https://discord.gg/CxnbXHZHGv" target="_blank" rel="noopener noreferrer">DISCORD ↗</a></nav></header><main><section class="page-hero"><h1 class="page-title">OWNER CONTROL CENTER</h1><p>FALCON MC · NETHER INFERNO NETWORK</p></section><section class="section"><div class="p2-card"><span class="p2-tag">PRIVATE ADMIN AREA · BACKEND REQUIRED</span><h2>FALCON MC CONTROL CENTER</h2><p>This static GitHub Pages website cannot securely authenticate owners or safely change server orders, players, news or events by itself.</p><p>For production admin controls, connect a backend with owner authentication, role-based access (Abhishek and Abeer), audit logs and server-side validation. Never add an admin password or secret API key to HTML/JavaScript.</p><div class="p2-grid"><article class="p2-card"><h3>ORDER MANAGEMENT</h3><p>Requires a secure order database and manual UPI verification workflow.</p></article><article class="p2-card"><h3>PLAYER MANAGEMENT</h3><p>Requires authenticated server panel/API integration and permissions.</p></article><article class="p2-card"><h3>NEWS & EVENTS</h3><p>Requires a protected content API or CMS.</p></article><article class="p2-card"><h3>PAYMENT REVIEW</h3><p>UTR submission is not payment proof. Verify funds in the receiving account before fulfillment.</p></article></div><p class="p2-note">No fake login or client-side password gate has been added. This page is an integration-ready guide, not a functioning admin console.</p></div></section></main><footer class="footer"><a class="brand" href="index.html"><img src="assets/falcon-logo.jpg" alt=""><span><span class="brandname">FALCON <span>MC</span></span><small>LIFESTEAL NETWORK</small></span></a><p>Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Microsoft.</p><small>© <span id="year"></span> FALCON MC</small><a class="footer-discord" href="https://discord.gg/CxnbXHZHGv" target="_blank" rel="noopener noreferrer">JOIN OUR DISCORD COMMUNITY ↗</a></footer><div class="toast" id="toast"></div><script src="js/config.js"></script><script src="js/main.js"></script><script src="js/phase2.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080706">
+  <title>FALCON MC | Admin Dashboard</title>
+  <style>
+    :root{--bg:#090807;--panel:#15110f;--panel2:#1d1714;--line:#39251f;--red:#ed4b32;--orange:#ff8757;--text:#f5eee9;--muted:#aa9991;--green:#52d49a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#32160f 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,Arial,sans-serif}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1250px;margin:auto;padding:28px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#ff7950,#9f1e16);display:grid;place-items:center;font-size:22px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px}
+    .btn{border:1px solid var(--line);border-radius:9px;background:#211713;color:var(--text);padding:10px 14px;font-weight:800}.btn.primary{background:linear-gradient(120deg,#f15b3c,#a8241b);border:0}.btn.danger{color:#ff927d}.btn:hover{filter:brightness(1.15)}
+    .panel{background:linear-gradient(145deg,rgba(35,25,21,.96),rgba(17,14,12,.96));border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 18px 60px #0005}
+    h1{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:0 0 8px}h1 span,.accent{color:var(--orange)}.muted{color:var(--muted)}.login{max-width:430px;margin:8vh auto}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:12px;color:#c8b5ac;font-weight:800;letter-spacing:1px}.field input,.field textarea,.field select{width:100%;background:#0d0b0a;color:var(--text);border:1px solid #49312a;border-radius:8px;padding:12px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--orange)}
+    .hidden{display:none!important}.msg{min-height:22px;color:var(--orange);font-size:13px;margin-top:10px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}.stat{background:#17110f;border:1px solid var(--line);border-radius:13px;padding:17px}.stat small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px}.stat b{font-size:27px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{background:#17110f;color:#cbbab1;border:1px solid var(--line);padding:10px 14px;border-radius:9px;font-weight:800}.tab.active{background:#6f2419;color:white;border-color:#b94731}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section-head h2{margin:0;font-size:22px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #382720;font-size:13px}th{color:#d99b83;font-size:11px;letter-spacing:1px}td{color:#eee4de}.empty{padding:25px;text-align:center;color:var(--muted)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-actions{display:flex;gap:8px;flex-wrap:wrap}.pill{display:inline-block;padding:3px 8px;border-radius:30px;background:#30201a;color:#ffb08f;font-size:11px}
+    @media(max-width:760px){.wrap{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.top{align-items:flex-start}.brand{font-size:13px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">F</div><div>FALCON MC<small>OWNER CONTROL CENTER</small></div></div>
+    <button id="logoutBtn" class="btn danger hidden">LOG OUT</button>
+  </header>
+
+  <section id="loginPanel" class="panel login">
+    <p class="accent" style="font-weight:900;letter-spacing:2px">RESTRICTED ACCESS</p>
+    <h1>ADMIN <span>LOGIN</span></h1>
+    <p class="muted">Sign in with your owner credentials.</p>
+    <form id="loginForm">
+      <div class="field"><label>ADMIN USERNAME</label><input id="username" autocomplete="username" required></div>
+      <div class="field"><label>ADMIN PASSWORD</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn primary" style="width:100%">ACCESS DASHBOARD</button>
+    </form>
+    <div id="loginMsg" class="msg" role="status"></div>
+  </section>
+
+  <main id="dashboard" class="hidden">
+    <div class="section-head"><div><p class="accent" style="font-weight:900;letter-spacing:2px;margin:0">SYSTEM OVERVIEW</p><h1>ADMIN <span>DASHBOARD</span></h1><p class="muted">Manage your server community and website content.</p></div><button id="refreshBtn" class="btn">↻ REFRESH</button></div>
+    <div class="stats">
+      <div class="stat"><small>REGISTERED PLAYERS</small><b id="playersCount">0</b></div>
+      <div class="stat"><small>TOTAL ORDERS</small><b id="ordersCount">0</b></div>
+      <div class="stat"><small>NEWS POSTS</small><b id="newsCount">0</b></div>
+      <div class="stat"><small>FEEDBACK ITEMS</small><b id="feedbackCount">0</b></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="players">PLAYERS</button><button class="tab" data-tab="orders">ORDERS</button><button class="tab" data-tab="news">NEWS</button><button class="tab" data-tab="events">EVENTS</button><button class="tab" data-tab="feedback">FEEDBACK</button><button class="tab" data-tab="logs">ADMIN LOGS</button>
+    </nav>
+    <section class="panel">
+      <div class="section-head"><h2 id="tableTitle">Players</h2><span id="statusText" class="pill">Connected</span></div>
+      <div id="tableArea" class="table-wrap"></div>
+    </section>
+    <section id="contentForms" class="grid2" style="margin-top:16px">
+      <form id="newsForm" class="panel">
+        <h2>Add News</h2>
+        <div class="field"><label>TITLE</label><input id="newsTitle" required></div>
+        <div class="field"><label>DESCRIPTION</label><textarea id="newsDescription" rows="3" required></textarea></div>
+        <label class="muted"><input id="newsPublished" type="checkbox"> Publish immediately</label>
+        <p><button class="btn primary">ADD NEWS</button></p><div id="newsMsg" class="msg"></div>
+      </form>
+      <form id="eventForm" class="panel">
+        <h2>Add Event</h2>
+        <div class="field"><label>TITLE</label><input id="eventTitle" required></div>
+        <div class="field"><label>DESCRIPTION</label><textarea id="eventDescription" rows="3" required></textarea></div>
+        <div class="field"><label>DATE</label><input id="eventDate" type="date" required></div>
+        <div class="field"><label>STATUS</label><select id="eventStatus"><option>Upcoming</option><option>Live</option><option>Completed</option><option>Cancelled</option></select></div>
+        <p><button class="btn primary">ADD EVENT</button></p><div id="eventMsg" class="msg"></div>
+      </form>
+    </section>
+    <div id="globalMsg" class="msg"></div>
+  </main>
+</div>
+<script src="js/admin.js"></script>
+</body>
+</html>
