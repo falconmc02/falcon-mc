@@ -14,7 +14,7 @@ window.FALCON = {
   statsApiBase: "", // e.g. https://api.example.com/falcon/stats
   profileApiBase: "",
   eventsApiUrl: "https://script.google.com/macros/s/AKfycbydAHeCDMBkJkK04fhzKvxXYA22hVQrev7HvYLNLZMT8X_WO7uTkSwurt1I-SujVR1U/exec?action=events",
-  feedbackEndpoint: "", // Google Apps Script Web App URL; see DISCORD-FEEDBACK-SETUP.md
+  feedbackEndpoint: "https://script.google.com/macros/s/AKfycbxS8TD3Eu7Xm2WgGN3lnOiK4pLtnXL_QT-U9W5ZVYNRwZUCljkZiMbBBwSUSDSzGFc9/exec", // Google Apps Script Web App URL; see DISCORD-FEEDBACK-SETUP.md
   voteUrl: "",
   adminDashboardUrl: "https://script.google.com/macros/s/AKfycbydAHeCDMBkJkK04fhzKvxXYA22hVQrev7HvYLNLZMT8X_WO7uTkSwurt1I-SujVR1U/exec", // secure backend only; never put admin passwords in this static site
   orderFormEndpoint: "https://formsubmit.co/ajax/falconmc02@gmail.com"
