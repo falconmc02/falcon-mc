@@ -38,7 +38,7 @@ async function loadFalconNews() {
   if (!grid) return;
 
   try {
-    const response = await fetch(FALCON_NEWS_API, { cache: "no-store" });
+    const response = await fetch(FALCON_NEWS_API + "?action=news", { cache: "no-store" });
     if (!response.ok) throw new Error("News request failed: " + response.status);
 
     const result = await response.json();
