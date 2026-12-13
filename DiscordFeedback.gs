@@ -10,8 +10,7 @@ function doPost(e) {
     if (!/^[A-Za-z0-9_]{2,32}$/.test(username) || !category || rating < 1 || rating > 5 || message.length < 10 || message.length > 1200) {
       return output_({ok:false, error:'Invalid feedback'});
     }
-    var webhook = PropertiesService.getScriptProperties().getProperty('https://discord.com/api/webhooks/1581525803093467166/MtIU-5Xa1bl8pQEm7IxUR8nSVYy6cRR118-79nneU1tzWrG8IrWBu70QKYCN-pCWJ4u2
-');
+    var webhook = PropertiesService.getScriptProperties().getProperty('DISCORD_WEBHOOK_URL');
     if (!webhook || !/^https:\/\/discord(?:app)?\.com\/api\/webhooks\//.test(webhook)) {
       return output_({ok:false, error:'Discord webhook is not configured'});
     }
