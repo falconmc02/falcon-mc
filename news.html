@@ -7,6 +7,21 @@
 
 <link rel="icon" href="assets/falcon-logo.jpg">
 <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/nether-inferno.css">
+
+<style>
+.falcon-launch-countdown{max-width:1100px;margin:34px auto;padding:30px 22px;text-align:center;border:1px solid rgba(255,105,45,.38);border-radius:18px;background:linear-gradient(135deg,rgba(35,15,10,.96),rgba(12,9,8,.98));box-shadow:0 12px 40px rgba(0,0,0,.24)}
+.falcon-launch-countdown .launch-kicker{display:block;color:#ff9a62;font-size:.78rem;font-weight:800;letter-spacing:.2em}
+.falcon-launch-countdown h2{margin:10px 0 8px;font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.1;color:#fff}
+.falcon-launch-countdown h2 span{color:#ff713d}
+.falcon-launch-countdown .launch-sub{margin:0 auto 22px;color:#d6c7c0;max-width:650px}
+.falcon-countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:650px;margin:0 auto}
+.falcon-countdown-unit{padding:15px 8px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.045)}
+.falcon-countdown-unit strong{display:block;font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.falcon-countdown-unit span{display:block;margin-top:7px;color:#ffb18e;font-size:.7rem;font-weight:800;letter-spacing:.12em}
+.falcon-launch-date{margin-top:18px;color:#fff;font-weight:800;letter-spacing:.08em}
+.falcon-launch-finished{color:#ff9a62;font-weight:900;font-size:1.2rem}
+@media(max-width:480px){.falcon-launch-countdown{margin:22px 14px;padding:24px 14px}.falcon-countdown-units{gap:7px}.falcon-countdown-unit{padding:12px 4px}.falcon-countdown-unit span{font-size:.58rem;letter-spacing:.06em}}
+</style>
 </head>
 <body>
 <div class="topline"></div>
@@ -18,6 +33,20 @@
 </nav></header>
 <main>
 <section class="page-hero"><span class="kicker">OFFICIAL FALCON MC BULLETIN</span><h1 class="page-title">NEWS & <span>UPDATES</span></h1><p>ANNOUNCEMENTS · EVENTS · SERVER NEWS</p></section>
+
+<section class="falcon-launch-countdown" aria-label="Falcon MC launch countdown">
+<span class="launch-kicker">THE COUNTDOWN IS ON</span>
+<h2>FALCON MC <span>GRAND LAUNCH</span></h2>
+<p class="launch-sub">A new Minecraft adventure begins soon. Get ready to join the community!</p>
+<div class="falcon-countdown-units">
+<div class="falcon-countdown-unit"><strong data-unit="days">---</strong><span>DAYS</span></div>
+<div class="falcon-countdown-unit"><strong data-unit="hours">--</strong><span>HOURS</span></div>
+<div class="falcon-countdown-unit"><strong data-unit="minutes">--</strong><span>MINUTES</span></div>
+<div class="falcon-countdown-unit"><strong data-unit="seconds">--</strong><span>SECONDS</span></div>
+</div>
+<div class="falcon-launch-date">26 JANUARY 2027 · 12:01 PM IST</div>
+</section>
+
 <section class="section">
 <div class="section-head"><div><span class="kicker">STAY IN THE LOOP</span><h2>FROM THE <span>NETHER.</span></h2></div><p>Keep up with announcements, upcoming events, maintenance notices and important changes across Falcon MC.</p></div>
 <div class="news-grid" id="newsGrid" aria-live="polite">
@@ -104,6 +133,31 @@ async function loadFalconNews() {
 }
 
 loadFalconNews();
+</script>
+
+
+<script>
+(function(){
+ const target = new Date("2027-01-26T12:01:00+05:30").getTime();
+ function update(){
+  document.querySelectorAll(".falcon-launch-countdown").forEach(section=>{
+   const box=section.querySelector(".falcon-countdown-units");
+   const remaining=target-Date.now();
+   if(remaining<=0){box.innerHTML='<div class="falcon-launch-finished">FALCON MC IS NOW LIVE!</div>';return;}
+   const values={
+    days:Math.floor(remaining/86400000),
+    hours:Math.floor((remaining%86400000)/3600000),
+    minutes:Math.floor((remaining%3600000)/60000),
+    seconds:Math.floor((remaining%60000)/1000)
+   };
+   Object.keys(values).forEach(key=>{
+    const el=box.querySelector('[data-unit="'+key+'"]');
+    el.textContent=String(values[key]).padStart(2,"0");
+   });
+  });
+ }
+ update(); setInterval(update,1000);
+})();
 </script>
 
 </body></html>
