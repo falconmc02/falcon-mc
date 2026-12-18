@@ -1,0 +1,202 @@
+/* ==========================================
+   FALCON MC — CINEMATIC NETHER EFFECTS
+   Additional visual layer — existing CSS safe
+========================================== */
+
+/* Floating ember atmosphere */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: .20;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, #ff8a32 98%, transparent),
+        radial-gradient(2px 2px at 30% 70%, #ff4b16 98%, transparent),
+        radial-gradient(3px 3px at 65% 35%, #ff9a42 98%, transparent),
+        radial-gradient(2px 2px at 85% 80%, #ff5725 98%, transparent),
+        radial-gradient(2px 2px at 50% 90%, #ffb347 98%, transparent);
+    background-size: 260px 300px, 320px 360px,
+                     280px 340px, 350px 400px, 300px 320px;
+    animation: falconEmberFloat 22s linear infinite;
+    mix-blend-mode: screen;
+}
+
+@keyframes falconEmberFloat {
+    from {
+        background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+    }
+    to {
+        background-position: 100px -500px, -120px -650px,
+                             160px -450px, -90px -550px,
+                             130px -600px;
+    }
+}
+
+/* Hero heading fire glow */
+.hero h1 span {
+    animation: falconFireGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes falconFireGlow {
+    from {
+        text-shadow: 0 0 8px #ff421c44, 0 0 20px #ff421c22;
+    }
+    to {
+        text-shadow: 0 0 15px #ff5725aa,
+                     0 0 35px #ff421c66,
+                     0 0 55px #ff260033;
+    }
+}
+
+/* Eyebrow glow */
+.hero .eyebrow {
+    box-shadow: 0 0 12px #ff4a1e20;
+    animation: falconEyebrow 3s ease-in-out infinite;
+}
+
+@keyframes falconEyebrow {
+    50% {
+        box-shadow: 0 0 22px #ff572544;
+    }
+}
+
+/* Premium button shine */
+.btn {
+    position: relative;
+    overflow: hidden;
+    background-size: 200% 100%;
+    transition: transform .3s ease,
+                box-shadow .3s ease,
+                background-position .5s ease;
+}
+
+.btn:hover {
+    background-position: 100% 0;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px #ff4b1e66;
+}
+
+/* Cards cinematic lighting */
+.card,
+.p2-card,
+.news-card,
+.rank-card,
+.shop-card {
+    transition: transform .35s ease,
+                border-color .35s ease,
+                box-shadow .35s ease;
+}
+
+.card:hover,
+.p2-card:hover {
+    transform: translateY(-7px);
+    border-color: #ff7138;
+    box-shadow: 0 15px 35px #0009,
+                0 0 24px #ff4b1e25;
+}
+
+/* Server stats glow */
+.stat {
+    transition: transform .3s ease, border-color .3s ease,
+                box-shadow .3s ease;
+}
+
+.stat:hover {
+    transform: translateY(-4px);
+    border-color: #ff7138;
+    box-shadow: 0 0 22px #ff4b1e22;
+}
+
+/* Countdown cinematic border */
+.falcon-launch-countdown {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 40px #0008,
+                0 0 25px #ff4b1e18;
+    animation: falconCountdownGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes falconCountdownGlow {
+    from {
+        border-color: #8d3b20;
+    }
+    to {
+        border-color: #ff7138;
+        box-shadow: 0 12px 40px #0008,
+                    0 0 32px #ff4b1e30;
+    }
+}
+
+.falcon-countdown-unit {
+    transition: transform .3s ease, border-color .3s ease;
+}
+
+.falcon-countdown-unit:hover {
+    transform: translateY(-4px);
+    border-color: #ff7138;
+}
+
+/* Logo premium glow */
+.brand img {
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.brand:hover img {
+    transform: rotate(-5deg) scale(1.07);
+    box-shadow: 0 0 28px #ff572566;
+}
+
+/* Discord panel */
+.discord-community-card {
+    transition: border-color .35s ease, box-shadow .35s ease;
+}
+
+.discord-community-card:hover {
+    border-color: #ff7138;
+    box-shadow: 0 0 30px #ff4b1e20;
+}
+
+/* CTA glow */
+.cta {
+    box-shadow: 0 0 30px #ff4b1e12;
+}
+
+/* Smooth page entrance */
+@media (prefers-reduced-motion: no-preference) {
+    .falcon-launch-countdown,
+    .discord-community-card {
+        animation-duration: 4s;
+    }
+}
+
+/* Mobile performance */
+@media (max-width: 640px) {
+    body::before {
+        opacity: .13;
+    }
+
+    .card:hover,
+    .stat:hover,
+    .falcon-countdown-unit:hover {
+        transform: none;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    .hero h1 span,
+    .hero .eyebrow,
+    .falcon-launch-countdown {
+        animation: none !important;
+    }
+
+    .btn,
+    .card,
+    .stat,
+    .brand img {
+        transition: none !important;
+    }
+}
