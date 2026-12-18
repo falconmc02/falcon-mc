@@ -1,9 +1,10 @@
 /* ==========================================
    FALCON MC — CINEMATIC NETHER EFFECTS
-   Additional visual layer — existing CSS safe
+   HERO FIRE AURA UPGRADE
 ========================================== */
 
-/* Floating ember atmosphere */
+/* FLOATING EMBER ATMOSPHERE */
+
 body::before {
     content: "";
     position: fixed;
@@ -11,14 +12,21 @@ body::before {
     z-index: 5;
     pointer-events: none;
     opacity: .20;
+
     background-image:
         radial-gradient(2px 2px at 10% 20%, #ff8a32 98%, transparent),
         radial-gradient(2px 2px at 30% 70%, #ff4b16 98%, transparent),
         radial-gradient(3px 3px at 65% 35%, #ff9a42 98%, transparent),
         radial-gradient(2px 2px at 85% 80%, #ff5725 98%, transparent),
         radial-gradient(2px 2px at 50% 90%, #ffb347 98%, transparent);
-    background-size: 260px 300px, 320px 360px,
-                     280px 340px, 350px 400px, 300px 320px;
+
+    background-size:
+        260px 300px,
+        320px 360px,
+        280px 340px,
+        350px 400px,
+        300px 320px;
+
     animation: falconEmberFloat 22s linear infinite;
     mix-blend-mode: screen;
 }
@@ -27,30 +35,104 @@ body::before {
     from {
         background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
     }
+
     to {
-        background-position: 100px -500px, -120px -650px,
-                             160px -450px, -90px -550px,
-                             130px -600px;
+        background-position:
+            100px -500px,
+            -120px -650px,
+            160px -450px,
+            -90px -550px,
+            130px -600px;
     }
 }
 
-/* Hero heading fire glow */
+
+/* HERO CINEMATIC LIGHTING */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Character, sword and cape atmospheric glow */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 73% 64%,
+            rgba(255, 65, 10, .30) 0%,
+            rgba(255, 40, 5, .15) 18%,
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 59% 69%,
+            rgba(255, 160, 35, .35) 0%,
+            rgba(255, 70, 10, .16) 16%,
+            transparent 34%
+        ),
+        radial-gradient(
+            ellipse at 84% 57%,
+            rgba(255, 45, 15, .26) 0%,
+            rgba(255, 80, 15, .12) 22%,
+            transparent 43%
+        );
+
+    mix-blend-mode: screen;
+    opacity: .75;
+
+    animation: falconHeroAura 4s ease-in-out infinite alternate;
+}
+
+/* Keep hero text and buttons above the lighting */
+
+.hero .hero-copy {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes falconHeroAura {
+    from {
+        opacity: .48;
+        filter: brightness(.9);
+    }
+
+    to {
+        opacity: .95;
+        filter: brightness(1.3);
+    }
+}
+
+
+/* HERO HEADING FIRE GLOW */
+
 .hero h1 span {
     animation: falconFireGlow 3s ease-in-out infinite alternate;
 }
 
 @keyframes falconFireGlow {
     from {
-        text-shadow: 0 0 8px #ff421c44, 0 0 20px #ff421c22;
+        text-shadow:
+            0 0 8px #ff421c44,
+            0 0 20px #ff421c22;
     }
+
     to {
-        text-shadow: 0 0 15px #ff5725aa,
-                     0 0 35px #ff421c66,
-                     0 0 55px #ff260033;
+        text-shadow:
+            0 0 15px #ff5725aa,
+            0 0 35px #ff421c66,
+            0 0 55px #ff260033;
     }
 }
 
-/* Eyebrow glow */
+
+/* EYEBROW GLOW */
+
 .hero .eyebrow {
     box-shadow: 0 0 12px #ff4a1e20;
     animation: falconEyebrow 3s ease-in-out infinite;
@@ -62,45 +144,61 @@ body::before {
     }
 }
 
-/* Premium button shine */
+
+/* PREMIUM BUTTON SHINE */
+
 .btn {
     position: relative;
     overflow: hidden;
     background-size: 200% 100%;
-    transition: transform .3s ease,
-                box-shadow .3s ease,
-                background-position .5s ease;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background-position .5s ease;
 }
 
 .btn:hover {
     background-position: 100% 0;
     transform: translateY(-4px);
-    box-shadow: 0 12px 35px #ff4b1e66;
+
+    box-shadow:
+        0 12px 35px #ff4b1e66,
+        0 0 18px #ff572544;
 }
 
-/* Cards cinematic lighting */
+
+/* CARDS CINEMATIC LIGHTING */
+
 .card,
 .p2-card,
 .news-card,
 .rank-card,
 .shop-card {
-    transition: transform .35s ease,
-                border-color .35s ease,
-                box-shadow .35s ease;
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
 }
 
 .card:hover,
 .p2-card:hover {
     transform: translateY(-7px);
     border-color: #ff7138;
-    box-shadow: 0 15px 35px #0009,
-                0 0 24px #ff4b1e25;
+
+    box-shadow:
+        0 15px 35px #0009,
+        0 0 24px #ff4b1e25;
 }
 
-/* Server stats glow */
+
+/* SERVER STATS GLOW */
+
 .stat {
-    transition: transform .3s ease, border-color .3s ease,
-                box-shadow .3s ease;
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
 }
 
 .stat:hover {
@@ -109,12 +207,17 @@ body::before {
     box-shadow: 0 0 22px #ff4b1e22;
 }
 
-/* Countdown cinematic border */
+
+/* COUNTDOWN CINEMATIC BORDER */
+
 .falcon-launch-countdown {
     position: relative;
     overflow: hidden;
-    box-shadow: 0 12px 40px #0008,
-                0 0 25px #ff4b1e18;
+
+    box-shadow:
+        0 12px 40px #0008,
+        0 0 25px #ff4b1e18;
+
     animation: falconCountdownGlow 4s ease-in-out infinite alternate;
 }
 
@@ -122,10 +225,13 @@ body::before {
     from {
         border-color: #8d3b20;
     }
+
     to {
         border-color: #ff7138;
-        box-shadow: 0 12px 40px #0008,
-                    0 0 32px #ff4b1e30;
+
+        box-shadow:
+            0 12px 40px #0008,
+            0 0 32px #ff4b1e30;
     }
 }
 
@@ -138,7 +244,9 @@ body::before {
     border-color: #ff7138;
 }
 
-/* Logo premium glow */
+
+/* LOGO PREMIUM GLOW */
+
 .brand img {
     transition: transform .35s ease, box-shadow .35s ease;
 }
@@ -148,7 +256,9 @@ body::before {
     box-shadow: 0 0 28px #ff572566;
 }
 
-/* Discord panel */
+
+/* DISCORD PANEL */
+
 .discord-community-card {
     transition: border-color .35s ease, box-shadow .35s ease;
 }
@@ -158,23 +268,24 @@ body::before {
     box-shadow: 0 0 30px #ff4b1e20;
 }
 
-/* CTA glow */
+
+/* CTA GLOW */
+
 .cta {
     box-shadow: 0 0 30px #ff4b1e12;
 }
 
-/* Smooth page entrance */
-@media (prefers-reduced-motion: no-preference) {
-    .falcon-launch-countdown,
-    .discord-community-card {
-        animation-duration: 4s;
-    }
-}
 
-/* Mobile performance */
+/* MOBILE PERFORMANCE */
+
 @media (max-width: 640px) {
     body::before {
         opacity: .13;
+    }
+
+    .hero::after {
+        opacity: .45;
+        animation: none;
     }
 
     .card:hover,
@@ -184,9 +295,12 @@ body::before {
     }
 }
 
-/* Accessibility */
+
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
     body::before,
+    .hero::after,
     .hero h1 span,
     .hero .eyebrow,
     .falcon-launch-countdown {
@@ -200,3 +314,4 @@ body::before {
         transition: none !important;
     }
 }
+
