@@ -192,10 +192,6 @@ footer {
   font-size: 11px;
 }
 
-[hidden] {
-  display: none !important;
-}
-
 @media(max-width: 480px) {
   header {
     padding: 0 18px;
@@ -235,48 +231,6 @@ footer {
       <button type="button" id="registerTab">REGISTER</button>
     </div>
 
-    <form id="loginForm">
-
-      <div class="field">
-        <label for="loginEmail">EMAIL ADDRESS</label>
-        <input id="loginEmail" type="email"
-          placeholder="Enter your email" required>
-      </div>
-
-      <div class="field">
-        <label for="loginPassword">PASSWORD</label>
-        <input id="loginPassword" type="password"
-          placeholder="Enter your password" required>
-      </div>
-
-      <button class="submit" type="submit">LOGIN</button>
-    </form>
-
-    <form id="registerForm" hidden>
-
-      <div class="field">
-        <label for="username">MINECRAFT USERNAME</label>
-        <input id="username" type="text"
-          minlength="3" maxlength="16"
-          placeholder="Enter Minecraft username" required>
-      </div>
-
-      <div class="field">
-        <label for="regEmail">EMAIL ADDRESS</label>
-        <input id="regEmail" type="email"
-          placeholder="Enter your email" required>
-      </div>
-
-      <div class="field">
-        <label for="regPassword">PASSWORD</label>
-        <input id="regPassword" type="password"
-          minlength="12" maxlength="128"
-          placeholder="Create a password" required>
-      </div>
-
-      <button class="submit" type="submit">CREATE ACCOUNT</button>
-    </form>
-
     <div class="message" id="message">
       Welcome to Falcon MC.
     </div>
@@ -289,16 +243,14 @@ footer {
 </footer>
 
 <script>
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbydAHeCDMBkJkK04fhzKvxXYA22hVQrev7HvYLNLZMT8X_WO7uTkSwurt1I-SujVR1U/exec";
+
 const loginTab = document.getElementById("loginTab");
 const registerTab = document.getElementById("registerTab");
-const loginForm = document.getElementById("loginForm");
-const registerForm = document.getElementById("registerForm");
 const message = document.getElementById("message");
 
 function showForm(register) {
-  loginForm.hidden = register;
-  registerForm.hidden = !register;
-
   loginTab.classList.toggle("active", !register);
   registerTab.classList.toggle("active", register);
 
@@ -306,26 +258,26 @@ function showForm(register) {
     register ? "Create Account" : "Welcome Back";
 
   document.getElementById("subtitle").textContent =
-    register ? "Join the Falcon MC network" :
-    "Sign in to your player account";
+    register
+      ? "Join the Falcon MC network"
+      : "Sign in to your player account";
 
-  message.textContent = register ?
-    "Create your Falcon MC player account." :
-    "Welcome to Falcon MC.";
+  message.textContent = register
+    ? "Opening registration..."
+    : "Opening player login...";
+
+  const page = register ? "register" : "login";
+
+  window.location.href = SCRIPT_URL + "?page=" + page;
 }
 
-loginTab.onclick = () => showForm(false);
-registerTab.onclick = () => showForm(true);
+loginTab.addEventListener("click", function() {
+  showForm(false);
+});
 
-loginForm.onsubmit = event => {
-  event.preventDefault();
-  window.location.href = "https://script.google.com/macros/s/AKfycbydAHeCDMBkJkK04fhzKvxXYA22hVQrev7HvYLNLZMT8X_WO7uTkSwurt1I-SujVR1U/exec?page=login";
-};
-
-registerForm.onsubmit = event => {
-  event.preventDefault();
-  message.textContent = "Registration backend connection is pending.";
-};
+registerTab.addEventListener("click", function() {
+  showForm(true);
+});
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
