@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Falcon MC</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #080706;
+  color: #f5f1ee;
+  font-family: Inter, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  height: 70px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #29201c;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.brand img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.brand span {
+  color: #f36a35;
+}
+
+.home-link {
+  color: #aaa09a;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.home-link:hover {
+  color: #f36a35;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 18px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 34px;
+  background: #12100e;
+  border: 1px solid #30241e;
+  border-radius: 10px;
+}
+
+.logo-text {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #f36a35;
+  margin-bottom: 12px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: #958982;
+  margin-bottom: 27px;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #30241e;
+  margin-bottom: 23px;
+}
+
+.tabs button {
+  width: 50%;
+  padding: 12px;
+  color: #958982;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  color: #f36a35;
+  border-bottom-color: #f36a35;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #d8cec8;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 6px;
+  border: 1px solid #39302b;
+  background: #090807;
+  color: white;
+  outline: none;
+  font-size: 13px;
+}
+
+input:focus {
+  border-color: #f36a35;
+}
+
+input::placeholder {
+  color: #746b65;
+}
+
+.submit {
+  width: 100%;
+  padding: 14px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 6px;
+  background: #e65c2b;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: #f36a35;
+}
+
+.message {
+  text-align: center;
+  font-size: 11px;
+  color: #958982;
+  margin-top: 17px;
+  line-height: 1.6;
+  min-height: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #71645d;
+  font-size: 11px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media(max-width: 480px) {
+  header {
+    padding: 0 18px;
+  }
+
+  .login-card {
+    padding: 27px 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="brand">
+    <img src="assets/falcon-logo.png" alt="Falcon MC">
+    FALCON <span>MC</span>
+  </a>
+
+  <a href="index.html" class="home-link">← Back to Home</a>
+</header>
+
+<main>
+  <section class="login-card">
+
+    <div class="logo-text">FALCON MC NETWORK</div>
+
+    <h1 id="heading">Welcome Back</h1>
+
+    <p class="subtitle" id="subtitle">
+      Sign in to your player account
+    </p>
+
+    <div class="tabs">
+      <button type="button" id="loginTab" class="active">LOGIN</button>
+      <button type="button" id="registerTab">REGISTER</button>
+    </div>
+
+    <form id="loginForm">
+
+      <div class="field">
+        <label for="loginEmail">EMAIL ADDRESS</label>
+        <input id="loginEmail" type="email"
+          placeholder="Enter your email" required>
+      </div>
+
+      <div class="field">
+        <label for="loginPassword">PASSWORD</label>
+        <input id="loginPassword" type="password"
+          placeholder="Enter your password" required>
+      </div>
+
+      <button class="submit" type="submit">LOGIN</button>
+    </form>
+
+    <form id="registerForm" hidden>
+
+      <div class="field">
+        <label for="username">MINECRAFT USERNAME</label>
+        <input id="username" type="text"
+          minlength="3" maxlength="16"
+          placeholder="Enter Minecraft username" required>
+      </div>
+
+      <div class="field">
+        <label for="regEmail">EMAIL ADDRESS</label>
+        <input id="regEmail" type="email"
+          placeholder="Enter your email" required>
+      </div>
+
+      <div class="field">
+        <label for="regPassword">PASSWORD</label>
+        <input id="regPassword" type="password"
+          minlength="12" maxlength="128"
+          placeholder="Create a password" required>
+      </div>
+
+      <button class="submit" type="submit">CREATE ACCOUNT</button>
+    </form>
+
+    <div class="message" id="message">
+      Welcome to Falcon MC.
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Falcon MC. All rights reserved.
+</footer>
+
+<script>
+const loginTab = document.getElementById("loginTab");
+const registerTab = document.getElementById("registerTab");
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const message = document.getElementById("message");
+
+function showForm(register) {
+  loginForm.hidden = register;
+  registerForm.hidden = !register;
+
+  loginTab.classList.toggle("active", !register);
+  registerTab.classList.toggle("active", register);
+
+  document.getElementById("heading").textContent =
+    register ? "Create Account" : "Welcome Back";
+
+  document.getElementById("subtitle").textContent =
+    register ? "Join the Falcon MC network" :
+    "Sign in to your player account";
+
+  message.textContent = register ?
+    "Create your Falcon MC player account." :
+    "Welcome to Falcon MC.";
+}
+
+loginTab.onclick = () => showForm(false);
+registerTab.onclick = () => showForm(true);
+
+loginForm.onsubmit = event => {
+  event.preventDefault();
+  message.textContent = "Login backend connection is pending.";
+};
+
+registerForm.onsubmit = event => {
+  event.preventDefault();
+  message.textContent = "Registration backend connection is pending.";
+};
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
