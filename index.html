@@ -26,11 +26,8 @@
 
     <link rel="icon" href="assets/falcon-logo.jpg">
 
-    <!-- EXISTING CSS -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/nether-inferno.css">
-
-    <!-- FALCON MC NEW VISUAL EFFECTS -->
     <link rel="stylesheet" href="css/falcon-effects.css">
 
     <script type="application/ld+json">
@@ -55,7 +52,7 @@
                 "publisher": {
                     "@id": "https://falconmc02.github.io/falcon-mc/#organization"
                 },
-                "description": "Falcon MC is an Indian Minecraft Lifesteal SMP server. Discover the server, join the community, explore features and start your adventure."
+                "description": "Falcon MC is an Indian Minecraft Lifesteal SMP server."
             }
         ]
     }
@@ -143,6 +140,13 @@
             font-size: 1.2rem;
         }
 
+        /* LOGIN NAVIGATION VISIBILITY */
+        .nav a[href="player-login.html"] {
+            display: inline-flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
         @media(max-width:480px) {
             .falcon-launch-countdown {
                 margin: 22px 14px;
@@ -182,6 +186,7 @@
     <button class="hamb" id="hamb" aria-label="Open navigation">☰</button>
 
     <nav class="nav" id="nav">
+
         <a class="active" href="index.html">HOME</a>
         <a href="lifesteal.html">LIFESTEAL</a>
         <a href="join.html">HOW TO JOIN</a>
@@ -190,10 +195,12 @@
         <a href="news.html">NEWS</a>
         <a href="rules.html">RULES</a>
         <a href="staff.html">STAFF</a>
+
+        <!-- PLAYER LOGIN -->
         <a href="player-login.html">LOGIN</a>
+
         <a href="events.html">EVENTS</a>
 
-        <!-- NEW LIVE MAP BUTTON -->
         <a href="http://157.15.98.74:25584/"
            target="_blank"
            rel="noopener noreferrer">LIVE MAP ↗</a>
@@ -207,6 +214,7 @@
            rel="noopener noreferrer">DISCORD ↗</a>
 
         <a class="nav-cta" href="join.html">PLAY NOW ↗</a>
+
     </nav>
 
 </header>
