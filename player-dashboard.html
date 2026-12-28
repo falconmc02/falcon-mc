@@ -4,28 +4,130 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Player Dashboard | Falcon MC</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:#080706;color:#f5f1ee;font-family:Inter,sans-serif;padding:25px}
-header{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29201c;padding-bottom:20px}
-.brand{color:#f36a35;font-weight:800;letter-spacing:2px}
-button{background:#e65c2b;color:white;border:0;padding:11px 17px;border-radius:5px;font-weight:700;cursor:pointer}
-main{max-width:850px;margin:45px auto}
-h1{font-size:27px;margin-bottom:10px}
-.sub{color:#958982;font-size:13px;margin-bottom:30px}
-.profile{background:#12100e;border:1px solid #30241e;border-radius:9px;padding:25px;margin-bottom:20px}
-.profile h2{font-size:19px;margin-bottom:9px}
-.email{font-size:13px;color:#958982}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.stat{background:#12100e;border:1px solid #30241e;border-radius:9px;padding:22px}
-.stat span{display:block;color:#958982;font-size:12px;margin-bottom:10px}
-.stat strong{font-size:25px;color:#f36a35}
-.status{font-size:12px;color:#958982;margin-top:25px}
-#message{color:#ff9a70;font-size:13px;margin-top:20px}
-@media(max-width:550px){body{padding:18px}.grid{grid-template-columns:1fr}.stat{padding:17px}}
+
+body{
+  min-height:100vh;
+  background:#080706;
+  color:#f5f1ee;
+  font-family:Inter,sans-serif;
+  padding:25px
+}
+
+header{
+  max-width:850px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #29201c;
+  padding-bottom:20px
+}
+
+.brand{
+  color:#f36a35;
+  font-weight:800;
+  letter-spacing:2px
+}
+
+button{
+  background:#e65c2b;
+  color:white;
+  border:0;
+  padding:11px 17px;
+  border-radius:5px;
+  font-weight:700;
+  cursor:pointer
+}
+
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed
+}
+
+main{
+  max-width:850px;
+  margin:45px auto
+}
+
+h1{
+  font-size:27px;
+  margin-bottom:10px
+}
+
+.sub{
+  color:#958982;
+  font-size:13px;
+  margin-bottom:30px
+}
+
+.profile{
+  background:#12100e;
+  border:1px solid #30241e;
+  border-radius:9px;
+  padding:25px;
+  margin-bottom:20px
+}
+
+.profile h2{
+  font-size:19px;
+  margin-bottom:9px
+}
+
+.email{
+  font-size:13px;
+  color:#958982
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px
+}
+
+.stat{
+  background:#12100e;
+  border:1px solid #30241e;
+  border-radius:9px;
+  padding:22px
+}
+
+.stat span{
+  display:block;
+  color:#958982;
+  font-size:12px;
+  margin-bottom:10px
+}
+
+.stat strong{
+  font-size:25px;
+  color:#f36a35
+}
+
+.status{
+  font-size:12px;
+  color:#958982;
+  margin-top:25px
+}
+
+#message{
+  color:#ff9a70;
+  font-size:13px;
+  margin-top:20px
+}
+
+@media(max-width:550px){
+  body{padding:18px}
+  .grid{grid-template-columns:1fr}
+  .stat{padding:17px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -44,89 +146,120 @@ h1{font-size:27px;margin-bottom:10px}
   </section>
 
   <section class="grid">
-    <div class="stat"><span>KILLS</span><strong id="kills">--</strong></div>
-    <div class="stat"><span>DEATHS</span><strong id="deaths">--</strong></div>
-    <div class="stat"><span>HEARTS</span><strong id="hearts">--</strong></div>
+    <div class="stat">
+      <span>KILLS</span>
+      <strong id="kills">--</strong>
+    </div>
+
+    <div class="stat">
+      <span>DEATHS</span>
+      <strong id="deaths">--</strong>
+    </div>
+
+    <div class="stat">
+      <span>HEARTS</span>
+      <strong id="hearts">--</strong>
+    </div>
   </section>
 
   <p id="message">Loading player data...</p>
 </main>
 
-<script>
-const API_URL = "https://falconmc-api.falconmc02.workers.dev";
-const token = sessionStorage.getItem("falconPlayerToken");
-const message = document.getElementById("message");
+<!-- Supabase library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-if (!token) {
-  window.location.replace("player-login-form.html");
-}
+<!-- Your Supabase configuration -->
+<script src="js/supabase.js"></script>
+
+<script>
+const message = document.getElementById("message");
+const logoutButton = document.getElementById("logoutButton");
 
 async function loadDashboard() {
   try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {"Content-Type": "text/plain;charset=UTF-8"},
-      body: JSON.stringify({
-        action: "playerDashboard",
-        token: token
-      })
-    });
+    // Check current login session
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
 
-    const result = await response.json();
+    if (sessionError) throw sessionError;
 
-    if (!response.ok || !result.success || !result.profile) {
-      throw new Error("Session expired. Please login again.");
+    const session = sessionData.session;
+
+    if (!session) {
+      window.location.replace("player-login-form.html");
+      return;
     }
 
-    const profile = result.profile;
-    const stats = result.stats || {};
+    const user = session.user;
 
+    // Get player's own profile
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("player_profiles")
+        .select("username, kills, deaths, hearts, status, created_at")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (profileError) throw profileError;
+
+    if (!profile) {
+      throw new Error("Player profile not found. Please contact support.");
+    }
+
+    // Display profile information
     document.getElementById("username").textContent =
       profile.username || "Player";
 
     document.getElementById("email").textContent =
-      profile.email || "";
+      user.email || "";
 
     document.getElementById("accountStatus").textContent =
       "Account: " + (profile.status || "Active");
 
-    document.getElementById("kills").textContent = stats.Kills ?? 0;
-    document.getElementById("deaths").textContent = stats.Deaths ?? 0;
-    document.getElementById("hearts").textContent = stats.Hearts ?? 0;
+    // Display player statistics
+    document.getElementById("kills").textContent =
+      profile.kills ?? 0;
+
+    document.getElementById("deaths").textContent =
+      profile.deaths ?? 0;
+
+    document.getElementById("hearts").textContent =
+      profile.hearts ?? 10;
 
     message.textContent = "";
 
   } catch (error) {
-    message.textContent = error.message || "Unable to load dashboard.";
-    sessionStorage.removeItem("falconPlayerToken");
-    setTimeout(() => {
-      window.location.replace("player-login-form.html");
-    }, 2000);
+    console.error("Dashboard error:", error);
+    message.textContent =
+      error.message || "Unable to load player data.";
   }
 }
 
-document.getElementById("logoutButton").addEventListener("click", async () => {
-  const button = document.getElementById("logoutButton");
-  button.disabled = true;
+// Supabase logout
+logoutButton.addEventListener("click", async () => {
+  logoutButton.disabled = true;
+  logoutButton.textContent = "LOGGING OUT...";
 
   try {
-    await fetch(API_URL, {
-      method: "POST",
-      headers: {"Content-Type": "text/plain;charset=UTF-8"},
-      body: JSON.stringify({
-        action: "playerLogout",
-        token: token
-      })
-    });
-  } catch (error) {
-    // Local logout still proceeds if the server is unavailable.
-  }
+    const { error } = await supabaseClient.auth.signOut();
 
-  sessionStorage.removeItem("falconPlayerToken");
-  window.location.replace("player-login.html");
+    if (error) throw error;
+
+    window.location.replace("player-login.html");
+
+  } catch (error) {
+    console.error("Logout error:", error);
+
+    message.textContent = "Logout failed. Please try again.";
+
+    logoutButton.disabled = false;
+    logoutButton.textContent = "LOGOUT";
+  }
 });
 
-if (token) loadDashboard();
+// Start dashboard
+loadDashboard();
 </script>
+
 </body>
 </html>
