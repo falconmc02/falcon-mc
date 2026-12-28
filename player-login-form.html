@@ -71,7 +71,7 @@ form.addEventListener("submit", async (event) => {
     const result = await response.json();
 
     if (!response.ok || !result.success || !result.token) {
-      throw new Error(result.message || "Login failed. Please check your details.");
+      throw new Error(result.message || result.error || "Login failed. Please check your details.");
     }
 
     sessionStorage.setItem("falconPlayerToken", result.token);
