@@ -172,7 +172,9 @@
            target="_blank"
            rel="noopener noreferrer">DISCORD ↗</a>
 
-        <a class="nav-cta" href="player-login.html">LOGIN ↗</a>
+        <a class="nav-cta" id="playerNavLink" href="player-login.html">
+            LOGIN ↗
+        </a>
 
     </nav>
 
@@ -523,7 +525,7 @@
 <script>
 (function(){
 
-    const target = new Date("2027-01-21T12:01:00+05:30").getTime();
+    const target = new Date("2027-01-26T12:01:00+05:30").getTime();
 
     function update(){
 
@@ -577,6 +579,67 @@
     setInterval(update,1000);
 
 })();
+</script>
+
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+<!-- PLAYER NAVIGATION SESSION -->
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const navLink = document.getElementById("playerNavLink");
+
+    if (!navLink || typeof supabaseClient === "undefined") {
+        return;
+    }
+
+    async function updatePlayerNav(session) {
+
+        if (!session || !session.user) {
+            navLink.textContent = "LOGIN ↗";
+            navLink.href = "player-login.html";
+            navLink.title = "Login to your player account";
+            return;
+        }
+
+        const user = session.user;
+
+        let username =
+            user.user_metadata?.username || "MY ACCOUNT";
+
+        const { data: profile, error } = await supabaseClient
+            .from("player_profiles")
+            .select("username")
+            .eq("id", user.id)
+            .maybeSingle();
+
+        if (!error && profile && profile.username) {
+            username = profile.username;
+        }
+
+        navLink.textContent = username;
+        navLink.href = "player-dashboard.html";
+        navLink.title = "Open Player Dashboard";
+    }
+
+    const { data, error } =
+        await supabaseClient.auth.getSession();
+
+    if (!error) {
+        await updatePlayerNav(data.session);
+    }
+
+    supabaseClient.auth.onAuthStateChange(
+        function (event, session) {
+            setTimeout(function () {
+                updatePlayerNav(session);
+            }, 0);
+        }
+    );
+
+});
 </script>
 
 </body>
