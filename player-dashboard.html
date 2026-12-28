@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Player Dashboard | Falcon MC</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#080706;color:#f5f1ee;font-family:Inter,sans-serif;padding:25px}
+header{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29201c;padding-bottom:20px}
+.brand{color:#f36a35;font-weight:800;letter-spacing:2px}
+button{background:#e65c2b;color:white;border:0;padding:11px 17px;border-radius:5px;font-weight:700;cursor:pointer}
+main{max-width:850px;margin:45px auto}
+h1{font-size:27px;margin-bottom:10px}
+.sub{color:#958982;font-size:13px;margin-bottom:30px}
+.profile{background:#12100e;border:1px solid #30241e;border-radius:9px;padding:25px;margin-bottom:20px}
+.profile h2{font-size:19px;margin-bottom:9px}
+.email{font-size:13px;color:#958982}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.stat{background:#12100e;border:1px solid #30241e;border-radius:9px;padding:22px}
+.stat span{display:block;color:#958982;font-size:12px;margin-bottom:10px}
+.stat strong{font-size:25px;color:#f36a35}
+.status{font-size:12px;color:#958982;margin-top:25px}
+#message{color:#ff9a70;font-size:13px;margin-top:20px}
+@media(max-width:550px){body{padding:18px}.grid{grid-template-columns:1fr}.stat{padding:17px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">FALCON MC</div>
+  <button id="logoutButton">LOGOUT</button>
+</header>
+
+<main>
+  <h1>Player Dashboard</h1>
+  <p class="sub">Welcome to your Falcon MC account.</p>
+
+  <section class="profile">
+    <h2 id="username">Loading...</h2>
+    <p class="email" id="email"></p>
+    <p class="status" id="accountStatus"></p>
+  </section>
+
+  <section class="grid">
+    <div class="stat"><span>KILLS</span><strong id="kills">--</strong></div>
+    <div class="stat"><span>DEATHS</span><strong id="deaths">--</strong></div>
+    <div class="stat"><span>HEARTS</span><strong id="hearts">--</strong></div>
+  </section>
+
+  <p id="message">Loading player data...</p>
+</main>
+
+<script>
+const API_URL = "https://falconmc-api.falconmc02.workers.dev";
+const token = sessionStorage.getItem("falconPlayerToken");
+const message = document.getElementById("message");
+
+if (!token) {
+  window.location.replace("player-login-form.html");
+}
+
+async function loadDashboard() {
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=UTF-8"},
+      body: JSON.stringify({
+        action: "playerDashboard",
+        token: token
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success || !result.profile) {
+      throw new Error("Session expired. Please login again.");
+    }
+
+    const profile = result.profile;
+    const stats = result.stats || {};
+
+    document.getElementById("username").textContent =
+      profile.username || "Player";
+
+    document.getElementById("email").textContent =
+      profile.email || "";
+
+    document.getElementById("accountStatus").textContent =
+      "Account: " + (profile.status || "Active");
+
+    document.getElementById("kills").textContent = stats.kills ?? 0;
+    document.getElementById("deaths").textContent = stats.deaths ?? 0;
+    document.getElementById("hearts").textContent = stats.hearts ?? 0;
+
+    message.textContent = "";
+
+  } catch (error) {
+    message.textContent = error.message || "Unable to load dashboard.";
+    sessionStorage.removeItem("falconPlayerToken");
+    setTimeout(() => {
+      window.location.replace("player-login-form.html");
+    }, 2000);
+  }
+}
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  const button = document.getElementById("logoutButton");
+  button.disabled = true;
+
+  try {
+    await fetch(API_URL, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=UTF-8"},
+      body: JSON.stringify({
+        action: "playerLogout",
+        token: token
+      })
+    });
+  } catch (error) {
+    // Local logout still proceeds if the server is unavailable.
+  }
+
+  sessionStorage.removeItem("falconPlayerToken");
+  window.location.replace("player-login.html");
+});
+
+if (token) loadDashboard();
+</script>
+</body>
+</html>
