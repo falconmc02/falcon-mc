@@ -5,30 +5,152 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Create Account | Falcon MC</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:#080706;color:#f5f1ee;font-family:Inter,sans-serif;display:grid;place-items:center;padding:20px}
-.card{width:100%;max-width:430px;background:#12100e;border:1px solid #30241e;border-radius:10px;padding:32px}
-.brand{text-align:center;color:#f36a35;font-size:12px;font-weight:800;letter-spacing:3px;margin-bottom:17px}
-h1{text-align:center;font-size:25px;margin-bottom:9px}
-.sub{text-align:center;color:#958982;font-size:13px;margin-bottom:23px}
-label{display:block;font-size:12px;color:#c9bdb5;margin:15px 0 8px}
-input{width:100%;padding:13px;background:#090807;border:1px solid #493027;border-radius:6px;color:white;font-size:14px;outline:none}
+
+body{
+  min-height:100vh;
+  background:#080706;
+  color:#f5f1ee;
+  font-family:Inter,sans-serif;
+  display:grid;
+  place-items:center;
+  padding:20px
+}
+
+.card{
+  width:100%;
+  max-width:430px;
+  background:#12100e;
+  border:1px solid #30241e;
+  border-radius:10px;
+  padding:32px
+}
+
+.brand{
+  text-align:center;
+  color:#f36a35;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:17px
+}
+
+h1{
+  text-align:center;
+  font-size:25px;
+  margin-bottom:9px
+}
+
+.sub{
+  text-align:center;
+  color:#958982;
+  font-size:13px;
+  margin-bottom:23px
+}
+
+label{
+  display:block;
+  font-size:12px;
+  color:#c9bdb5;
+  margin:15px 0 8px
+}
+
+input{
+  width:100%;
+  padding:13px;
+  background:#090807;
+  border:1px solid #493027;
+  border-radius:6px;
+  color:white;
+  font-size:14px;
+  outline:none
+}
+
 input:focus{border-color:#f36a35}
-button{width:100%;margin-top:23px;padding:14px;background:#e65c2b;border:0;border-radius:6px;color:white;font-size:12px;font-weight:800;letter-spacing:1px;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}
-.message{text-align:center;font-size:12px;line-height:1.5;margin-top:15px;color:#ff9a70}
-.bottom{text-align:center;font-size:12px;color:#958982;margin-top:21px}
-a{color:#f36a35;text-decoration:none}
+
+.password-field{
+  position:relative
+}
+
+.password-field input{
+  padding-right:75px
+}
+
+.toggle-password{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  width:auto;
+  margin:0;
+  padding:6px 8px;
+  background:transparent;
+  border:0;
+  color:#f36a35;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.5px;
+  cursor:pointer
+}
+
+.toggle-password:hover{
+  color:#ff9a70
+}
+
+#registerButton{
+  width:100%;
+  margin-top:23px;
+  padding:14px;
+  background:#e65c2b;
+  border:0;
+  border-radius:6px;
+  color:white;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  cursor:pointer
+}
+
+#registerButton:disabled{
+  opacity:.6;
+  cursor:wait
+}
+
+.message{
+  text-align:center;
+  font-size:12px;
+  line-height:1.5;
+  margin-top:15px;
+  color:#ff9a70
+}
+
+.bottom{
+  text-align:center;
+  font-size:12px;
+  color:#958982;
+  margin-top:21px
+}
+
+a{
+  color:#f36a35;
+  text-decoration:none
+}
 </style>
 </head>
+
 <body>
+
 <section class="card">
+
   <div class="brand">FALCON MC NETWORK</div>
+
   <h1>Create Account</h1>
   <p class="sub">Join the Falcon MC player community</p>
 
   <form id="registerForm">
+
     <label for="username">Minecraft Username</label>
     <input id="username" type="text" minlength="3" maxlength="16"
       pattern="[A-Za-z0-9_]{3,16}" autocomplete="username" required>
@@ -37,19 +159,37 @@ a{color:#f36a35;text-decoration:none}
     <input id="email" type="email" autocomplete="email" required>
 
     <label for="password">Password</label>
-    <input id="password" type="password" minlength="12" maxlength="128"
-      autocomplete="new-password" required>
+    <div class="password-field">
+      <input id="password" type="password" minlength="12" maxlength="128"
+        autocomplete="new-password" required>
+      <button class="toggle-password" type="button"
+        data-target="password" aria-label="Show password"
+        aria-pressed="false">SHOW</button>
+    </div>
 
     <label for="confirmPassword">Confirm Password</label>
-    <input id="confirmPassword" type="password" minlength="12" maxlength="128"
-      autocomplete="new-password" required>
+    <div class="password-field">
+      <input id="confirmPassword" type="password" minlength="12" maxlength="128"
+        autocomplete="new-password" required>
+      <button class="toggle-password" type="button"
+        data-target="confirmPassword" aria-label="Show confirm password"
+        aria-pressed="false">SHOW</button>
+    </div>
 
     <button id="registerButton" type="submit">CREATE ACCOUNT</button>
+
     <p class="message" id="message" role="status"></p>
+
   </form>
 
-  <p class="bottom">Already registered? <a href="player-login-form.html">Login</a></p>
-  <p class="bottom"><a href="player-login.html">← Back</a></p>
+  <p class="bottom">
+    Already registered? <a href="player-login-form.html">Login</a>
+  </p>
+
+  <p class="bottom">
+    <a href="player-login.html">← Back</a>
+  </p>
+
 </section>
 
 <script>
@@ -58,6 +198,24 @@ const API_URL = "https://falconmc-api.falconmc02.workers.dev";
 const form = document.getElementById("registerForm");
 const message = document.getElementById("message");
 const button = document.getElementById("registerButton");
+
+// Show / Hide Password
+document.querySelectorAll(".toggle-password").forEach(toggle => {
+  toggle.addEventListener("click", () => {
+
+    const input = document.getElementById(toggle.dataset.target);
+    const isHidden = input.type === "password";
+
+    input.type = isHidden ? "text" : "password";
+    toggle.textContent = isHidden ? "HIDE" : "SHOW";
+    toggle.setAttribute("aria-pressed", String(isHidden));
+    toggle.setAttribute(
+      "aria-label",
+      isHidden ? "Hide password" : "Show password"
+    );
+
+  });
+});
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -90,18 +248,23 @@ form.addEventListener("submit", async (event) => {
     const result = await response.json();
 
     if (!response.ok || !result.success || !result.token) {
-      throw new Error(result.message || result.error || "Registration failed. Please try again.");
+      throw new Error(
+        result.message || result.error ||
+        "Registration failed. Please try again."
+      );
     }
 
     sessionStorage.setItem("falconPlayerToken", result.token);
     window.location.href = "player-dashboard.html";
 
   } catch (error) {
-    message.textContent = error.message || "Connection error. Please try again.";
+    message.textContent =
+      error.message || "Connection error. Please try again.";
   } finally {
     button.disabled = false;
   }
 });
 </script>
+
 </body>
 </html>
