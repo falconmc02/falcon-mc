@@ -72,7 +72,6 @@ input{
 input:focus{border-color:#f36a35}
 
 .password-field{position:relative}
-
 .password-field input{padding-right:75px}
 
 .toggle-password{
@@ -116,9 +115,10 @@ input:focus{border-color:#f36a35}
 .message{
   text-align:center;
   font-size:12px;
-  line-height:1.5;
+  line-height:1.6;
   margin-top:16px;
-  color:#ff9a70
+  color:#ff9a70;
+  overflow-wrap:anywhere
 }
 
 .bottom{
@@ -195,10 +195,7 @@ a{color:#f36a35;text-decoration:none}
 
 </section>
 
-<!-- Supabase Library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!-- Falcon MC Supabase Connection -->
 <script src="js/supabase.js"></script>
 
 <script>
@@ -209,33 +206,38 @@ const button = document.getElementById("loginButton");
 const passwordInput = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
 
-// Check Supabase connection
-if (
-  typeof supabaseClient === "undefined" ||
-  !supabaseClient
-) {
-  message.textContent = "Supabase connection unavailable.";
+// Check connection
+function checkConnection() {
+  if (!window.supabase) {
+    return "Supabase library failed to load.";
+  }
+
+  if (typeof supabaseClient === "undefined" || !supabaseClient) {
+    return "Supabase client is not initialized.";
+  }
+
+  return null;
+}
+
+const connectionError = checkConnection();
+
+if (connectionError) {
+  message.textContent = connectionError;
   button.disabled = true;
 }
 
 // Show / Hide Password
 togglePassword.addEventListener("click", () => {
-
   const isHidden = passwordInput.type === "password";
 
   passwordInput.type = isHidden ? "text" : "password";
   togglePassword.textContent = isHidden ? "HIDE" : "SHOW";
 
-  togglePassword.setAttribute(
-    "aria-pressed",
-    String(isHidden)
-  );
-
+  togglePassword.setAttribute("aria-pressed", String(isHidden));
   togglePassword.setAttribute(
     "aria-label",
     isHidden ? "Hide password" : "Show password"
   );
-
 });
 
 // Login
@@ -243,11 +245,10 @@ form.addEventListener("submit", async (event) => {
 
   event.preventDefault();
 
-  if (
-    typeof supabaseClient === "undefined" ||
-    !supabaseClient
-  ) {
-    message.textContent = "Supabase connection unavailable.";
+  const connectionError = checkConnection();
+
+  if (connectionError) {
+    message.textContent = connectionError;
     return;
   }
 
@@ -262,19 +263,17 @@ form.addEventListener("submit", async (event) => {
 
     const { data, error } =
       await supabaseClient.auth.signInWithPassword({
-        email: email,
-        password: password
+        email,
+        password
       });
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
 
     if (!data.user || !data.session) {
       throw new Error("Login could not be completed.");
     }
 
-    // Check player profile
+    // Fetch own player profile
     const { data: profile, error: profileError } =
       await supabaseClient
         .from("player_profiles")
@@ -283,20 +282,32 @@ form.addEventListener("submit", async (event) => {
         .maybeSingle();
 
     if (profileError) {
+      console.error("Profile fetch error:", profileError);
+
       await supabaseClient.auth.signOut();
-      throw new Error("Unable to load your player profile. Please try again.");
+
+      throw new Error(
+        "Profile database error: " +
+        profileError.message +
+        " (Code: " + (profileError.code || "unknown") + ")"
+      );
     }
 
     if (!profile) {
       await supabaseClient.auth.signOut();
-      throw new Error("Player profile not found. Please contact support.");
+
+      throw new Error(
+        "Profile not found for this account. Please contact support."
+      );
     }
 
     message.textContent = "Login successful! Opening dashboard...";
 
-    window.location.href = "player-dashboard.html";
+    window.location.replace("player-dashboard.html");
 
   } catch (error) {
+
+    console.error("Login error:", error);
 
     message.textContent =
       error.message || "Login failed. Please try again.";
