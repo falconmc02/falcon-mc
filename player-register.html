@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Create Account | Falcon MC</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
@@ -70,13 +71,9 @@ input{
 
 input:focus{border-color:#f36a35}
 
-.password-field{
-  position:relative
-}
+.password-field{position:relative}
 
-.password-field input{
-  padding-right:75px
-}
+.password-field input{padding-right:75px}
 
 .toggle-password{
   position:absolute;
@@ -91,12 +88,7 @@ input:focus{border-color:#f36a35}
   color:#f36a35;
   font-size:11px;
   font-weight:800;
-  letter-spacing:.5px;
   cursor:pointer
-}
-
-.toggle-password:hover{
-  color:#ff9a70
 }
 
 #registerButton{
@@ -121,10 +113,12 @@ input:focus{border-color:#f36a35}
 .message{
   text-align:center;
   font-size:12px;
-  line-height:1.5;
+  line-height:1.6;
   margin-top:15px;
   color:#ff9a70
 }
+
+.message.success{color:#70d69a}
 
 .bottom{
   text-align:center;
@@ -152,38 +146,69 @@ a{
   <form id="registerForm">
 
     <label for="username">Minecraft Username</label>
-    <input id="username" type="text" minlength="3" maxlength="16"
-      pattern="[A-Za-z0-9_]{3,16}" autocomplete="username" required>
+    <input
+      id="username"
+      type="text"
+      minlength="3"
+      maxlength="16"
+      pattern="[A-Za-z0-9_]{3,16}"
+      autocomplete="username"
+      required
+    >
 
     <label for="email">Email Address</label>
-    <input id="email" type="email" autocomplete="email" required>
+    <input
+      id="email"
+      type="email"
+      autocomplete="email"
+      required
+    >
 
     <label for="password">Password</label>
     <div class="password-field">
-      <input id="password" type="password" minlength="12" maxlength="128"
-        autocomplete="new-password" required>
-      <button class="toggle-password" type="button"
-        data-target="password" aria-label="Show password"
-        aria-pressed="false">SHOW</button>
+      <input
+        id="password"
+        type="password"
+        minlength="12"
+        maxlength="128"
+        autocomplete="new-password"
+        required
+      >
+      <button
+        class="toggle-password"
+        type="button"
+        data-target="password"
+      >SHOW</button>
     </div>
 
     <label for="confirmPassword">Confirm Password</label>
     <div class="password-field">
-      <input id="confirmPassword" type="password" minlength="12" maxlength="128"
-        autocomplete="new-password" required>
-      <button class="toggle-password" type="button"
-        data-target="confirmPassword" aria-label="Show confirm password"
-        aria-pressed="false">SHOW</button>
+      <input
+        id="confirmPassword"
+        type="password"
+        minlength="12"
+        maxlength="128"
+        autocomplete="new-password"
+        required
+      >
+      <button
+        class="toggle-password"
+        type="button"
+        data-target="confirmPassword"
+      >SHOW</button>
     </div>
 
-    <button id="registerButton" type="submit">CREATE ACCOUNT</button>
+    <button id="registerButton" type="submit">
+      CREATE ACCOUNT
+    </button>
 
     <p class="message" id="message" role="status"></p>
 
   </form>
 
   <p class="bottom">
-    Already registered? <a href="player-login-form.html">Login</a>
+    Already registered?
+    <a href="player-login-form.html">Login</a>
   </p>
 
   <p class="bottom">
@@ -192,15 +217,29 @@ a{
 
 </section>
 
-<script>
-const API_URL = "https://falconmc-api.falconmc02.workers.dev";
+<!-- Supabase Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<!-- Falcon MC Supabase Connection -->
+<script src="js/supabase.js"></script>
+
+<script>
 const form = document.getElementById("registerForm");
 const message = document.getElementById("message");
 const button = document.getElementById("registerButton");
 
+// Check Supabase connection
+if (
+  typeof supabaseClient === "undefined" ||
+  !supabaseClient
+) {
+  message.textContent = "Supabase connection not found. Please try again later.";
+  button.disabled = true;
+}
+
 // Show / Hide Password
 document.querySelectorAll(".toggle-password").forEach(toggle => {
+
   toggle.addEventListener("click", () => {
 
     const input = document.getElementById(toggle.dataset.target);
@@ -208,22 +247,53 @@ document.querySelectorAll(".toggle-password").forEach(toggle => {
 
     input.type = isHidden ? "text" : "password";
     toggle.textContent = isHidden ? "HIDE" : "SHOW";
-    toggle.setAttribute("aria-pressed", String(isHidden));
-    toggle.setAttribute(
-      "aria-label",
-      isHidden ? "Hide password" : "Show password"
-    );
 
   });
+
 });
 
+// Registration
 form.addEventListener("submit", async (event) => {
+
   event.preventDefault();
 
-  const username = document.getElementById("username").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
+  if (
+    typeof supabaseClient === "undefined" ||
+    !supabaseClient
+  ) {
+    message.textContent = "Supabase connection unavailable.";
+    return;
+  }
+
+  const username = document
+    .getElementById("username")
+    .value.trim();
+
+  const email = document
+    .getElementById("email")
+    .value.trim();
+
+  const password = document
+    .getElementById("password")
+    .value;
+
+  const confirmPassword = document
+    .getElementById("confirmPassword")
+    .value;
+
+  // Username validation
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) {
+    message.textContent =
+      "Username must be 3-16 characters and contain only letters, numbers or underscores.";
+    return;
+  }
+
+  // Password validation
+  if (password.length < 12 || password.length > 128) {
+    message.textContent =
+      "Password must be between 12 and 128 characters.";
+    return;
+  }
 
   if (password !== confirmPassword) {
     message.textContent = "Passwords do not match.";
@@ -231,38 +301,67 @@ form.addEventListener("submit", async (event) => {
   }
 
   button.disabled = true;
-  message.textContent = "Creating your account...";
+  button.textContent = "CREATING ACCOUNT...";
+  message.className = "message";
+  message.textContent = "Creating your Falcon MC account...";
 
   try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {"Content-Type": "text/plain;charset=UTF-8"},
-      body: JSON.stringify({
-        action: "playerRegister",
-        username,
-        email,
-        password
-      })
-    });
 
-    const result = await response.json();
+    const { data, error } =
+      await supabaseClient.auth.signUp({
 
-    if (!response.ok || !result.success || !result.token) {
-      throw new Error(
-        result.message || result.error ||
-        "Registration failed. Please try again."
-      );
+        email: email,
+        password: password,
+
+        options: {
+          data: {
+            username: username
+          }
+        }
+
+      });
+
+    if (error) {
+      throw error;
     }
 
-    sessionStorage.setItem("falconPlayerToken", result.token);
-    window.location.href = "player-dashboard.html";
+    if (!data.user) {
+      throw new Error("Account creation could not be confirmed. Please try again.");
+    }
+
+    // If email verification is enabled
+    if (!data.session) {
+
+      message.className = "message success";
+
+      message.textContent =
+        "Account created! Please check your email and verify your account before logging in.";
+
+      button.textContent = "ACCOUNT CREATED";
+
+      return;
+    }
+
+    // If email verification is disabled
+    message.className = "message success";
+
+    message.textContent =
+      "Account created successfully! Your Falcon MC profile is ready. You can now login.";
+
+    button.textContent = "ACCOUNT CREATED";
 
   } catch (error) {
+
+    message.className = "message";
+
     message.textContent =
-      error.message || "Connection error. Please try again.";
-  } finally {
+      error.message || "Registration failed. Please try again.";
+
     button.disabled = false;
+    button.textContent = "CREATE ACCOUNT";
+
   }
+
 });
 </script>
 
