@@ -174,11 +174,7 @@ a{
         autocomplete="new-password"
         required
       >
-      <button
-        class="toggle-password"
-        type="button"
-        data-target="password"
-      >SHOW</button>
+      <button class="toggle-password" type="button" data-target="password">SHOW</button>
     </div>
 
     <label for="confirmPassword">Confirm Password</label>
@@ -191,11 +187,7 @@ a{
         autocomplete="new-password"
         required
       >
-      <button
-        class="toggle-password"
-        type="button"
-        data-target="confirmPassword"
-      >SHOW</button>
+      <button class="toggle-password" type="button" data-target="confirmPassword">SHOW</button>
     </div>
 
     <button id="registerButton" type="submit">
@@ -217,10 +209,10 @@ a{
 
 </section>
 
-<!-- Supabase Library -->
+<!-- Load Supabase library first -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- Falcon MC Supabase Connection -->
+<!-- Load Falcon MC configuration -->
 <script src="js/supabase.js"></script>
 
 <script>
@@ -228,28 +220,38 @@ const form = document.getElementById("registerForm");
 const message = document.getElementById("message");
 const button = document.getElementById("registerButton");
 
-// Check Supabase connection
-if (
-  typeof supabaseClient === "undefined" ||
-  !supabaseClient
-) {
-  message.textContent = "Supabase connection not found. Please try again later.";
+// Check Supabase library and client
+function checkSupabaseConnection() {
+
+  if (!window.supabase) {
+    return "Supabase library failed to load. Check your internet connection.";
+  }
+
+  if (typeof supabaseClient === "undefined" || !supabaseClient) {
+    return "Supabase client not initialized. Check js/supabase.js configuration.";
+  }
+
+  return null;
+}
+
+const connectionError = checkSupabaseConnection();
+
+if (connectionError) {
+  message.textContent = connectionError;
   button.disabled = true;
+} else {
+  message.textContent = "";
 }
 
 // Show / Hide Password
 document.querySelectorAll(".toggle-password").forEach(toggle => {
-
   toggle.addEventListener("click", () => {
-
     const input = document.getElementById(toggle.dataset.target);
     const isHidden = input.type === "password";
 
     input.type = isHidden ? "text" : "password";
     toggle.textContent = isHidden ? "HIDE" : "SHOW";
-
   });
-
 });
 
 // Registration
@@ -257,41 +259,25 @@ form.addEventListener("submit", async (event) => {
 
   event.preventDefault();
 
-  if (
-    typeof supabaseClient === "undefined" ||
-    !supabaseClient
-  ) {
-    message.textContent = "Supabase connection unavailable.";
+  const connectionError = checkSupabaseConnection();
+
+  if (connectionError) {
+    message.textContent = connectionError;
     return;
   }
 
-  const username = document
-    .getElementById("username")
-    .value.trim();
+  const username = document.getElementById("username").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
 
-  const email = document
-    .getElementById("email")
-    .value.trim();
-
-  const password = document
-    .getElementById("password")
-    .value;
-
-  const confirmPassword = document
-    .getElementById("confirmPassword")
-    .value;
-
-  // Username validation
   if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) {
-    message.textContent =
-      "Username must be 3-16 characters and contain only letters, numbers or underscores.";
+    message.textContent = "Username must be 3-16 characters and contain only letters, numbers or underscores.";
     return;
   }
 
-  // Password validation
   if (password.length < 12 || password.length > 128) {
-    message.textContent =
-      "Password must be between 12 and 128 characters.";
+    message.textContent = "Password must be between 12 and 128 characters.";
     return;
   }
 
@@ -307,43 +293,32 @@ form.addEventListener("submit", async (event) => {
 
   try {
 
-    const { data, error } =
-      await supabaseClient.auth.signUp({
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          username: username
+        },
+        emailRedirectTo: window.location.origin + "/player-login-form.html"
+      }
+    });
 
-        email: email,
-        password: password,
-
-        options: {
-          data: {
-            username: username
-          }
-        }
-
-      });
-
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
 
     if (!data.user) {
       throw new Error("Account creation could not be confirmed. Please try again.");
     }
 
-    // If email verification is enabled
+    message.className = "message success";
+
     if (!data.session) {
-
-      message.className = "message success";
-
       message.textContent =
         "Account created! Please check your email and verify your account before logging in.";
 
       button.textContent = "ACCOUNT CREATED";
-
       return;
     }
-
-    // If email verification is disabled
-    message.className = "message success";
 
     message.textContent =
       "Account created successfully! Your Falcon MC profile is ready. You can now login.";
@@ -352,10 +327,10 @@ form.addEventListener("submit", async (event) => {
 
   } catch (error) {
 
-    message.className = "message";
+    console.error("Registration error:", error);
 
-    message.textContent =
-      error.message || "Registration failed. Please try again.";
+    message.className = "message";
+    message.textContent = error.message || "Registration failed. Please try again.";
 
     button.disabled = false;
     button.textContent = "CREATE ACCOUNT";
