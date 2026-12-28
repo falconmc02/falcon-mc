@@ -90,9 +90,9 @@ async function loadDashboard() {
     document.getElementById("accountStatus").textContent =
       "Account: " + (profile.status || "Active");
 
-    document.getElementById("kills").textContent = stats.kills ?? 0;
-    document.getElementById("deaths").textContent = stats.deaths ?? 0;
-    document.getElementById("hearts").textContent = stats.hearts ?? 0;
+    document.getElementById("kills").textContent = stats.Kills ?? 0;
+    document.getElementById("deaths").textContent = stats.Deaths ?? 0;
+    document.getElementById("hearts").textContent = stats.Hearts ?? 0;
 
     message.textContent = "";
 
