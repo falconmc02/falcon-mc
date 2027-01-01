@@ -1,336 +1,813 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080706">
-  <title>FALCON MC | Admin Dashboard</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>Falcon MC | Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    :root{--bg:#090807;--panel:#15110f;--panel2:#1d1714;--line:#39251f;--red:#ed4b32;--orange:#ff8757;--text:#f5eee9;--muted:#aa9991;--green:#52d49a}
-    *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at 80% 0,#32160f 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,Arial,sans-serif}
-    button,input,textarea,select{font:inherit}
-    button{cursor:pointer}
-    .wrap{max-width:1250px;margin:auto;padding:28px}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
-    .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#ff7950,#9f1e16);display:grid;place-items:center;font-size:22px}
-    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px}
-    .btn{border:1px solid var(--line);border-radius:9px;background:#211713;color:var(--text);padding:10px 14px;font-weight:800}
-    .btn.primary{background:linear-gradient(120deg,#f15b3c,#a8241b);border:0}
-    .btn.danger{color:#ff927d}
-    .btn:hover{filter:brightness(1.15)}
-    .btn.small{padding:7px 10px;font-size:11px}
-    .panel{background:linear-gradient(145deg,rgba(35,25,21,.96),rgba(17,14,12,.96));border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 18px 60px #0005}
-    h1{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:0 0 8px}
-    h1 span,.accent{color:var(--orange)}
-    .muted{color:var(--muted)}
-    .login{max-width:430px;margin:8vh auto}
-    .field{display:grid;gap:6px;margin:14px 0}
-    .field label{font-size:12px;color:#c8b5ac;font-weight:800;letter-spacing:1px}
-    .field input,.field textarea,.field select{width:100%;background:#0d0b0a;color:var(--text);border:1px solid #49312a;border-radius:8px;padding:12px;outline:none}
-    .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--orange)}
-    .hidden{display:none!important}
-    .msg{min-height:22px;color:var(--orange);font-size:13px;margin-top:10px}
-    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}
-    .stat{background:#17110f;border:1px solid var(--line);border-radius:13px;padding:17px}
-    .stat small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px}
-    .stat b{font-size:27px}
-    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-    .tab{background:#17110f;color:#cbbab1;border:1px solid var(--line);padding:10px 14px;border-radius:9px;font-weight:800}
-    .tab.active{background:#6f2419;color:white;border-color:#b94731}
-    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
-    .section-head h2{margin:0;font-size:22px}
-    .table-wrap{overflow:auto}
-    table{width:100%;border-collapse:collapse;min-width:650px}
-    th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #382720;font-size:13px}
-    th{color:#d99b83;font-size:11px;letter-spacing:1px}
-    td{color:#eee4de}
-    .empty{padding:25px;text-align:center;color:var(--muted)}
-    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .form-actions{display:flex;gap:8px;flex-wrap:wrap}
-    .pill{display:inline-block;padding:3px 8px;border-radius:30px;background:#30201a;color:#ffb08f;font-size:11px}
-    .form-note{font-size:12px;color:var(--muted);margin-top:5px}
-    .banner-preview{width:100%;max-height:190px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:none;margin-top:10px}
-    .checkline{display:flex;align-items:center;gap:9px;color:#d9c9c0;margin:12px 0}
-    .checkline input{accent-color:var(--red);width:17px;height:17px}
-    @media(max-width:760px){
-      .wrap{padding:16px}
-      .stats{grid-template-columns:repeat(2,1fr)}
-      .grid2{grid-template-columns:1fr}
-      .top{align-items:flex-start}
-      .brand{font-size:13px}
+    :root {
+      --bg:#09090b;
+      --panel:#111114;
+      --panel2:#17171b;
+      --line:#29292f;
+      --orange:#ff791f;
+      --orange2:#ff9b45;
+      --text:#f5f5f6;
+      --muted:#92929d;
+      --green:#36cf8b;
+      --red:#ff6262;
+      --radius:16px;
+    }
+
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Inter,sans-serif;
+      min-height:100vh;
+    }
+    button,input,textarea,select { font:inherit; }
+    button { cursor:pointer; }
+    .hidden { display:none!important; }
+    .muted { color:var(--muted); }
+    .orange { color:var(--orange); }
+
+    /* LOGIN */
+    #loginPanel {
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:20px;
+      background:
+        radial-gradient(ellipse at 50% 0%,#4a210f44,transparent 55%),
+        var(--bg);
+    }
+    .login-card {
+      width:min(420px,100%);
+      padding:38px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:22px;
+      box-shadow:0 25px 90px #0008;
+    }
+    .brand-mark {
+      width:58px;
+      height:58px;
+      display:grid;
+      place-items:center;
+      background:#ff791f18;
+      border:1px solid #ff791f55;
+      border-radius:17px;
+      color:var(--orange);
+      font:800 25px Orbitron;
+      margin-bottom:22px;
+    }
+    .login-card h1 {
+      font:800 25px Orbitron;
+      margin:0 0 9px;
+    }
+    .login-card p { color:var(--muted);font-size:13px;line-height:1.6; }
+    .login-card form { margin-top:28px; }
+
+    /* APP LAYOUT */
+    .app { min-height:100vh; }
+    .sidebar {
+      width:250px;
+      position:fixed;
+      inset:0 auto 0 0;
+      background:#101013;
+      border-right:1px solid var(--line);
+      padding:25px 17px;
+      display:flex;
+      flex-direction:column;
+      z-index:10;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:4px 8px 28px;
+      border-bottom:1px solid var(--line);
+    }
+    .brand .brand-mark {
+      width:43px;height:43px;
+      margin:0;
+      border-radius:12px;
+      font-size:19px;
+    }
+    .brand-name {
+      font:800 16px Orbitron;
+      letter-spacing:1px;
+    }
+    .brand-sub {
+      color:var(--muted);
+      font-size:10px;
+      letter-spacing:2px;
+      margin-top:5px;
+    }
+    .nav-label {
+      color:#666671;
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:1.8px;
+      padding:26px 11px 11px;
+    }
+    #tabs { display:grid;gap:5px; }
+    .tab {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      width:100%;
+      border:0;
+      background:transparent;
+      color:#a5a5ae;
+      text-align:left;
+      padding:12px 13px;
+      border-radius:10px;
+      font-size:13px;
+      font-weight:600;
+      transition:.2s;
+    }
+    .tab:hover { background:#ffffff08;color:white; }
+    .tab.active {
+      color:var(--orange2);
+      background:#ff791f17;
+      box-shadow:inset 3px 0 var(--orange);
+    }
+    .tab-icon { width:19px;text-align:center;font-size:16px; }
+    .sidebar-bottom {
+      margin-top:auto;
+      border-top:1px solid var(--line);
+      padding-top:17px;
+    }
+    .server-mini {
+      background:#17171b;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:13px;
+      margin-bottom:15px;
+    }
+    .server-mini strong { font-size:12px; }
+    .server-mini small { display:block;color:var(--muted);margin-top:7px; }
+    .online-dot {
+      display:inline-block;
+      width:7px;height:7px;
+      background:var(--green);
+      border-radius:50%;
+      margin-right:7px;
+      box-shadow:0 0 9px #36cf8b88;
+    }
+
+    /* MAIN */
+    .main {
+      margin-left:250px;
+      min-height:100vh;
+      padding:28px 34px 45px;
+    }
+    .topbar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      margin-bottom:32px;
+    }
+    .eyebrow {
+      color:var(--orange);
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:2px;
+      margin-bottom:9px;
+    }
+    .welcome {
+      font:700 22px Orbitron;
+      margin:0;
+    }
+    .top-actions { display:flex;align-items:center;gap:10px; }
+    .admin-chip {
+      background:var(--panel2);
+      border:1px solid var(--line);
+      padding:9px 13px;
+      border-radius:11px;
+      font-size:12px;
+      color:#ddd;
+    }
+    .avatar {
+      width:37px;height:37px;
+      border-radius:12px;
+      display:grid;place-items:center;
+      background:#ff791f22;
+      color:var(--orange);
+      font-weight:800;
+    }
+    .page-heading {
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:15px;
+      margin-bottom:22px;
+    }
+    .page-heading h2 {
+      font:700 19px Orbitron;
+      margin:0 0 7px;
+    }
+    .page-heading p { margin:0;color:var(--muted);font-size:12px; }
+
+    /* CARDS */
+    .stats {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:15px;
+      margin-bottom:24px;
+    }
+    .stat-card {
+      position:relative;
+      overflow:hidden;
+      padding:19px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+    }
+    .stat-card:after {
+      content:"";
+      position:absolute;
+      width:90px;height:90px;
+      right:-35px;top:-35px;
+      border-radius:50%;
+      background:#ff791f12;
+    }
+    .stat-top {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:var(--muted);
+      font-size:11px;
+      font-weight:600;
+    }
+    .stat-icon {
+      width:32px;height:32px;
+      display:grid;place-items:center;
+      background:#ff791f18;
+      color:var(--orange);
+      border-radius:10px;
+      font-size:15px;
+    }
+    .stat-value {
+      font:700 28px Orbitron;
+      margin-top:18px;
+    }
+    .stat-note { font-size:10px;color:var(--muted);margin-top:7px; }
+
+    /* PANELS */
+    .panel {
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:20px;
+      margin-bottom:19px;
+      min-width:0;
+    }
+    .panel-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-bottom:18px;
+    }
+    .panel-head h3 {
+      font-size:13px;
+      margin:0;
+      font-weight:700;
+    }
+    .panel-head small { color:var(--muted);font-size:10px; }
+
+    .overview-grid {
+      display:grid;
+      grid-template-columns:1.5fr 1fr;
+      gap:18px;
+    }
+    .chart {
+      height:180px;
+      display:flex;
+      align-items:end;
+      gap:12px;
+      padding:15px 5px 0;
+      border-bottom:1px solid var(--line);
+    }
+    .chart-bar {
+      flex:1;
+      min-width:8px;
+      border-radius:6px 6px 0 0;
+      background:linear-gradient(0deg,#d94c0c,#ff9b45);
+      opacity:.8;
+    }
+    .chart-labels {
+      display:flex;justify-content:space-around;
+      color:var(--muted);font-size:10px;padding-top:10px;
+    }
+    .status-row {
+      display:flex;justify-content:space-between;
+      align-items:center;
+      padding:14px 0;
+      border-bottom:1px solid var(--line);
+      font-size:12px;
+    }
+    .status-row:last-child { border:0; }
+    .status-tag {
+      border-radius:30px;
+      padding:6px 10px;
+      font-size:10px;
+      color:var(--green);
+      background:#36cf8b15;
+    }
+
+    /* FORMS */
+    .form-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+    }
+    .field { display:grid;gap:7px;min-width:0; }
+    .field.full { grid-column:1/-1; }
+    .field label {
+      font-size:11px;
+      color:#b8b8c1;
+      font-weight:600;
+    }
+    input,textarea,select {
+      width:100%;
+      color:var(--text);
+      background:#0c0c0f;
+      border:1px solid #33333b;
+      border-radius:9px;
+      padding:11px 12px;
+      outline:none;
+      font-size:12px;
+    }
+    input:focus,textarea:focus,select:focus {
+      border-color:var(--orange);
+      box-shadow:0 0 0 3px #ff791f16;
+    }
+    textarea { resize:vertical;min-height:85px; }
+    input[type="checkbox"] { width:auto;accent-color:var(--orange); }
+    .check-field { display:flex;align-items:center;gap:9px;font-size:12px;color:#ccc; }
+    .btn {
+      border:1px solid #38383e;
+      border-radius:9px;
+      background:#202025;
+      color:#eee;
+      padding:10px 14px;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.4px;
+      transition:.2s;
+    }
+    .btn:hover { border-color:var(--orange);color:var(--orange2); }
+    .btn.primary {
+      background:var(--orange);
+      border-color:var(--orange);
+      color:#170c05;
+    }
+    .btn.primary:hover { background:var(--orange2); }
+    .btn.danger { color:#ff7777;border-color:#713333; }
+    .btn.small { padding:7px 10px;font-size:10px; }
+    .form-actions { display:flex;flex-wrap:wrap;gap:7px; }
+    .form-footer { display:flex;gap:9px;margin-top:16px;flex-wrap:wrap; }
+    .message { min-height:16px;font-size:11px;margin-top:12px; }
+    .preview-image {
+      display:none;
+      width:100%;
+      max-height:180px;
+      object-fit:cover;
+      border-radius:10px;
+      border:1px solid var(--line);
+      margin-top:10px;
+    }
+
+    /* TABLE */
+    .table-wrap { overflow-x:auto;width:100%; }
+    table {
+      width:100%;
+      min-width:650px;
+      border-collapse:collapse;
+      font-size:11px;
+    }
+    th {
+      color:#888894;
+      text-align:left;
+      font-size:9px;
+      letter-spacing:1px;
+      padding:12px;
+      background:#17171b;
+      white-space:nowrap;
+    }
+    td {
+      padding:13px 12px;
+      border-bottom:1px solid #25252b;
+      color:#d1d1d7;
+      max-width:260px;
+      overflow-wrap:anywhere;
+    }
+    tr:last-child td { border:0; }
+    td select { min-width:120px;padding:7px;font-size:10px; }
+    .empty {
+      text-align:center;
+      padding:45px 15px;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .pill {
+      display:inline-block;
+      padding:5px 9px;
+      border-radius:30px;
+      background:#ff791f18;
+      color:var(--orange2);
+      font-size:10px;
+    }
+    .global-message {
+      color:var(--muted);
+      font-size:11px;
+      min-height:16px;
+      margin-top:15px;
+    }
+    .footer {
+      text-align:center;
+      padding:25px 10px;
+      color:#666671;
+      font-size:10px;
+      letter-spacing:1px;
+    }
+    .mobile-menu { display:none; }
+
+    @media(max-width:1050px) {
+      .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .overview-grid { grid-template-columns:1fr; }
+    }
+    @media(max-width:720px) {
+      .sidebar {
+        width:100%;
+        height:auto;
+        position:relative;
+        padding:12px;
+        border-right:0;
+        border-bottom:1px solid var(--line);
+      }
+      .brand { padding:4px 5px 12px;border:0; }
+      .sidebar .nav-label,.sidebar-bottom { display:none; }
+      #tabs {
+        display:flex;
+        overflow-x:auto;
+        padding:8px 0 3px;
+      }
+      .tab {
+        width:auto;
+        flex:0 0 auto;
+        padding:10px;
+        font-size:11px;
+      }
+      .tab.active { box-shadow:inset 0 -2px var(--orange); }
+      .main { margin:0;padding:20px 14px 35px; }
+      .topbar { margin-bottom:24px; }
+      .welcome { font-size:16px; }
+      .admin-chip { display:none; }
+      .stats { gap:10px; }
+      .stat-card { padding:14px; }
+      .stat-value { font-size:22px; }
+      .form-grid { grid-template-columns:1fr; }
+      .field.full { grid-column:auto; }
+      .page-heading { align-items:start;flex-direction:column; }
+    }
+    @media(max-width:370px) {
+      .stats { grid-template-columns:1fr; }
     }
   </style>
 </head>
 
 <body>
-<div class="wrap">
 
-  <header class="top">
-    <div class="brand">
-      <div class="mark">F</div>
-      <div>FALCON MC<small>OWNER CONTROL CENTER</small></div>
-    </div>
-    <button id="logoutBtn" class="btn danger hidden">LOG OUT</button>
-  </header>
-
-  <!-- LOGIN -->
-  <section id="loginPanel" class="panel login">
-    <p class="accent" style="font-weight:900;letter-spacing:2px">RESTRICTED ACCESS</p>
-    <h1>ADMIN <span>LOGIN</span></h1>
-    <p class="muted">Sign in with your owner credentials.</p>
+<!-- LOGIN -->
+<section id="loginPanel">
+  <div class="login-card">
+    <div class="brand-mark">F</div>
+    <div class="eyebrow">FALCON MC CONTROL CENTER</div>
+    <h1>ADMIN <span class="orange">PORTAL</span></h1>
+    <p>Sign in with your authorized Falcon MC administrator account.</p>
 
     <form id="loginForm">
       <div class="field">
-        <label>ADMIN USERNAME</label>
-        <input id="username" autocomplete="username" required>
+        <label>ADMIN EMAIL</label>
+        <input id="username" type="email" placeholder="admin@example.com" required autocomplete="username">
       </div>
-
-      <div class="field">
-        <label>ADMIN PASSWORD</label>
-        <input id="password" type="password" autocomplete="current-password" required>
+      <div class="field" style="margin-top:16px">
+        <label>PASSWORD</label>
+        <input id="password" type="password" placeholder="Enter your password" required autocomplete="current-password">
       </div>
-
-      <button class="btn primary" style="width:100%">ACCESS DASHBOARD</button>
+      <button class="btn primary" type="submit" style="width:100%;margin-top:22px;padding:13px">
+        SIGN IN TO DASHBOARD
+      </button>
+      <div id="loginMsg" class="message"></div>
     </form>
+    <p style="font-size:10px;margin-top:25px">SECURE ADMIN ACCESS • FALCON MC</p>
+  </div>
+</section>
 
-    <div id="loginMsg" class="msg" role="status"></div>
-  </section>
+<!-- APP -->
+<div id="dashboard" class="app hidden">
 
-
-  <!-- DASHBOARD -->
-  <main id="dashboard" class="hidden">
-
-    <div class="section-head">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">F</div>
       <div>
-        <p class="accent" style="font-weight:900;letter-spacing:2px;margin:0">SYSTEM OVERVIEW</p>
-        <h1>ADMIN <span>DASHBOARD</span></h1>
-        <p class="muted">Manage your server community and website content.</p>
+        <div class="brand-name">FALCON MC</div>
+        <div class="brand-sub">ADMIN CONTROL</div>
       </div>
-      <button id="refreshBtn" class="btn">↻ REFRESH</button>
     </div>
 
-
-    <!-- STATS -->
-    <div class="stats">
-      <div class="stat"><small>REGISTERED PLAYERS</small><b id="playersCount">0</b></div>
-      <div class="stat"><small>TOTAL ORDERS</small><b id="ordersCount">0</b></div>
-      <div class="stat"><small>NEWS POSTS</small><b id="newsCount">0</b></div>
-      <div class="stat"><small>FEEDBACK ITEMS</small><b id="feedbackCount">0</b></div>
-    </div>
-
-
-    <!-- TABS -->
-    <nav class="tabs" id="tabs">
-      <button class="tab active" data-tab="players">PLAYERS</button>
-      <button class="tab" data-tab="orders">ORDERS</button>
-      <button class="tab" data-tab="news">NEWS</button>
-      <button class="tab" data-tab="events">EVENTS</button>
-      <button class="tab" data-tab="banners">BANNERS</button>
-      <button class="tab" data-tab="feedback">FEEDBACK</button>
-      <button class="tab" data-tab="logs">ADMIN LOGS</button>
+    <div class="nav-label">MAIN MENU</div>
+    <nav id="tabs">
+      <button class="tab active" data-tab="dashboard"><span class="tab-icon">▦</span>Dashboard</button>
+      <button class="tab" data-tab="players"><span class="tab-icon">♟</span>Players</button>
+      <button class="tab" data-tab="orders"><span class="tab-icon">▤</span>Orders</button>
+      <button class="tab" data-tab="news"><span class="tab-icon">▣</span>News</button>
+      <button class="tab" data-tab="events"><span class="tab-icon">◷</span>Events</button>
+      <button class="tab" data-tab="banners"><span class="tab-icon">▧</span>Banners</button>
+      <button class="tab" data-tab="feedback"><span class="tab-icon">✉</span>Feedback</button>
+      <button class="tab" data-tab="logs"><span class="tab-icon">≡</span>Admin Logs</button>
     </nav>
 
+    <div class="sidebar-bottom">
+      <div class="server-mini">
+        <strong>FALCON MC SERVER</strong>
+        <small><span class="online-dot"></span>Server status depends on live connection</small>
+      </div>
+      <button id="logoutBtn" class="btn danger" style="width:100%">↪ LOG OUT</button>
+    </div>
+  </aside>
 
-    <!-- DATA TABLE -->
-    <section class="panel">
-      <div class="section-head">
-        <h2 id="tableTitle">Players</h2>
-        <span id="statusText" class="pill">Connected</span>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">FALCON MC / MANAGEMENT</div>
+        <h1 class="welcome">Welcome, <span class="orange">Admin.</span></h1>
+      </div>
+      <div class="top-actions">
+        <div class="admin-chip">CONTROL CENTER</div>
+        <div class="avatar">F</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD OVERVIEW -->
+    <section id="overview">
+      <div class="page-heading">
+        <div>
+          <h2>Dashboard Overview</h2>
+          <p>Monitor and manage your Falcon MC community.</p>
+        </div>
+        <button id="refreshBtn" class="btn">↻ REFRESH DATA</button>
       </div>
 
-      <div id="tableArea" class="table-wrap"></div>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-top">TOTAL PLAYERS <span class="stat-icon">♟</span></div>
+          <div class="stat-value" id="playersCount">—</div>
+          <div class="stat-note">Registered player profiles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">TOTAL ORDERS <span class="stat-icon">▤</span></div>
+          <div class="stat-value" id="ordersCount">—</div>
+          <div class="stat-note">All recorded orders</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">PUBLISHED NEWS <span class="stat-icon">▣</span></div>
+          <div class="stat-value" id="newsCount">—</div>
+          <div class="stat-note">News entries</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">FEEDBACK <span class="stat-icon">✉</span></div>
+          <div class="stat-value" id="feedbackCount">—</div>
+          <div class="stat-note">Player messages</div>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>SERVER ANALYTICS</h3>
+            <small>Dashboard overview</small>
+          </div>
+          <div class="chart" aria-label="Decorative analytics placeholder">
+            <div class="chart-bar" style="height:35%"></div>
+            <div class="chart-bar" style="height:52%"></div>
+            <div class="chart-bar" style="height:43%"></div>
+            <div class="chart-bar" style="height:72%"></div>
+            <div class="chart-bar" style="height:57%"></div>
+            <div class="chart-bar" style="height:85%"></div>
+            <div class="chart-bar" style="height:66%"></div>
+            <div class="chart-bar" style="height:94%"></div>
+          </div>
+          <div class="chart-labels">
+            <span>MON</span><span>TUE</span><span>WED</span><span>THU</span>
+            <span>FRI</span><span>SAT</span><span>SUN</span>
+          </div>
+          <p class="muted" style="font-size:10px;margin:14px 0 0">Illustrative chart — live analytics not connected yet.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>SERVER STATUS</h3>
+            <small>Connection overview</small>
+          </div>
+          <div class="status-row">
+            <span>Java Edition</span>
+            <span class="status-tag">Awaiting connection</span>
+          </div>
+          <div class="status-row">
+            <span>Bedrock Edition</span>
+            <span class="status-tag">Awaiting connection</span>
+          </div>
+          <div class="status-row">
+            <span>Database</span>
+            <span class="status-tag">Supabase</span>
+          </div>
+        </div>
+      </div>
     </section>
 
+    <!-- DATA MANAGEMENT -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">MANAGEMENT</div>
+          <h3 id="tableTitle">Players</h3>
+        </div>
+        <small>FALCON MC DATABASE</small>
+      </div>
+      <div id="tableArea" class="table-wrap">
+        <div class="empty">Loading dashboard data...</div>
+      </div>
+      <div id="globalMsg" class="global-message"></div>
+    </section>
 
     <!-- NEWS AND EVENT FORMS -->
-    <section id="contentForms" class="grid2" style="margin-top:16px">
-
-      <form id="newsForm" class="panel">
-        <h2>Add News</h2>
-
-        <div class="field">
-          <label>TITLE</label>
-          <input id="newsTitle" required>
+    <section id="contentForms" class="hidden">
+      <div class="panel" id="newsPanel">
+        <div class="panel-head">
+          <h3>CREATE NEWS</h3>
+          <small>COMMUNITY UPDATES</small>
         </div>
+        <form id="newsForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label>NEWS TITLE</label>
+              <input id="newsTitle" required maxlength="150" placeholder="Enter news title">
+            </div>
+            <div class="field full">
+              <label>DESCRIPTION</label>
+              <textarea id="newsDescription" required placeholder="Write your announcement..."></textarea>
+            </div>
+            <div class="field full">
+              <label class="check-field">
+                <input id="newsPublished" type="checkbox">
+                Publish this news
+              </label>
+            </div>
+          </div>
+          <div class="form-footer">
+            <button class="btn primary" type="submit">PUBLISH NEWS</button>
+          </div>
+          <div id="newsMsg" class="message"></div>
+        </form>
+      </div>
 
-        <div class="field">
-          <label>DESCRIPTION</label>
-          <textarea id="newsDescription" rows="3" required></textarea>
+      <div class="panel" id="eventPanel">
+        <div class="panel-head">
+          <h3>CREATE EVENT</h3>
+          <small>SERVER EVENTS</small>
         </div>
-
-        <label class="muted">
-          <input id="newsPublished" type="checkbox">
-          Publish immediately
-        </label>
-
-        <p><button class="btn primary">ADD NEWS</button></p>
-        <div id="newsMsg" class="msg"></div>
-      </form>
-
-
-      <form id="eventForm" class="panel">
-        <h2>Add Event</h2>
-
-        <div class="field">
-          <label>TITLE</label>
-          <input id="eventTitle" required>
-        </div>
-
-        <div class="field">
-          <label>DESCRIPTION</label>
-          <textarea id="eventDescription" rows="3" required></textarea>
-        </div>
-
-        <div class="field">
-          <label>DATE</label>
-          <input id="eventDate" type="date" required>
-        </div>
-
-        <div class="field">
-          <label>STATUS</label>
-          <select id="eventStatus">
-            <option>Upcoming</option>
-            <option>Live</option>
-            <option>Completed</option>
-            <option>Cancelled</option>
-          </select>
-        </div>
-
-        <p><button class="btn primary">ADD EVENT</button></p>
-        <div id="eventMsg" class="msg"></div>
-      </form>
-
+        <form id="eventForm">
+          <div class="form-grid">
+            <div class="field">
+              <label>EVENT TITLE</label>
+              <input id="eventTitle" required maxlength="150" placeholder="Event name">
+            </div>
+            <div class="field">
+              <label>EVENT DATE</label>
+              <input id="eventDate" type="datetime-local" required>
+            </div>
+            <div class="field full">
+              <label>DESCRIPTION</label>
+              <textarea id="eventDescription" required placeholder="Event details..."></textarea>
+            </div>
+            <div class="field">
+              <label>STATUS</label>
+              <select id="eventStatus">
+                <option>Upcoming</option>
+                <option>Live</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-footer">
+            <button class="btn primary" type="submit">CREATE EVENT</button>
+          </div>
+          <div id="eventMsg" class="message"></div>
+        </form>
+      </div>
     </section>
 
-
-    <!-- DYNAMIC BANNER SCHEDULER -->
-    <section id="bannerForms" class="hidden" style="margin-top:16px">
-
-      <form id="bannerForm" class="panel">
-
-        <div class="section-head">
+    <!-- BANNER MANAGEMENT -->
+    <section id="bannerForms" class="hidden">
+      <div class="panel">
+        <div class="panel-head">
           <div>
-            <p class="accent" style="font-weight:900;letter-spacing:2px;margin:0">HOMEPAGE CONTROL</p>
-            <h2 id="bannerFormTitle">Create Scheduled Banner</h2>
-            <p class="muted">Schedule homepage banners without editing index.html.</p>
+            <div class="eyebrow">HOMEPAGE CONTROL</div>
+            <h3 id="bannerFormTitle">Create Scheduled Banner</h3>
           </div>
-          <span class="pill">IST / UTC+5:30</span>
+          <small>TIMEZONE: IST</small>
         </div>
 
-        <input type="hidden" id="bannerId">
+        <form id="bannerForm">
+          <input id="bannerId" type="hidden">
 
-        <div class="grid2">
-
-          <div>
-            <div class="field">
+          <div class="form-grid">
+            <div class="field full">
               <label>BANNER TITLE</label>
-              <input id="bannerTitle" maxlength="100" placeholder="Example: HAPPY NEW YEAR 2027" required>
+              <input id="bannerTitle" required maxlength="150" placeholder="Banner heading">
+            </div>
+
+            <div class="field full">
+              <label>DESCRIPTION</label>
+              <textarea id="bannerDescription" placeholder="Banner description"></textarea>
+            </div>
+
+            <div class="field full">
+              <label>IMAGE URL (HTTPS)</label>
+              <input id="bannerImageURL" type="url" required placeholder="https://example.com/banner.jpg">
+              <img id="bannerImagePreview" class="preview-image" alt="Banner preview">
             </div>
 
             <div class="field">
-              <label>BANNER DESCRIPTION</label>
-              <textarea id="bannerDescription" rows="4" maxlength="500" placeholder="Enter banner description..." required></textarea>
+              <label>BUTTON 1 TEXT</label>
+              <input id="bannerButton1Text" placeholder="JOIN NOW">
+            </div>
+            <div class="field">
+              <label>BUTTON 1 URL</label>
+              <input id="bannerButton1URL" type="url" placeholder="https://...">
             </div>
 
             <div class="field">
-              <label>BACKGROUND IMAGE HTTPS URL</label>
-              <input id="bannerImageURL" type="url" placeholder="https://example.com/banner.jpg" required>
-              <p class="form-note">Use a publicly accessible HTTPS image URL.</p>
-              <img id="bannerImagePreview" class="banner-preview" alt="Banner preview">
-            </div>
-          </div>
-
-          <div>
-            <h3 class="accent">BUTTON 1</h3>
-
-            <div class="field">
-              <label>BUTTON TEXT</label>
-              <input id="bannerButton1Text" placeholder="JOIN SERVER">
-            </div>
-
-            <div class="field">
-              <label>BUTTON URL</label>
-              <input id="bannerButton1URL" placeholder="join.html or https://example.com">
-            </div>
-
-            <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-
-            <h3 class="accent">BUTTON 2</h3>
-
-            <div class="field">
-              <label>BUTTON TEXT</label>
+              <label>BUTTON 2 TEXT</label>
               <input id="bannerButton2Text" placeholder="LEARN MORE">
             </div>
+            <div class="field">
+              <label>BUTTON 2 URL</label>
+              <input id="bannerButton2URL" type="url" placeholder="https://...">
+            </div>
 
             <div class="field">
-              <label>BUTTON URL</label>
-              <input id="bannerButton2URL" placeholder="lifesteal.html or https://example.com">
+              <label>START DATE & TIME (IST)</label>
+              <input id="bannerStartAt" type="datetime-local" required>
+            </div>
+            <div class="field">
+              <label>END DATE & TIME (IST)</label>
+              <input id="bannerEndAt" type="datetime-local" required>
+            </div>
+
+            <div class="field">
+              <label>PRIORITY</label>
+              <input id="bannerPriority" type="number" value="0" min="0" max="9999">
+            </div>
+            <div class="field">
+              <label class="check-field">
+                <input id="bannerEnabled" type="checkbox" checked>
+                Enable this banner
+              </label>
             </div>
           </div>
 
-        </div>
-
-
-        <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-
-        <h3>SCHEDULING SETTINGS</h3>
-
-        <div class="grid2">
-
-          <div class="field">
-            <label>START DATE & TIME (IST)</label>
-            <input id="bannerStartAt" type="datetime-local" required>
+          <div class="form-footer">
+            <button id="bannerSubmitBtn" class="btn primary" type="submit">SAVE BANNER</button>
+            <button id="bannerCancelBtn" class="btn hidden" type="button">CANCEL EDIT</button>
+            <button id="bannerResetBtn" class="btn" type="button">RESET FORM</button>
           </div>
-
-          <div class="field">
-            <label>END DATE & TIME (IST)</label>
-            <input id="bannerEndAt" type="datetime-local" required>
-          </div>
-
-          <div class="field">
-            <label>PRIORITY</label>
-            <input id="bannerPriority" type="number" value="0" min="0" max="9999" required>
-            <p class="form-note">Higher number = higher priority.</p>
-          </div>
-
-          <div class="field">
-            <label>STATUS</label>
-            <label class="checkline">
-              <input id="bannerEnabled" type="checkbox" checked>
-              Enable this banner
-            </label>
-          </div>
-
-        </div>
-
-
-        <div class="form-actions">
-          <button id="bannerSubmitBtn" class="btn primary" type="submit">SAVE BANNER</button>
-          <button id="bannerCancelBtn" class="btn hidden" type="button">CANCEL EDIT</button>
-          <button id="bannerResetBtn" class="btn" type="reset">CLEAR FORM</button>
-        </div>
-
-        <p class="form-note">
-          The banner will automatically become active during its scheduled period.
-          When no banner is active, your original homepage hero will be shown.
-        </p>
-
-        <div id="bannerMsg" class="msg"></div>
-
-      </form>
-
+          <div id="bannerMsg" class="message"></div>
+        </form>
+      </div>
     </section>
 
-
-    <div id="globalMsg" class="msg"></div>
-
+    <footer class="footer">
+      FALCON MC • PLAY • CONNECT • GROW TOGETHER
+    </footer>
   </main>
-
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
 <script src="js/admin.js"></script>
 
 </body>
