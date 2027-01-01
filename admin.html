@@ -5,75 +5,333 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#080706">
   <title>FALCON MC | Admin Dashboard</title>
+
   <style>
     :root{--bg:#090807;--panel:#15110f;--panel2:#1d1714;--line:#39251f;--red:#ed4b32;--orange:#ff8757;--text:#f5eee9;--muted:#aa9991;--green:#52d49a}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#32160f 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,Arial,sans-serif}
-    button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1250px;margin:auto;padding:28px}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#ff7950,#9f1e16);display:grid;place-items:center;font-size:22px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px}
-    .btn{border:1px solid var(--line);border-radius:9px;background:#211713;color:var(--text);padding:10px 14px;font-weight:800}.btn.primary{background:linear-gradient(120deg,#f15b3c,#a8241b);border:0}.btn.danger{color:#ff927d}.btn:hover{filter:brightness(1.15)}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 80% 0,#32160f 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,Arial,sans-serif}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .wrap{max-width:1250px;margin:auto;padding:28px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
+    .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#ff7950,#9f1e16);display:grid;place-items:center;font-size:22px}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px}
+    .btn{border:1px solid var(--line);border-radius:9px;background:#211713;color:var(--text);padding:10px 14px;font-weight:800}
+    .btn.primary{background:linear-gradient(120deg,#f15b3c,#a8241b);border:0}
+    .btn.danger{color:#ff927d}
+    .btn:hover{filter:brightness(1.15)}
+    .btn.small{padding:7px 10px;font-size:11px}
     .panel{background:linear-gradient(145deg,rgba(35,25,21,.96),rgba(17,14,12,.96));border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 18px 60px #0005}
-    h1{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:0 0 8px}h1 span,.accent{color:var(--orange)}.muted{color:var(--muted)}.login{max-width:430px;margin:8vh auto}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:12px;color:#c8b5ac;font-weight:800;letter-spacing:1px}.field input,.field textarea,.field select{width:100%;background:#0d0b0a;color:var(--text);border:1px solid #49312a;border-radius:8px;padding:12px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--orange)}
-    .hidden{display:none!important}.msg{min-height:22px;color:var(--orange);font-size:13px;margin-top:10px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}.stat{background:#17110f;border:1px solid var(--line);border-radius:13px;padding:17px}.stat small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px}.stat b{font-size:27px}
-    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{background:#17110f;color:#cbbab1;border:1px solid var(--line);padding:10px 14px;border-radius:9px;font-weight:800}.tab.active{background:#6f2419;color:white;border-color:#b94731}
-    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section-head h2{margin:0;font-size:22px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #382720;font-size:13px}th{color:#d99b83;font-size:11px;letter-spacing:1px}td{color:#eee4de}.empty{padding:25px;text-align:center;color:var(--muted)}
-    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-actions{display:flex;gap:8px;flex-wrap:wrap}.pill{display:inline-block;padding:3px 8px;border-radius:30px;background:#30201a;color:#ffb08f;font-size:11px}
-    @media(max-width:760px){.wrap{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.top{align-items:flex-start}.brand{font-size:13px}}
+    h1{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:0 0 8px}
+    h1 span,.accent{color:var(--orange)}
+    .muted{color:var(--muted)}
+    .login{max-width:430px;margin:8vh auto}
+    .field{display:grid;gap:6px;margin:14px 0}
+    .field label{font-size:12px;color:#c8b5ac;font-weight:800;letter-spacing:1px}
+    .field input,.field textarea,.field select{width:100%;background:#0d0b0a;color:var(--text);border:1px solid #49312a;border-radius:8px;padding:12px;outline:none}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--orange)}
+    .hidden{display:none!important}
+    .msg{min-height:22px;color:var(--orange);font-size:13px;margin-top:10px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}
+    .stat{background:#17110f;border:1px solid var(--line);border-radius:13px;padding:17px}
+    .stat small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px}
+    .stat b{font-size:27px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+    .tab{background:#17110f;color:#cbbab1;border:1px solid var(--line);padding:10px 14px;border-radius:9px;font-weight:800}
+    .tab.active{background:#6f2419;color:white;border-color:#b94731}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+    .section-head h2{margin:0;font-size:22px}
+    .table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;min-width:650px}
+    th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #382720;font-size:13px}
+    th{color:#d99b83;font-size:11px;letter-spacing:1px}
+    td{color:#eee4de}
+    .empty{padding:25px;text-align:center;color:var(--muted)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .form-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{display:inline-block;padding:3px 8px;border-radius:30px;background:#30201a;color:#ffb08f;font-size:11px}
+    .form-note{font-size:12px;color:var(--muted);margin-top:5px}
+    .banner-preview{width:100%;max-height:190px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:none;margin-top:10px}
+    .checkline{display:flex;align-items:center;gap:9px;color:#d9c9c0;margin:12px 0}
+    .checkline input{accent-color:var(--red);width:17px;height:17px}
+    @media(max-width:760px){
+      .wrap{padding:16px}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .grid2{grid-template-columns:1fr}
+      .top{align-items:flex-start}
+      .brand{font-size:13px}
+    }
   </style>
 </head>
+
 <body>
 <div class="wrap">
+
   <header class="top">
-    <div class="brand"><div class="mark">F</div><div>FALCON MC<small>OWNER CONTROL CENTER</small></div></div>
+    <div class="brand">
+      <div class="mark">F</div>
+      <div>FALCON MC<small>OWNER CONTROL CENTER</small></div>
+    </div>
     <button id="logoutBtn" class="btn danger hidden">LOG OUT</button>
   </header>
 
+  <!-- LOGIN -->
   <section id="loginPanel" class="panel login">
     <p class="accent" style="font-weight:900;letter-spacing:2px">RESTRICTED ACCESS</p>
     <h1>ADMIN <span>LOGIN</span></h1>
     <p class="muted">Sign in with your owner credentials.</p>
+
     <form id="loginForm">
-      <div class="field"><label>ADMIN USERNAME</label><input id="username" autocomplete="username" required></div>
-      <div class="field"><label>ADMIN PASSWORD</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <div class="field">
+        <label>ADMIN USERNAME</label>
+        <input id="username" autocomplete="username" required>
+      </div>
+
+      <div class="field">
+        <label>ADMIN PASSWORD</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+      </div>
+
       <button class="btn primary" style="width:100%">ACCESS DASHBOARD</button>
     </form>
+
     <div id="loginMsg" class="msg" role="status"></div>
   </section>
 
+
+  <!-- DASHBOARD -->
   <main id="dashboard" class="hidden">
-    <div class="section-head"><div><p class="accent" style="font-weight:900;letter-spacing:2px;margin:0">SYSTEM OVERVIEW</p><h1>ADMIN <span>DASHBOARD</span></h1><p class="muted">Manage your server community and website content.</p></div><button id="refreshBtn" class="btn">↻ REFRESH</button></div>
+
+    <div class="section-head">
+      <div>
+        <p class="accent" style="font-weight:900;letter-spacing:2px;margin:0">SYSTEM OVERVIEW</p>
+        <h1>ADMIN <span>DASHBOARD</span></h1>
+        <p class="muted">Manage your server community and website content.</p>
+      </div>
+      <button id="refreshBtn" class="btn">↻ REFRESH</button>
+    </div>
+
+
+    <!-- STATS -->
     <div class="stats">
       <div class="stat"><small>REGISTERED PLAYERS</small><b id="playersCount">0</b></div>
       <div class="stat"><small>TOTAL ORDERS</small><b id="ordersCount">0</b></div>
       <div class="stat"><small>NEWS POSTS</small><b id="newsCount">0</b></div>
       <div class="stat"><small>FEEDBACK ITEMS</small><b id="feedbackCount">0</b></div>
     </div>
+
+
+    <!-- TABS -->
     <nav class="tabs" id="tabs">
-      <button class="tab active" data-tab="players">PLAYERS</button><button class="tab" data-tab="orders">ORDERS</button><button class="tab" data-tab="news">NEWS</button><button class="tab" data-tab="events">EVENTS</button><button class="tab" data-tab="feedback">FEEDBACK</button><button class="tab" data-tab="logs">ADMIN LOGS</button>
+      <button class="tab active" data-tab="players">PLAYERS</button>
+      <button class="tab" data-tab="orders">ORDERS</button>
+      <button class="tab" data-tab="news">NEWS</button>
+      <button class="tab" data-tab="events">EVENTS</button>
+      <button class="tab" data-tab="banners">BANNERS</button>
+      <button class="tab" data-tab="feedback">FEEDBACK</button>
+      <button class="tab" data-tab="logs">ADMIN LOGS</button>
     </nav>
+
+
+    <!-- DATA TABLE -->
     <section class="panel">
-      <div class="section-head"><h2 id="tableTitle">Players</h2><span id="statusText" class="pill">Connected</span></div>
+      <div class="section-head">
+        <h2 id="tableTitle">Players</h2>
+        <span id="statusText" class="pill">Connected</span>
+      </div>
+
       <div id="tableArea" class="table-wrap"></div>
     </section>
+
+
+    <!-- NEWS AND EVENT FORMS -->
     <section id="contentForms" class="grid2" style="margin-top:16px">
+
       <form id="newsForm" class="panel">
         <h2>Add News</h2>
-        <div class="field"><label>TITLE</label><input id="newsTitle" required></div>
-        <div class="field"><label>DESCRIPTION</label><textarea id="newsDescription" rows="3" required></textarea></div>
-        <label class="muted"><input id="newsPublished" type="checkbox"> Publish immediately</label>
-        <p><button class="btn primary">ADD NEWS</button></p><div id="newsMsg" class="msg"></div>
+
+        <div class="field">
+          <label>TITLE</label>
+          <input id="newsTitle" required>
+        </div>
+
+        <div class="field">
+          <label>DESCRIPTION</label>
+          <textarea id="newsDescription" rows="3" required></textarea>
+        </div>
+
+        <label class="muted">
+          <input id="newsPublished" type="checkbox">
+          Publish immediately
+        </label>
+
+        <p><button class="btn primary">ADD NEWS</button></p>
+        <div id="newsMsg" class="msg"></div>
       </form>
+
+
       <form id="eventForm" class="panel">
         <h2>Add Event</h2>
-        <div class="field"><label>TITLE</label><input id="eventTitle" required></div>
-        <div class="field"><label>DESCRIPTION</label><textarea id="eventDescription" rows="3" required></textarea></div>
-        <div class="field"><label>DATE</label><input id="eventDate" type="date" required></div>
-        <div class="field"><label>STATUS</label><select id="eventStatus"><option>Upcoming</option><option>Live</option><option>Completed</option><option>Cancelled</option></select></div>
-        <p><button class="btn primary">ADD EVENT</button></p><div id="eventMsg" class="msg"></div>
+
+        <div class="field">
+          <label>TITLE</label>
+          <input id="eventTitle" required>
+        </div>
+
+        <div class="field">
+          <label>DESCRIPTION</label>
+          <textarea id="eventDescription" rows="3" required></textarea>
+        </div>
+
+        <div class="field">
+          <label>DATE</label>
+          <input id="eventDate" type="date" required>
+        </div>
+
+        <div class="field">
+          <label>STATUS</label>
+          <select id="eventStatus">
+            <option>Upcoming</option>
+            <option>Live</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+
+        <p><button class="btn primary">ADD EVENT</button></p>
+        <div id="eventMsg" class="msg"></div>
       </form>
+
     </section>
+
+
+    <!-- DYNAMIC BANNER SCHEDULER -->
+    <section id="bannerForms" class="hidden" style="margin-top:16px">
+
+      <form id="bannerForm" class="panel">
+
+        <div class="section-head">
+          <div>
+            <p class="accent" style="font-weight:900;letter-spacing:2px;margin:0">HOMEPAGE CONTROL</p>
+            <h2 id="bannerFormTitle">Create Scheduled Banner</h2>
+            <p class="muted">Schedule homepage banners without editing index.html.</p>
+          </div>
+          <span class="pill">IST / UTC+5:30</span>
+        </div>
+
+        <input type="hidden" id="bannerId">
+
+        <div class="grid2">
+
+          <div>
+            <div class="field">
+              <label>BANNER TITLE</label>
+              <input id="bannerTitle" maxlength="100" placeholder="Example: HAPPY NEW YEAR 2027" required>
+            </div>
+
+            <div class="field">
+              <label>BANNER DESCRIPTION</label>
+              <textarea id="bannerDescription" rows="4" maxlength="500" placeholder="Enter banner description..." required></textarea>
+            </div>
+
+            <div class="field">
+              <label>BACKGROUND IMAGE HTTPS URL</label>
+              <input id="bannerImageURL" type="url" placeholder="https://example.com/banner.jpg" required>
+              <p class="form-note">Use a publicly accessible HTTPS image URL.</p>
+              <img id="bannerImagePreview" class="banner-preview" alt="Banner preview">
+            </div>
+          </div>
+
+          <div>
+            <h3 class="accent">BUTTON 1</h3>
+
+            <div class="field">
+              <label>BUTTON TEXT</label>
+              <input id="bannerButton1Text" placeholder="JOIN SERVER">
+            </div>
+
+            <div class="field">
+              <label>BUTTON URL</label>
+              <input id="bannerButton1URL" placeholder="join.html or https://example.com">
+            </div>
+
+            <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+
+            <h3 class="accent">BUTTON 2</h3>
+
+            <div class="field">
+              <label>BUTTON TEXT</label>
+              <input id="bannerButton2Text" placeholder="LEARN MORE">
+            </div>
+
+            <div class="field">
+              <label>BUTTON URL</label>
+              <input id="bannerButton2URL" placeholder="lifesteal.html or https://example.com">
+            </div>
+          </div>
+
+        </div>
+
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+        <h3>SCHEDULING SETTINGS</h3>
+
+        <div class="grid2">
+
+          <div class="field">
+            <label>START DATE & TIME (IST)</label>
+            <input id="bannerStartAt" type="datetime-local" required>
+          </div>
+
+          <div class="field">
+            <label>END DATE & TIME (IST)</label>
+            <input id="bannerEndAt" type="datetime-local" required>
+          </div>
+
+          <div class="field">
+            <label>PRIORITY</label>
+            <input id="bannerPriority" type="number" value="0" min="0" max="9999" required>
+            <p class="form-note">Higher number = higher priority.</p>
+          </div>
+
+          <div class="field">
+            <label>STATUS</label>
+            <label class="checkline">
+              <input id="bannerEnabled" type="checkbox" checked>
+              Enable this banner
+            </label>
+          </div>
+
+        </div>
+
+
+        <div class="form-actions">
+          <button id="bannerSubmitBtn" class="btn primary" type="submit">SAVE BANNER</button>
+          <button id="bannerCancelBtn" class="btn hidden" type="button">CANCEL EDIT</button>
+          <button id="bannerResetBtn" class="btn" type="reset">CLEAR FORM</button>
+        </div>
+
+        <p class="form-note">
+          The banner will automatically become active during its scheduled period.
+          When no banner is active, your original homepage hero will be shown.
+        </p>
+
+        <div id="bannerMsg" class="msg"></div>
+
+      </form>
+
+    </section>
+
+
     <div id="globalMsg" class="msg"></div>
+
   </main>
+
 </div>
+
 <script src="js/admin.js"></script>
+
 </body>
 </html>
