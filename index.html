@@ -262,6 +262,112 @@
                 align-items:stretch;
             }
         }
+
+        /* DYNAMIC NEWS & EVENTS */
+
+        .dynamic-content-section {
+            max-width:1200px;
+            margin:65px auto;
+            padding:0 22px;
+        }
+
+        .dynamic-content-section .section-head {
+            margin-bottom:28px;
+        }
+
+        .dynamic-content-grid {
+            display:grid;
+            grid-template-columns:repeat(3,minmax(0,1fr));
+            gap:18px;
+        }
+
+        .dynamic-content-card {
+            display:flex;
+            flex-direction:column;
+            min-height:210px;
+            padding:24px;
+            color:#fff;
+            background:linear-gradient(145deg,#1b1411,#100d0c);
+            border:1px solid rgba(255,120,65,.2);
+            border-radius:12px;
+            transition:.25s ease;
+        }
+
+        .dynamic-content-card:hover {
+            transform:translateY(-5px);
+            border-color:#ff7040;
+            box-shadow:0 12px 30px rgba(0,0,0,.2);
+        }
+
+        .dynamic-content-card .content-date {
+            color:#ff986b;
+            font-size:.72rem;
+            font-weight:800;
+            letter-spacing:.1em;
+            margin-bottom:14px;
+        }
+
+        .dynamic-content-card h3 {
+            margin:0 0 12px;
+            font-size:1.15rem;
+            overflow-wrap:anywhere;
+        }
+
+        .dynamic-content-card p {
+            margin:0;
+            color:rgba(255,255,255,.7);
+            font-size:.9rem;
+            line-height:1.7;
+            overflow-wrap:anywhere;
+        }
+
+        .dynamic-content-empty {
+            grid-column:1 / -1;
+            padding:28px;
+            text-align:center;
+            color:rgba(255,255,255,.65);
+            background:rgba(255,255,255,.025);
+            border:1px solid rgba(255,255,255,.1);
+            border-radius:12px;
+        }
+
+        .dynamic-content-footer {
+            margin-top:22px;
+            text-align:center;
+        }
+
+        .dynamic-content-footer a {
+            display:inline-block;
+            padding:12px 22px;
+            color:#fff;
+            text-decoration:none;
+            font-size:.8rem;
+            font-weight:900;
+            letter-spacing:.08em;
+            border:1px solid #ff7040;
+            border-radius:5px;
+            transition:.2s ease;
+        }
+
+        .dynamic-content-footer a:hover {
+            background:#ff7040;
+        }
+
+        @media(max-width:800px) {
+            .dynamic-content-grid {
+                grid-template-columns:repeat(2,minmax(0,1fr));
+            }
+        }
+
+        @media(max-width:520px) {
+            .dynamic-content-grid {
+                grid-template-columns:1fr;
+            }
+
+            .dynamic-content-section {
+                margin:42px auto;
+            }
+        }
     </style>
 </head>
 
@@ -367,6 +473,44 @@
 
         <div class="falcon-launch-date">
             26 JANUARY 2027 · 12:01 PM IST
+        </div>
+    </section>
+
+    <!-- LATEST NEWS -->
+    <section class="dynamic-content-section" id="homepageNews">
+        <div class="section-head">
+            <div>
+                <span class="kicker">LATEST UPDATES</span>
+                <h2>FALCON MC <span>NEWS.</span></h2>
+            </div>
+            <p>Stay updated with the latest announcements and news from Falcon MC.</p>
+        </div>
+
+        <div class="dynamic-content-grid" id="homepageNewsList">
+            <div class="dynamic-content-empty">Loading latest news...</div>
+        </div>
+
+        <div class="dynamic-content-footer">
+            <a href="news.html">VIEW ALL NEWS ↗</a>
+        </div>
+    </section>
+
+    <!-- UPCOMING EVENTS -->
+    <section class="dynamic-content-section" id="homepageEvents">
+        <div class="section-head">
+            <div>
+                <span class="kicker">JOIN THE COMMUNITY</span>
+                <h2>UPCOMING <span>EVENTS.</span></h2>
+            </div>
+            <p>Discover upcoming tournaments, activities and community events.</p>
+        </div>
+
+        <div class="dynamic-content-grid" id="homepageEventsList">
+            <div class="dynamic-content-empty">Loading upcoming events...</div>
+        </div>
+
+        <div class="dynamic-content-footer">
+            <a href="events.html">VIEW ALL EVENTS ↗</a>
         </div>
     </section>
 
@@ -793,6 +937,152 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     loadBanners();
+
+})();
+
+/* FALCON MC HOMEPAGE NEWS & EVENTS */
+
+(function () {
+    "use strict";
+
+    const newsContainer = document.getElementById("homepageNewsList");
+    const eventsContainer = document.getElementById("homepageEventsList");
+
+    function showMessage(container, message) {
+        if (!container) return;
+
+        const element = document.createElement("div");
+        element.className = "dynamic-content-empty";
+        element.textContent = message;
+
+        container.replaceChildren(element);
+    }
+
+    function formatDate(value) {
+        if (!value) return "DATE TO BE ANNOUNCED";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "DATE TO BE ANNOUNCED";
+        }
+
+        return date.toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    function createCard(title, description, date, type) {
+        const card = document.createElement("article");
+        card.className = "dynamic-content-card";
+
+        const dateElement = document.createElement("span");
+        dateElement.className = "content-date";
+        dateElement.textContent = type + " · " + formatDate(date);
+
+        const heading = document.createElement("h3");
+        heading.textContent = title || "Untitled";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = description || "More details coming soon.";
+
+        card.append(dateElement, heading, paragraph);
+
+        return card;
+    }
+
+    async function loadNews() {
+        if (!newsContainer) return;
+
+        try {
+            const { data, error } = await window.supabaseClient
+                .from("news")
+                .select("title,description,created_at")
+                .eq("published", true)
+                .order("created_at", { ascending: false })
+                .limit(3);
+
+            if (error) throw error;
+
+            if (!data || data.length === 0) {
+                showMessage(newsContainer, "No published news available right now.");
+                return;
+            }
+
+            const cards = data.map(item =>
+                createCard(
+                    item.title,
+                    item.description,
+                    item.created_at,
+                    "NEWS"
+                )
+            );
+
+            newsContainer.replaceChildren(...cards);
+
+        } catch (error) {
+            console.error("Falcon MC news error:", error);
+            showMessage(newsContainer, "Unable to load news. Please try again later.");
+        }
+    }
+
+    async function loadEvents() {
+        if (!eventsContainer) return;
+
+        try {
+            const now = new Date().toISOString();
+
+            const { data, error } = await window.supabaseClient
+                .from("events")
+                .select("title,description,event_date")
+                .gte("event_date", now)
+                .order("event_date", { ascending: true })
+                .limit(3);
+
+            if (error) throw error;
+
+            if (!data || data.length === 0) {
+                showMessage(eventsContainer, "No upcoming events announced yet.");
+                return;
+            }
+
+            const cards = data.map(item =>
+                createCard(
+                    item.title,
+                    item.description,
+                    item.event_date,
+                    "EVENT"
+                )
+            );
+
+            eventsContainer.replaceChildren(...cards);
+
+        } catch (error) {
+            console.error("Falcon MC events error:", error);
+            showMessage(eventsContainer, "Unable to load events. Please try again later.");
+        }
+    }
+
+    async function initialize() {
+        if (!window.supabaseClient) {
+            showMessage(newsContainer, "News service unavailable.");
+            showMessage(eventsContainer, "Events service unavailable.");
+            return;
+        }
+
+        await Promise.all([
+            loadNews(),
+            loadEvents()
+        ]);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initialize);
+    } else {
+        initialize();
+    }
 
 })();
 </script>
