@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const API = "https://script.google.com/macros/s/AKfycbydAHeCDMBkJk04fhzKvxXYA22hVQrev7HvYLNLZMT8X_WO7uTkSwurt1I-SujVR1U/exec";
+  const API = "https://script.google.com/macros/s/AKfycbxS8TD3Eu7Xm2WgGN3lnOiK4pLtnXL_QT-U9W5ZVYNRwZUCljkZiMbBBwSUSDSzGFc9/exec";
 
   const $ = s => document.querySelector(s);
 
