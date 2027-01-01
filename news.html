@@ -1,89 +1,265 @@
 <!doctype html>
 <html lang="en">
-<head><meta name="description" content="Read news and announcements about Falcon MC Lifesteal SMP, community updates and server changes."><link rel="canonical" href="https://falconmc02.github.io/falcon-mc/news.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Falcon MC"><meta property="og:title" content="Falcon MC News & Updates | Server Announcements"><meta property="og:description" content="Latest Falcon MC news and announcements."><meta property="og:url" content="https://falconmc02.github.io/falcon-mc/news.html"><meta property="og:image" content="https://falconmc02.github.io/falcon-mc/assets/falcon-logo.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Falcon MC News & Updates | Server Announcements"><meta name="twitter:description" content="Latest Falcon MC news and announcements.">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<head>
+<meta name="description" content="Read news and announcements about Falcon MC Lifesteal SMP, community updates and server changes.">
+<link rel="canonical" href="https://falconmc02.github.io/falcon-mc/news.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Falcon MC">
+<meta property="og:title" content="Falcon MC News & Updates | Server Announcements">
+<meta property="og:description" content="Latest Falcon MC news and announcements.">
+<meta property="og:url" content="https://falconmc02.github.io/falcon-mc/news.html">
+<meta property="og:image" content="https://falconmc02.github.io/falcon-mc/assets/falcon-logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Falcon MC News & Updates | Server Announcements">
+<meta name="twitter:description" content="Latest Falcon MC news and announcements.">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080706">
+
 <title>Falcon MC News & Updates | Server Announcements</title>
 
 <link rel="icon" href="assets/falcon-logo.jpg">
-<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/nether-inferno.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nether-inferno.css">
 
 <style>
-.falcon-launch-countdown{max-width:1100px;margin:34px auto;padding:30px 22px;text-align:center;border:1px solid rgba(255,105,45,.38);border-radius:18px;background:linear-gradient(135deg,rgba(35,15,10,.96),rgba(12,9,8,.98));box-shadow:0 12px 40px rgba(0,0,0,.24)}
-.falcon-launch-countdown .launch-kicker{display:block;color:#ff9a62;font-size:.78rem;font-weight:800;letter-spacing:.2em}
-.falcon-launch-countdown h2{margin:10px 0 8px;font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.1;color:#fff}
+.falcon-launch-countdown{
+max-width:1100px;
+margin:34px auto;
+padding:30px 22px;
+text-align:center;
+border:1px solid rgba(255,105,45,.38);
+border-radius:18px;
+background:linear-gradient(135deg,rgba(35,15,10,.96),rgba(12,9,8,.98));
+box-shadow:0 12px 40px rgba(0,0,0,.24)
+}
+.falcon-launch-countdown .launch-kicker{
+display:block;
+color:#ff9a62;
+font-size:.78rem;
+font-weight:800;
+letter-spacing:.2em
+}
+.falcon-launch-countdown h2{
+margin:10px 0 8px;
+font-size:clamp(1.7rem,4vw,2.8rem);
+line-height:1.1;
+color:#fff
+}
 .falcon-launch-countdown h2 span{color:#ff713d}
-.falcon-launch-countdown .launch-sub{margin:0 auto 22px;color:#d6c7c0;max-width:650px}
-.falcon-countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:650px;margin:0 auto}
-.falcon-countdown-unit{padding:15px 8px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.045)}
-.falcon-countdown-unit strong{display:block;font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
-.falcon-countdown-unit span{display:block;margin-top:7px;color:#ffb18e;font-size:.7rem;font-weight:800;letter-spacing:.12em}
-.falcon-launch-date{margin-top:18px;color:#fff;font-weight:800;letter-spacing:.08em}
-.falcon-launch-finished{color:#ff9a62;font-weight:900;font-size:1.2rem}
-@media(max-width:480px){.falcon-launch-countdown{margin:22px 14px;padding:24px 14px}.falcon-countdown-units{gap:7px}.falcon-countdown-unit{padding:12px 4px}.falcon-countdown-unit span{font-size:.58rem;letter-spacing:.06em}}
+.falcon-launch-countdown .launch-sub{
+margin:0 auto 22px;
+color:#d6c7c0;
+max-width:650px
+}
+.falcon-countdown-units{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:12px;
+max-width:650px;
+margin:0 auto
+}
+.falcon-countdown-unit{
+padding:15px 8px;
+border:1px solid rgba(255,255,255,.12);
+border-radius:12px;
+background:rgba(255,255,255,.045)
+}
+.falcon-countdown-unit strong{
+display:block;
+font-size:clamp(1.7rem,5vw,2.7rem);
+line-height:1.1;
+color:#fff;
+font-variant-numeric:tabular-nums
+}
+.falcon-countdown-unit span{
+display:block;
+margin-top:7px;
+color:#ffb18e;
+font-size:.7rem;
+font-weight:800;
+letter-spacing:.12em
+}
+.falcon-launch-date{
+margin-top:18px;
+color:#fff;
+font-weight:800;
+letter-spacing:.08em
+}
+.falcon-launch-finished{
+color:#ff9a62;
+font-weight:900;
+font-size:1.2rem
+}
+@media(max-width:480px){
+.falcon-launch-countdown{
+margin:22px 14px;
+padding:24px 14px
+}
+.falcon-countdown-units{gap:7px}
+.falcon-countdown-unit{padding:12px 4px}
+.falcon-countdown-unit span{
+font-size:.58rem;
+letter-spacing:.06em
+}
+}
 </style>
 </head>
+
 <body>
+
 <div class="topline"></div>
+
 <header class="header">
-<a class="brand" href="index.html"><img src="assets/falcon-logo.jpg" alt="Falcon MC logo"><span><span class="brandname">FALCON <span>MC</span></span><small>LIFESTEAL NETWORK</small></span></a>
+<a class="brand" href="index.html">
+<img src="assets/falcon-logo.jpg" alt="Falcon MC logo">
+<span>
+<span class="brandname">FALCON <span>MC</span></span>
+<small>LIFESTEAL NETWORK</small>
+</span>
+</a>
+
 <button class="hamb" id="hamb" aria-label="Open navigation">☰</button>
+
 <nav class="nav" id="nav">
-<a href="index.html">HOME</a><a href="lifesteal.html">LIFESTEAL</a><a href="join.html">HOW TO JOIN</a><a href="leaderboard.html">LEADERBOARD</a><a href="news.html" class="active">NEWS</a><a href="shop.html">SHOP</a><a href="rules.html">RULES</a><a href="staff.html">STAFF</a><a href="player.html">PLAYER</a><a href="events.html">EVENTS</a><a href="feedback.html">FEEDBACK</a><a href="vote.html">VOTE</a><a class="discord-nav" href="https://discord.gg/CxnbXHZHGv" target="_blank" rel="noopener noreferrer">DISCORD ↗</a><a class="nav-cta" href="join.html">PLAY NOW ↗</a>
-</nav></header>
+<a href="index.html">HOME</a>
+<a href="lifesteal.html">LIFESTEAL</a>
+<a href="join.html">HOW TO JOIN</a>
+<a href="leaderboard.html">LEADERBOARD</a>
+<a href="news.html" class="active">NEWS</a>
+<a href="shop.html">SHOP</a>
+<a href="rules.html">RULES</a>
+<a href="staff.html">STAFF</a>
+<a href="player.html">PLAYER</a>
+<a href="events.html">EVENTS</a>
+<a href="feedback.html">FEEDBACK</a>
+<a href="vote.html">VOTE</a>
+<a class="discord-nav" href="https://discord.gg/CxnbXHZHGv" target="_blank" rel="noopener noreferrer">DISCORD ↗</a>
+<a class="nav-cta" href="join.html">PLAY NOW ↗</a>
+</nav>
+</header>
+
 <main>
-<section class="page-hero"><span class="kicker">OFFICIAL FALCON MC BULLETIN</span><h1 class="page-title">NEWS & <span>UPDATES</span></h1><p>ANNOUNCEMENTS · EVENTS · SERVER NEWS</p></section>
+
+<section class="page-hero">
+<span class="kicker">OFFICIAL FALCON MC BULLETIN</span>
+<h1 class="page-title">NEWS & <span>UPDATES</span></h1>
+<p>ANNOUNCEMENTS · EVENTS · SERVER NEWS</p>
+</section>
 
 <section class="falcon-launch-countdown" aria-label="Falcon MC launch countdown">
 <span class="launch-kicker">THE COUNTDOWN IS ON</span>
 <h2>FALCON MC <span>GRAND LAUNCH</span></h2>
 <p class="launch-sub">A new Minecraft adventure begins soon. Get ready to join the community!</p>
+
 <div class="falcon-countdown-units">
-<div class="falcon-countdown-unit"><strong data-unit="days">---</strong><span>DAYS</span></div>
-<div class="falcon-countdown-unit"><strong data-unit="hours">--</strong><span>HOURS</span></div>
-<div class="falcon-countdown-unit"><strong data-unit="minutes">--</strong><span>MINUTES</span></div>
-<div class="falcon-countdown-unit"><strong data-unit="seconds">--</strong><span>SECONDS</span></div>
+<div class="falcon-countdown-unit">
+<strong data-unit="days">---</strong>
+<span>DAYS</span>
 </div>
+<div class="falcon-countdown-unit">
+<strong data-unit="hours">--</strong>
+<span>HOURS</span>
+</div>
+<div class="falcon-countdown-unit">
+<strong data-unit="minutes">--</strong>
+<span>MINUTES</span>
+</div>
+<div class="falcon-countdown-unit">
+<strong data-unit="seconds">--</strong>
+<span>SECONDS</span>
+</div>
+</div>
+
 <div class="falcon-launch-date">26 JANUARY 2027 · 12:01 PM IST</div>
 </section>
 
 <section class="section">
-<div class="section-head"><div><span class="kicker">STAY IN THE LOOP</span><h2>FROM THE <span>NETHER.</span></h2></div><p>Keep up with announcements, upcoming events, maintenance notices and important changes across Falcon MC.</p></div>
+
+<div class="section-head">
+<div>
+<span class="kicker">STAY IN THE LOOP</span>
+<h2>FROM THE <span>NETHER.</span></h2>
+</div>
+<p>Keep up with announcements, upcoming events, maintenance notices and important changes across Falcon MC.</p>
+</div>
+
 <div class="news-grid" id="newsGrid" aria-live="polite">
 <p>Loading Falcon MC news...</p>
 </div>
-</section>
-<div class="cta"><span class="kicker">DON'T MISS THE NEXT ANNOUNCEMENT</span><h2>STAY READY.<br><span>STAY DANGEROUS.</span></h2><a class="btn" href="join.html">JOIN FALCON MC →</a></div>
-</main>
-<footer class="footer"><a class="brand" href="index.html"><img src="assets/falcon-logo.jpg" alt=""><span><span class="brandname">FALCON <span>MC</span></span><small>LIFESTEAL NETWORK</small></span></a><p>Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Microsoft.</p><small>© <span id="year"></span> FALCON MC</small><a class="footer-discord" href="https://discord.gg/CxnbXHZHGv" target="_blank" rel="noopener noreferrer">JOIN OUR DISCORD COMMUNITY ↗</a></footer>
-<div class="toast" id="toast" role="status"></div><script src="js/config.js"></script><script src="js/main.js"></script>
-<script src="js/phase2.js"></script>
-<script>
-// Public news feed from the Falcon MC Google Apps Script.
-const FALCON_NEWS_API = "https://script.google.com/macros/s/AKfycbxS8TD3Eu7Xm2WgGN3lnOiK4pLtnXL_QT-U9W5ZVYNRwZUCljkZiMbBBwSUSDSzGFc9/exec";
 
+</section>
+
+<div class="cta">
+<span class="kicker">DON'T MISS THE NEXT ANNOUNCEMENT</span>
+<h2>STAY READY.<br><span>STAY DANGEROUS.</span></h2>
+<a class="btn" href="join.html">JOIN FALCON MC →</a>
+</div>
+
+</main>
+
+<footer class="footer">
+
+<a class="brand" href="index.html">
+<img src="assets/falcon-logo.jpg" alt="">
+<span>
+<span class="brandname">FALCON <span>MC</span></span>
+<small>LIFESTEAL NETWORK</small>
+</span>
+</a>
+
+<p>Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Microsoft.</p>
+<small>© <span id="year"></span> FALCON MC</small>
+
+<a class="footer-discord" href="https://discord.gg/CxnbXHZHGv" target="_blank" rel="noopener noreferrer">
+JOIN OUR DISCORD COMMUNITY ↗
+</a>
+
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/phase2.js"></script>
+
+<!-- SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+<!-- DYNAMIC NEWS FROM SUPABASE -->
+<script>
 async function loadFalconNews() {
+
   const grid = document.getElementById("newsGrid");
   if (!grid) return;
 
+  grid.textContent = "Loading Falcon MC news...";
+
   try {
-    const response = await fetch(FALCON_NEWS_API + "?action=news", { cache: "no-store" });
-    if (!response.ok) throw new Error("News request failed: " + response.status);
 
-    const result = await response.json();
-    if (!result.success) throw new Error(result.error || "News API returned an error");
+    if (!window.supabaseClient) {
+      throw new Error("Supabase client not initialized.");
+    }
 
-    const news = Array.isArray(result.news) ? result.news : [];
+    const { data, error } = await window.supabaseClient
+      .from("news")
+      .select("title, description, created_at")
+      .eq("published", true)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
     grid.replaceChildren();
 
-    if (news.length === 0) {
-      const empty = document.createElement("p");
-      empty.textContent = "No announcements available yet. Check back soon!";
-      grid.appendChild(empty);
+    if (!data || data.length === 0) {
+      grid.textContent = "No announcements available yet. Check back soon!";
       return;
     }
 
-    news.forEach(item => {
+    data.forEach(item => {
+
       const article = document.createElement("article");
       article.className = "news-card";
 
@@ -96,68 +272,104 @@ async function loadFalconNews() {
 
       const meta = document.createElement("div");
       meta.className = "news-meta";
+
       const category = document.createElement("span");
       category.textContent = "SERVER ANNOUNCEMENT";
+
       const tag = document.createElement("span");
       tag.className = "news-tag";
       tag.textContent = "PUBLISHED";
+
       meta.append(category, tag);
 
       const title = document.createElement("h3");
-      title.textContent = item.Title || "Falcon MC Announcement";
+      title.textContent = item.title || "Falcon MC Announcement";
 
       const description = document.createElement("p");
-      description.textContent = item.Description || "";
+      description.textContent = item.description || "";
+
+      const date = document.createElement("small");
+
+      if (item.created_at) {
+        const parsedDate = new Date(item.created_at);
+
+        date.textContent = isNaN(parsedDate.getTime())
+          ? ""
+          : parsedDate.toLocaleDateString("en-IN", {
+              day: "numeric",
+              month: "short",
+              year: "numeric"
+            });
+      }
 
       body.append(meta, title, description);
 
-      if (item.Date) {
-        const date = document.createElement("small");
-        const parsedDate = new Date(item.Date);
-        date.textContent = isNaN(parsedDate.getTime())
-          ? String(item.Date)
-          : parsedDate.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+      if (date.textContent) {
         body.appendChild(date);
       }
 
       article.append(art, body);
       grid.appendChild(article);
+
     });
+
   } catch (error) {
-    console.error("Falcon MC news loading error:", error);
-    grid.replaceChildren();
-    const message = document.createElement("p");
-    message.textContent = "News could not be loaded right now. Please refresh the page later.";
-    grid.appendChild(message);
+
+    console.error("Falcon News Error:", error);
+
+    grid.textContent =
+      "News could not be loaded right now. Please refresh the page later.";
+
   }
 }
 
 loadFalconNews();
 </script>
 
-
+<!-- LAUNCH COUNTDOWN -->
 <script>
 (function(){
+
  const target = new Date("2027-01-26T12:01:00+05:30").getTime();
+
  function update(){
+
   document.querySelectorAll(".falcon-launch-countdown").forEach(section=>{
-   const box=section.querySelector(".falcon-countdown-units");
-   const remaining=target-Date.now();
-   if(remaining<=0){box.innerHTML='<div class="falcon-launch-finished">FALCON MC IS NOW LIVE!</div>';return;}
-   const values={
-    days:Math.floor(remaining/86400000),
-    hours:Math.floor((remaining%86400000)/3600000),
-    minutes:Math.floor((remaining%3600000)/60000),
-    seconds:Math.floor((remaining%60000)/1000)
+
+   const box = section.querySelector(".falcon-countdown-units");
+   const remaining = target - Date.now();
+
+   if (remaining <= 0) {
+     box.innerHTML = '<div class="falcon-launch-finished">FALCON MC IS NOW LIVE!</div>';
+     return;
+   }
+
+   const values = {
+    days: Math.floor(remaining / 86400000),
+    hours: Math.floor((remaining % 86400000) / 3600000),
+    minutes: Math.floor((remaining % 3600000) / 60000),
+    seconds: Math.floor((remaining % 60000) / 1000)
    };
+
    Object.keys(values).forEach(key=>{
-    const el=box.querySelector('[data-unit="'+key+'"]');
-    el.textContent=String(values[key]).padStart(2,"0");
+
+    const el = box.querySelector('[data-unit="' + key + '"]');
+
+    if (el) {
+      el.textContent = String(values[key]).padStart(2, "0");
+    }
+
    });
+
   });
+
  }
- update(); setInterval(update,1000);
+
+ update();
+ setInterval(update, 1000);
+
 })();
 </script>
 
-</body></html>
+</body>
+</html>
