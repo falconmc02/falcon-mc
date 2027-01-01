@@ -131,6 +131,177 @@
                 letter-spacing: .06em;
             }
         }
+
+        /* ==================================
+           DYNAMIC ANNOUNCEMENT BANNER
+        ================================== */
+
+        #falconDynamicBanner {
+            position: relative;
+            display: none;
+            width: 100%;
+            min-height: 420px;
+            overflow: hidden;
+            isolation: isolate;
+            background: #100b09;
+            border-bottom: 1px solid rgba(255,120,65,.2);
+        }
+
+        #falconDynamicBanner.is-visible {
+            display: flex;
+        }
+
+        #falconDynamicBanner .dynamic-banner-image {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        #falconDynamicBanner .dynamic-banner-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(5,5,5,.94) 0%,
+                    rgba(5,5,5,.76) 48%,
+                    rgba(5,5,5,.25) 100%
+                ),
+                linear-gradient(
+                    0deg,
+                    rgba(5,5,5,.55),
+                    transparent 55%
+                );
+        }
+
+        #falconDynamicBanner .dynamic-banner-content {
+            width: min(1200px, 100%);
+            margin: auto;
+            padding: 85px 7%;
+            color: #fff;
+        }
+
+        #falconDynamicBanner .dynamic-banner-kicker {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: #ff986b;
+            font-size: .78rem;
+            font-weight: 900;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+
+        #falconDynamicBanner .dynamic-banner-title {
+            max-width: 850px;
+            margin: 0 0 18px;
+            color: #fff;
+            font-size: clamp(2.3rem,6vw,5rem);
+            font-weight: 950;
+            line-height: 1.03;
+            overflow-wrap: anywhere;
+        }
+
+        #falconDynamicBanner .dynamic-banner-description {
+            max-width: 650px;
+            margin: 0;
+            color: rgba(255,255,255,.86);
+            font-size: clamp(.95rem,2vw,1.12rem);
+            line-height: 1.75;
+            white-space: pre-line;
+        }
+
+        #falconDynamicBanner .dynamic-banner-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        #falconDynamicBanner .dynamic-banner-actions a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 13px 23px;
+            border: 1px solid #ff7040;
+            border-radius: 5px;
+            background: #ff7040;
+            color: #fff;
+            font-size: .82rem;
+            font-weight: 900;
+            letter-spacing: .06em;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        #falconDynamicBanner .dynamic-banner-actions a:hover {
+            transform: translateY(-3px);
+            background: #ff895f;
+            border-color: #ff895f;
+        }
+
+        #falconDynamicBanner .dynamic-banner-actions a.secondary {
+            background: rgba(10,10,10,.5);
+            border-color: rgba(255,255,255,.45);
+        }
+
+        #falconDynamicBanner .dynamic-banner-actions a.secondary:hover {
+            background: rgba(255,255,255,.12);
+        }
+
+        /* Original hero fallback */
+        #falconOriginalHero[hidden] {
+            display: none !important;
+        }
+
+        @media(max-width:700px) {
+            #falconDynamicBanner {
+                min-height: 390px;
+            }
+
+            #falconDynamicBanner .dynamic-banner-content {
+                padding: 65px 22px;
+            }
+
+            #falconDynamicBanner .dynamic-banner-overlay {
+                background:
+                    linear-gradient(
+                        90deg,
+                        rgba(5,5,5,.88),
+                        rgba(5,5,5,.55)
+                    ),
+                    linear-gradient(
+                        0deg,
+                        rgba(5,5,5,.5),
+                        transparent
+                    );
+            }
+
+            #falconDynamicBanner .dynamic-banner-actions {
+                gap: 9px;
+            }
+
+            #falconDynamicBanner .dynamic-banner-actions a {
+                padding: 12px 16px;
+                font-size: .75rem;
+            }
+        }
+
+        @media(max-width:380px) {
+            #falconDynamicBanner {
+                min-height: 420px;
+            }
+
+            #falconDynamicBanner .dynamic-banner-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
     </style>
 </head>
 
@@ -182,8 +353,47 @@
 
 <main>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
+    <!-- DYNAMIC ANNOUNCEMENT BANNER -->
+    <section id="falconDynamicBanner" aria-label="Falcon MC announcement">
+
+        <img
+            class="dynamic-banner-image"
+            id="dynamicBannerImage"
+            src=""
+            alt=""
+        >
+
+        <div class="dynamic-banner-overlay"></div>
+
+        <div class="dynamic-banner-content">
+
+            <span class="dynamic-banner-kicker">
+                FALCON MC ANNOUNCEMENT
+            </span>
+
+            <h1
+                class="dynamic-banner-title"
+                id="dynamicBannerTitle">
+            </h1>
+
+            <p
+                class="dynamic-banner-description"
+                id="dynamicBannerDescription">
+            </p>
+
+            <div
+                class="dynamic-banner-actions"
+                id="dynamicBannerActions">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ORIGINAL HERO SECTION: FALLBACK -->
+    <section class="hero" id="falconOriginalHero">
+
         <div class="hero-copy">
 
             <span class="eyebrow">
@@ -213,7 +423,9 @@
             </div>
 
         </div>
+
     </section>
+
 
     <!-- LAUNCH COUNTDOWN -->
     <section class="falcon-launch-countdown" aria-label="Falcon MC launch countdown">
@@ -259,6 +471,7 @@
 
     </section>
 
+
     <!-- SERVER STATS -->
     <div class="stats">
 
@@ -295,6 +508,7 @@
         </div>
 
     </div>
+
 
     <!-- WELCOME SECTION -->
     <section class="section">
@@ -356,6 +570,7 @@
 
     </section>
 
+
     <!-- SERVER CONNECTION -->
     <section class="section">
 
@@ -401,6 +616,7 @@
 
     </section>
 
+
     <!-- CTA -->
     <div class="cta">
 
@@ -414,6 +630,7 @@
         <a class="btn" href="join.html">PLAY ON FALCON MC →</a>
 
     </div>
+
 
     <!-- PHASE 2 -->
     <section class="section">
@@ -458,6 +675,7 @@
 
 </main>
 
+
 <!-- DISCORD COMMUNITY -->
 <section class="section discord-home-section">
 
@@ -485,6 +703,7 @@
     </div>
 
 </section>
+
 
 <!-- FOOTER -->
 <footer class="footer">
@@ -514,12 +733,15 @@
 
 </footer>
 
+
 <div class="toast" id="toast" role="status"></div>
+
 
 <!-- EXISTING JAVASCRIPT -->
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
 <script src="js/phase2.js"></script>
+
 
 <!-- LAUNCH COUNTDOWN SCRIPT -->
 <script>
@@ -581,9 +803,11 @@
 })();
 </script>
 
+
 <!-- SUPABASE LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
+
 
 <!-- PLAYER NAVIGATION SESSION -->
 <script>
@@ -640,6 +864,223 @@ document.addEventListener("DOMContentLoaded", async function () {
     );
 
 });
+</script>
+
+
+<!-- FALCON MC DYNAMIC BANNER SYSTEM -->
+<script>
+(function(){
+
+    "use strict";
+
+    const API =
+        "https://script.google.com/macros/s/AKfycbydAHeCDMBkJk04fhzKvxXYA22hVQrev7HvYLNLZMT8X_WO7uTkSwurt1I-SujVR1U/exec";
+
+    const bannerSection =
+        document.getElementById("falconDynamicBanner");
+
+    const originalHero =
+        document.getElementById("falconOriginalHero");
+
+
+    // Allow HTTPS links and safe relative website paths only.
+    function safeLink(value){
+
+        const url = String(value || "").trim();
+
+        if(!url) return "";
+
+        if(/^https:\/\//i.test(url)){
+            return url;
+        }
+
+        if(
+            url.startsWith("/") &&
+            !url.startsWith("//") &&
+            !url.includes("\\")
+        ){
+            return url;
+        }
+
+        // Also support simple relative paths such as join.html.
+        if(
+            !url.includes(":") &&
+            !url.startsWith("//") &&
+            !url.startsWith("\\") &&
+            !url.includes("\\")
+        ){
+            return url;
+        }
+
+        return "";
+    }
+
+
+    function createButton(text, url, secondary){
+
+        const label = String(text || "").trim();
+        const safeURL = safeLink(url);
+
+        if(!label || !safeURL){
+            return null;
+        }
+
+        const link = document.createElement("a");
+
+        link.textContent = label;
+        link.href = safeURL;
+
+        if(secondary){
+            link.classList.add("secondary");
+        }
+
+        if(/^https:\/\//i.test(safeURL)){
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+        }
+
+        return link;
+    }
+
+
+    function displayBanner(banner){
+
+        if(!banner || !banner.ImageURL || !banner.Title){
+            return;
+        }
+
+        const imageURL = String(banner.ImageURL).trim();
+
+        if(!/^https:\/\//i.test(imageURL)){
+            return;
+        }
+
+        const image =
+            document.getElementById("dynamicBannerImage");
+
+        const title =
+            document.getElementById("dynamicBannerTitle");
+
+        const description =
+            document.getElementById("dynamicBannerDescription");
+
+        const actions =
+            document.getElementById("dynamicBannerActions");
+
+
+        image.src = imageURL;
+        image.alt = String(banner.Title || "Falcon MC announcement");
+
+        title.textContent = String(banner.Title || "");
+
+        description.textContent =
+            String(banner.Description || "");
+
+
+        actions.replaceChildren();
+
+        const button1 = createButton(
+            banner.Button1Text,
+            banner.Button1URL,
+            false
+        );
+
+        const button2 = createButton(
+            banner.Button2Text,
+            banner.Button2URL,
+            true
+        );
+
+        if(button1){
+            actions.appendChild(button1);
+        }
+
+        if(button2){
+            actions.appendChild(button2);
+        }
+
+
+        // Show the banner only after its image loads.
+        image.onload = function(){
+
+            bannerSection.classList.add("is-visible");
+
+            originalHero.hidden = true;
+        };
+
+        image.onerror = function(){
+
+            bannerSection.classList.remove("is-visible");
+
+            originalHero.hidden = false;
+        };
+
+        // Handle images already available in browser cache.
+        if(image.complete && image.naturalWidth > 0){
+
+            bannerSection.classList.add("is-visible");
+
+            originalHero.hidden = true;
+        }
+    }
+
+
+    async function loadActiveBanner(){
+
+        try{
+
+            const response = await fetch(
+                API + "?action=activeBanner&_=" + Date.now(),
+                {
+                    method: "GET",
+                    cache: "no-store"
+                }
+            );
+
+            if(!response.ok){
+                throw new Error("Banner API unavailable");
+            }
+
+            const result = await response.json();
+
+            if(
+                result &&
+                result.success === true &&
+                result.active === true &&
+                result.banner
+            ){
+
+                displayBanner(result.banner);
+
+            }else{
+
+                // No active scheduled banner:
+                // Keep the original homepage hero.
+                bannerSection.classList.remove("is-visible");
+
+                originalHero.hidden = false;
+            }
+
+        }catch(error){
+
+            // API failure should never break the homepage.
+            console.warn(
+                "Falcon MC banner could not be loaded:",
+                error
+            );
+
+            bannerSection.classList.remove("is-visible");
+
+            originalHero.hidden = false;
+        }
+
+    }
+
+
+    // Load the current scheduled banner.
+    loadActiveBanner();
+
+})();
 </script>
 
 </body>
