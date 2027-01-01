@@ -2,7 +2,7 @@
   "use strict";
 
   const db = window.supabaseClient;
-  const $ = s => document.querySelector(s);
+  const $ = selector => document.querySelector(selector);
 
   const state = {
     user: null,
@@ -42,8 +42,7 @@
   }
 
   function friendlyError(error) {
-    if (!error) return "Something went wrong.";
-    return error.message || String(error);
+    return error?.message || String(error || "Something went wrong.");
   }
 
   async function verifyAdmin(user) {
@@ -54,7 +53,6 @@
       .maybeSingle();
 
     if (error) throw error;
-
     if (!data || data.role !== "admin") {
       throw new Error("This account is not an authorized Falcon MC admin.");
     }
@@ -73,7 +71,6 @@
 
   async function login(e) {
     e.preventDefault();
-
     message("#loginMsg", "Signing in...");
 
     try {
@@ -85,7 +82,6 @@
       if (error) throw error;
 
       await verifyAdmin(data.user);
-
       state.user = data.user;
       $("#password").value = "";
 
@@ -110,10 +106,10 @@
     message("#loginMsg", "Logged out.");
   }
 
-  async function fetchTable(table, query = "*") {
+  async function fetchTable(table) {
     const { data, error } = await db
       .from(table)
-      .select(query)
+      .select("*")
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -125,13 +121,8 @@
 
     try {
       const [
-        players,
-        orders,
-        news,
-        events,
-        feedback,
-        logs,
-        banners
+        players, orders, news, events,
+        feedback, logs, banners
       ] = await Promise.all([
         fetchTable("player_profiles"),
         fetchTable("orders"),
@@ -170,11 +161,11 @@
   function render() {
     const d = state.data;
 
-    $("#playersCount").textContent = d.players.length;
-    $("#ordersCount").textContent = d.orders.length;
+    $("#playersCount").textContent = d.players?.length ?? 0;
+    $("#ordersCount").textContent = d.orders?.length ?? 0;
     $("#newsCount").textContent =
-      d.news.filter(x => x.published).length;
-    $("#feedbackCount").textContent = d.feedback.length;
+      (d.news || []).filter(x => x.published).length;
+    $("#feedbackCount").textContent = d.feedback?.length ?? 0;
 
     $("#overview").classList.toggle(
       "hidden", state.tab !== "dashboard"
@@ -196,7 +187,7 @@
       "hidden", state.tab !== "banners"
     );
 
-    const title = {
+    const titles = {
       dashboard: "Dashboard",
       players: "Players",
       orders: "Orders",
@@ -207,7 +198,7 @@
       banners: "Scheduled Banners"
     };
 
-    $("#tableTitle").textContent = title[state.tab] || "Dashboard";
+    $("#tableTitle").textContent = titles[state.tab] || "Dashboard";
 
     if (state.tab === "dashboard") {
       $("#tableArea").innerHTML =
@@ -271,30 +262,25 @@
       }
 
       if (key === "orders") {
-        html += `<td>
-          <select data-order="${esc(row.id)}">
-            ${["Pending", "Processing", "Completed", "Cancelled"].map(x =>
-              `<option ${row.order_status === x ? "selected" : ""}>${x}</option>`
-            ).join("")}
-          </select>
-        </td>`;
+        html += `<td><select data-order="${esc(row.id)}">
+          ${["Pending", "Processing", "Completed", "Cancelled"].map(x =>
+            `<option ${row.order_status === x ? "selected" : ""}>${x}</option>`
+          ).join("")}
+        </select></td>`;
       }
 
       if (key === "feedback") {
-        html += `<td>
-          <select data-feedback="${esc(row.id)}">
-            ${["New", "Reviewed", "Resolved"].map(x =>
-              `<option ${row.status === x ? "selected" : ""}>${x}</option>`
-            ).join("")}
-          </select>
-        </td>`;
+        html += `<td><select data-feedback="${esc(row.id)}">
+          ${["New", "Reviewed", "Resolved"].map(x =>
+            `<option ${row.status === x ? "selected" : ""}>${x}</option>`
+          ).join("")}
+        </select></td>`;
       }
 
       html += "</tr>";
     });
 
-    html += "</tbody></table>";
-    $("#tableArea").innerHTML = html;
+    $("#tableArea").innerHTML = html + "</tbody></table>";
 
     $("#tableArea").querySelectorAll("[data-edit-player]").forEach(el => {
       el.addEventListener("click", () => editPlayer(el.dataset.editPlayer));
@@ -325,23 +311,21 @@
     const status = prompt("Status", player.status);
     if (status === null) return;
 
-    const values = [kills, deaths, hearts];
-
-    if (values.some(x => !/^\d+$/.test(String(x)) || Number(x) > 1000000)) {
+    if ([kills, deaths, hearts].some(x =>
+      !/^\d+$/.test(String(x)) || Number(x) > 1000000
+    )) {
       message("#globalMsg", "Stats must be valid non-negative numbers.", true);
       return;
     }
 
     try {
-      const { error } = await db
-        .from("player_profiles")
+      const { error } = await db.from("player_profiles")
         .update({
           kills: Number(kills),
           deaths: Number(deaths),
           hearts: Number(hearts),
           status: status.trim()
-        })
-        .eq("id", id);
+        }).eq("id", id);
 
       if (error) throw error;
 
@@ -355,13 +339,10 @@
 
   async function updateOrder(id, status) {
     try {
-      const { error } = await db
-        .from("orders")
-        .update({ order_status: status })
-        .eq("id", id);
+      const { error } = await db.from("orders")
+        .update({ order_status: status }).eq("id", id);
 
       if (error) throw error;
-
       await logAction(`Updated order ${id}: ${status}`);
       await load();
 
@@ -372,13 +353,10 @@
 
   async function updateFeedback(id, status) {
     try {
-      const { error } = await db
-        .from("feedback")
-        .update({ status })
-        .eq("id", id);
+      const { error } = await db.from("feedback")
+        .update({ status }).eq("id", id);
 
       if (error) throw error;
-
       await logAction(`Updated feedback ${id}: ${status}`);
       await load();
 
@@ -455,6 +433,7 @@
     if (!match) throw new Error("Invalid banner date.");
 
     const [, y, m, d, h, min] = match;
+
     return new Date(Date.UTC(
       Number(y), Number(m) - 1, Number(d),
       Number(h) - 5, Number(min) - 30
@@ -466,7 +445,7 @@
   }
 
   function renderBanners() {
-    const rows = state.data.banners;
+    const rows = state.data.banners || [];
 
     if (!rows.length) {
       $("#tableArea").innerHTML =
@@ -487,9 +466,9 @@
         <td>${esc(b.priority)}</td>
         <td><span class="pill">${isEnabled(b.enabled) ? "Enabled" : "Disabled"}</span></td>
         <td><div class="form-actions">
-          <button class="btn small" data-banner-edit="${b.id}">EDIT</button>
-          <button class="btn small" data-banner-toggle="${b.id}">${isEnabled(b.enabled) ? "DISABLE" : "ENABLE"}</button>
-          <button class="btn small danger" data-banner-delete="${b.id}">DELETE</button>
+          <button class="btn small" data-banner-edit="${esc(b.id)}">EDIT</button>
+          <button class="btn small" data-banner-toggle="${esc(b.id)}">${isEnabled(b.enabled) ? "DISABLE" : "ENABLE"}</button>
+          <button class="btn small danger" data-banner-delete="${esc(b.id)}">DELETE</button>
         </div></td>
       </tr>`;
     });
@@ -594,20 +573,16 @@
         enabled: $("#bannerEnabled").checked
       };
 
-      if (!payload.title || !payload.priority.toString()) {
-        throw new Error("Please complete the required fields.");
+      if (!payload.title || !Number.isInteger(payload.priority) || payload.priority < 0) {
+        throw new Error("Please enter a valid title and priority.");
       }
 
       $("#bannerSubmitBtn").disabled = true;
       message("#bannerMsg", "Saving banner...");
 
-      let result;
-
-      if (id) {
-        result = await db.from("banners").update(payload).eq("id", id);
-      } else {
-        result = await db.from("banners").insert(payload);
-      }
+      const result = id
+        ? await db.from("banners").update(payload).eq("id", id)
+        : await db.from("banners").insert(payload);
 
       if (result.error) throw result.error;
 
@@ -661,6 +636,29 @@
     }
   }
 
+  function switchTab(button) {
+    const nextTab = button.dataset.tab;
+
+    const validTabs = [
+      "dashboard", "players", "orders", "news",
+      "events", "banners", "feedback", "logs"
+    ];
+
+    if (!validTabs.includes(nextTab)) return;
+
+    state.tab = nextTab;
+
+    $("#tabs").querySelectorAll("[data-tab]").forEach(el => {
+      el.classList.toggle("active", el === button);
+    });
+
+    render();
+
+    if (nextTab === "banners") {
+      $("#bannerForms").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
   async function initialize() {
     if (!db) {
       showLogin();
@@ -681,27 +679,24 @@
     $("#tabs").addEventListener("click", e => {
       const button = e.target.closest("[data-tab]");
       if (!button) return;
-
-      state.tab = button.dataset.tab;
-
-      $("#tabs").querySelectorAll(".tab").forEach(el => {
-        el.classList.toggle("active", el === button);
-      });
-
-      render();
+      switchTab(button);
     });
 
-    const { data } = await db.auth.getSession();
-    const session = data.session;
+    const { data, error } = await db.auth.getSession();
+    if (error) {
+      showLogin();
+      message("#loginMsg", friendlyError(error), true);
+      return;
+    }
 
-    if (!session) {
+    if (!data.session) {
       showLogin();
       return;
     }
 
     try {
-      await verifyAdmin(session.user);
-      state.user = session.user;
+      await verifyAdmin(data.session.user);
+      state.user = data.session.user;
       showApp();
       await load();
     } catch (error) {
@@ -710,7 +705,7 @@
       message("#loginMsg", friendlyError(error), true);
     }
 
-    db.auth.onAuthStateChange((event, session) => {
+    db.auth.onAuthStateChange(event => {
       if (event === "SIGNED_OUT") {
         state.user = null;
         showLogin();
@@ -719,5 +714,4 @@
   }
 
   initialize();
-
 })();
