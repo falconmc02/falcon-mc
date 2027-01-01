@@ -1,371 +1,164 @@
 (() => {
   "use strict";
 
-  const API = "https://script.google.com/macros/s/AKfycbxS8TD3Eu7Xm2WgGN3lnOiK4pLtnXL_QT-U9W5ZVYNRwZUCljkZiMbBBwSUSDSzGFc9/exec";
-
+  const db = window.supabaseClient;
   const $ = s => document.querySelector(s);
 
   const state = {
-    token: sessionStorage.getItem("falconAdminToken") || "",
+    user: null,
     data: {},
-    tab: "players"
+    tab: "dashboard"
   };
 
-  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+  const columns = {
+    players: ["username", "minecraft_username", "minecraft_uuid", "kills", "deaths", "hearts", "status"],
+    orders: ["id", "player", "item", "amount", "payment_status", "order_status", "created_at"],
+    news: ["id", "title", "description", "published", "created_at"],
+    events: ["id", "title", "description", "event_date", "status"],
+    feedback: ["id", "username", "message", "status", "created_at"],
+    logs: ["id", "admin_email", "action", "created_at"]
+  };
+
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
   }[c]));
 
-  // =====================================
-  // API
-  // =====================================
-
-  async function api(payload) {
-    const res = await fetch(API, {
-      method: "POST",
-      body: JSON.stringify(payload)
-    });
-
-    const data = await res.json();
-
-    if (!data.success) {
-      throw new Error(data.error || "Request failed");
-    }
-
-    return data;
+  function message(selector, text, bad = false) {
+    const el = $(selector);
+    if (!el) return;
+    el.textContent = text;
+    el.style.color = bad ? "#ff7777" : "#36cf8b";
   }
-
-
-  function message(id, text, bad = false) {
-    const el = $(id);
-
-    if (el) {
-      el.textContent = text;
-      el.style.color = bad ? "#ff927d" : "#52d49a";
-    }
-  }
-
-
-  function showApp() {
-    $("#loginPanel").classList.add("hidden");
-    $("#dashboard").classList.remove("hidden");
-    $("#logoutBtn").classList.remove("hidden");
-  }
-
 
   function showLogin() {
     $("#loginPanel").classList.remove("hidden");
     $("#dashboard").classList.add("hidden");
-    $("#logoutBtn").classList.add("hidden");
   }
 
+  function showApp() {
+    $("#loginPanel").classList.add("hidden");
+    $("#dashboard").classList.remove("hidden");
+  }
 
-  // =====================================
-  // LOGIN
-  // =====================================
+  function friendlyError(error) {
+    if (!error) return "Something went wrong.";
+    return error.message || String(error);
+  }
+
+  async function verifyAdmin(user) {
+    const { data, error } = await db
+      .from("admin_users")
+      .select("role")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data || data.role !== "admin") {
+      throw new Error("This account is not an authorized Falcon MC admin.");
+    }
+  }
+
+  async function logAction(action) {
+    if (!state.user) return;
+
+    const { error } = await db.from("admin_logs").insert({
+      admin_email: state.user.email || "",
+      action
+    });
+
+    if (error) console.error("Admin log error:", error.message);
+  }
 
   async function login(e) {
     e.preventDefault();
 
-    message("#loginMsg", "Signing in…");
+    message("#loginMsg", "Signing in...");
 
     try {
-      const d = await api({
-        action: "login",
-        username: $("#username").value.trim(),
+      const { data, error } = await db.auth.signInWithPassword({
+        email: $("#username").value.trim(),
         password: $("#password").value
       });
 
-      state.token = d.token;
+      if (error) throw error;
 
-      sessionStorage.setItem(
-        "falconAdminToken",
-        state.token
-      );
+      await verifyAdmin(data.user);
 
+      state.user = data.user;
       $("#password").value = "";
 
       showApp();
+      await logAction("Admin signed in");
       await load();
 
-    } catch (err) {
-      message("#loginMsg", err.message, true);
+    } catch (error) {
+      await db.auth.signOut();
+      state.user = null;
+      showLogin();
+      message("#loginMsg", friendlyError(error), true);
     }
   }
 
+  async function logout() {
+    await logAction("Admin signed out");
+    await db.auth.signOut();
+    state.user = null;
+    state.data = {};
+    showLogin();
+    message("#loginMsg", "Logged out.");
+  }
 
-  // =====================================
-  // DASHBOARD LOAD
-  // =====================================
+  async function fetchTable(table, query = "*") {
+    const { data, error } = await db
+      .from(table)
+      .select(query)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+    return data || [];
+  }
 
   async function load() {
-    message("#globalMsg", "Loading dashboard…");
+    message("#globalMsg", "Loading dashboard...");
 
     try {
-      state.data = await api({
-        action: "dashboard",
-        token: state.token
-      });
+      const [
+        players,
+        orders,
+        news,
+        events,
+        feedback,
+        logs,
+        banners
+      ] = await Promise.all([
+        fetchTable("player_profiles"),
+        fetchTable("orders"),
+        fetchTable("news"),
+        fetchTable("events"),
+        fetchTable("feedback"),
+        fetchTable("admin_logs"),
+        fetchTable("banners")
+      ]);
+
+      state.data = {
+        players, orders, news, events, feedback,
+        adminLogs: logs, banners
+      };
 
       render();
+      message("#globalMsg", "Dashboard updated successfully.");
 
-      message("#globalMsg", "Dashboard updated.");
-
-    } catch (err) {
-      message("#globalMsg", err.message, true);
-
-      if (/login|required|session/i.test(err.message)) {
-        logout(false);
-      }
+    } catch (error) {
+      message("#globalMsg", friendlyError(error), true);
     }
   }
-
-
-  // =====================================
-  // TABLE COLUMNS
-  // =====================================
-
-  const cols = {
-    players: [
-      "PlayerID",
-      "Username",
-      "UUID",
-      "Kills",
-      "Deaths",
-      "Hearts",
-      "Status"
-    ],
-
-    orders: [
-      "OrderID",
-      "Player",
-      "Item",
-      "Amount",
-      "PaymentStatus",
-      "OrderStatus",
-      "Date"
-    ],
-
-    news: [
-      "NewsID",
-      "Title",
-      "Description",
-      "Date",
-      "Published"
-    ],
-
-    events: [
-      "EventID",
-      "Title",
-      "Description",
-      "Date",
-      "Status"
-    ],
-
-    feedback: [
-      "FeedbackID",
-      "Username",
-      "Message",
-      "Date",
-      "Status"
-    ],
-
-    logs: [
-      "LogID",
-      "Admin",
-      "Action",
-      "Date"
-    ]
-  };
-
-
-  // =====================================
-  // RENDER DASHBOARD
-  // =====================================
-
-  function render() {
-    const d = state.data;
-
-    $("#playersCount").textContent =
-      (d.players || []).length;
-
-    $("#ordersCount").textContent =
-      (d.orders || []).length;
-
-    $("#newsCount").textContent =
-      (d.news || []).length;
-
-    $("#feedbackCount").textContent =
-      (d.feedback || []).length;
-
-    const key = state.tab;
-
-    const title = key === "logs"
-      ? "Admin Logs"
-      : key === "banners"
-        ? "Scheduled Banners"
-        : key[0].toUpperCase() + key.slice(1);
-
-    $("#tableTitle").textContent = title;
-
-    $("#contentForms").classList.toggle(
-      "hidden",
-      !["news", "events"].includes(key)
-    );
-
-    $("#bannerForms").classList.toggle(
-      "hidden",
-      key !== "banners"
-    );
-
-    if (key === "banners") {
-      renderBanners();
-      return;
-    }
-
-    const rows = key === "logs"
-      ? (d.adminLogs || [])
-      : (d[key] || []);
-
-    const headers = cols[key];
-
-    if (!rows.length) {
-      $("#tableArea").innerHTML =
-        '<div class="empty">No records yet. Data will appear here when available.</div>';
-      return;
-    }
-
-    let html =
-      "<table><thead><tr>" +
-      headers.map(h => `<th>${esc(h)}</th>`).join("") +
-      (["players", "orders", "feedback"].includes(key)
-        ? "<th>ACTION</th>"
-        : "") +
-      "</tr></thead><tbody>";
-
-    rows.forEach(r => {
-      html += "<tr>";
-
-      headers.forEach(h => {
-        html += `<td>${esc(r[h])}</td>`;
-      });
-
-      if (key === "players") {
-        html += `
-          <td>
-            <button class="btn" data-edit-player="${esc(r.PlayerID)}">
-              EDIT STATS
-            </button>
-          </td>`;
-      }
-
-      if (key === "orders") {
-        html += `
-          <td>
-            <select data-order="${esc(r.OrderID)}">
-              <option ${r.OrderStatus === "Pending" ? "selected" : ""}>Pending</option>
-              <option ${r.OrderStatus === "Processing" ? "selected" : ""}>Processing</option>
-              <option ${r.OrderStatus === "Completed" ? "selected" : ""}>Completed</option>
-              <option ${r.OrderStatus === "Cancelled" ? "selected" : ""}>Cancelled</option>
-            </select>
-          </td>`;
-      }
-
-      if (key === "feedback") {
-        html += `
-          <td>
-            <select data-feedback="${esc(r.FeedbackID)}">
-              <option ${r.Status === "New" ? "selected" : ""}>New</option>
-              <option ${r.Status === "Reviewed" ? "selected" : ""}>Reviewed</option>
-              <option ${r.Status === "Resolved" ? "selected" : ""}>Resolved</option>
-            </select>
-          </td>`;
-      }
-
-      html += "</tr>";
-    });
-
-    $("#tableArea").innerHTML = html + "</tbody></table>";
-
-
-    $("#tableArea")
-      .querySelectorAll("[data-order]")
-      .forEach(el => {
-        el.addEventListener("change", () => {
-          update({
-            action: "updateOrder",
-            orderId: el.dataset.order,
-            status: el.value
-          });
-        });
-      });
-
-
-    $("#tableArea")
-      .querySelectorAll("[data-feedback]")
-      .forEach(el => {
-        el.addEventListener("change", () => {
-          update({
-            action: "updateFeedback",
-            feedbackId: el.dataset.feedback,
-            status: el.value
-          });
-        });
-      });
-
-
-    $("#tableArea")
-      .querySelectorAll("[data-edit-player]")
-      .forEach(el => {
-        el.addEventListener("click", () => {
-          editPlayer(el.dataset.editPlayer);
-        });
-      });
-  }
-
-
-  // =====================================
-  // BANNER DATE HELPERS
-  // =====================================
-
-  function toISTInput(value) {
-    if (!value) return "";
-
-    const date = new Date(value);
-
-    if (isNaN(date.getTime())) return "";
-
-    const parts = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Kolkata",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      hourCycle: "h23"
-    }).formatToParts(date);
-
-    const p = {};
-
-    parts.forEach(item => {
-      p[item.type] = item.value;
-    });
-
-    return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
-  }
-
 
   function formatDate(value) {
     if (!value) return "—";
-
     const date = new Date(value);
-
-    if (isNaN(date.getTime())) {
-      return String(value);
-    }
+    if (isNaN(date.getTime())) return String(value);
 
     return new Intl.DateTimeFormat("en-IN", {
       timeZone: "Asia/Kolkata",
@@ -374,193 +167,385 @@
     }).format(date);
   }
 
+  function render() {
+    const d = state.data;
 
-  function isEnabled(value) {
-    return value === true ||
-      String(value).toLowerCase() === "yes" ||
-      String(value).toLowerCase() === "true";
-  }
+    $("#playersCount").textContent = d.players.length;
+    $("#ordersCount").textContent = d.orders.length;
+    $("#newsCount").textContent =
+      d.news.filter(x => x.published).length;
+    $("#feedbackCount").textContent = d.feedback.length;
 
+    $("#overview").classList.toggle(
+      "hidden", state.tab !== "dashboard"
+    );
 
-  // =====================================
-  // BANNER TABLE
-  // =====================================
+    $("#contentForms").classList.toggle(
+      "hidden", !["news", "events"].includes(state.tab)
+    );
 
-  function renderBanners() {
-    const banners = state.data.banners || [];
+    $("#newsPanel").classList.toggle(
+      "hidden", state.tab !== "news"
+    );
 
-    if (!banners.length) {
-      $("#tableArea").innerHTML = `
-        <div class="empty">
-          No banners created yet. Use the form below to schedule your first banner.
-        </div>`;
+    $("#eventPanel").classList.toggle(
+      "hidden", state.tab !== "events"
+    );
+
+    $("#bannerForms").classList.toggle(
+      "hidden", state.tab !== "banners"
+    );
+
+    const title = {
+      dashboard: "Dashboard",
+      players: "Players",
+      orders: "Orders",
+      news: "News",
+      events: "Events",
+      feedback: "Feedback",
+      logs: "Admin Logs",
+      banners: "Scheduled Banners"
+    };
+
+    $("#tableTitle").textContent = title[state.tab] || "Dashboard";
+
+    if (state.tab === "dashboard") {
+      $("#tableArea").innerHTML =
+        '<div class="empty">Select a section from the sidebar to manage records.</div>';
       return;
     }
 
-    let html = `
-      <table>
-        <thead>
-          <tr>
-            <th>TITLE</th>
-            <th>START (IST)</th>
-            <th>END (IST)</th>
-            <th>PRIORITY</th>
-            <th>STATUS</th>
-            <th>ACTIONS</th>
-          </tr>
-        </thead>
-        <tbody>`;
+    if (state.tab === "banners") {
+      renderBanners();
+      return;
+    }
 
-    banners.forEach(b => {
-      const enabled = isEnabled(b.Enabled);
+    renderTable();
+  }
 
-      html += `
-        <tr>
-          <td>${esc(b.Title)}</td>
-          <td>${esc(formatDate(b.StartAt))}</td>
-          <td>${esc(formatDate(b.EndAt))}</td>
-          <td>${esc(b.Priority)}</td>
-          <td>
-            <span class="pill">
-              ${enabled ? "Enabled" : "Disabled"}
-            </span>
-          </td>
-          <td>
-            <div class="form-actions">
-              <button
-                class="btn small"
-                data-banner-edit="${esc(b.BannerID)}"
-                type="button">
-                EDIT
-              </button>
+  function renderTable() {
+    const key = state.tab;
+    const rows = key === "logs"
+      ? state.data.adminLogs
+      : state.data[key];
 
-              <button
-                class="btn small"
-                data-banner-toggle="${esc(b.BannerID)}"
-                data-enabled="${enabled ? "true" : "false"}"
-                type="button">
-                ${enabled ? "DISABLE" : "ENABLE"}
-              </button>
+    const headers = columns[key];
 
-              <button
-                class="btn small danger"
-                data-banner-delete="${esc(b.BannerID)}"
-                type="button">
-                DELETE
-              </button>
-            </div>
-          </td>
-        </tr>`;
+    if (!rows || !rows.length) {
+      $("#tableArea").innerHTML =
+        '<div class="empty">No records available yet.</div>';
+      return;
+    }
+
+    let html = "<table><thead><tr>";
+
+    headers.forEach(h => {
+      html += `<th>${esc(h.replaceAll("_", " "))}</th>`;
+    });
+
+    if (["players", "orders", "feedback"].includes(key)) {
+      html += "<th>ACTION</th>";
+    }
+
+    html += "</tr></thead><tbody>";
+
+    rows.forEach(row => {
+      html += "<tr>";
+
+      headers.forEach(h => {
+        let value = row[h];
+
+        if (h === "created_at" || h === "event_date") {
+          value = formatDate(value);
+        }
+
+        if (typeof value === "boolean") {
+          value = value ? "Yes" : "No";
+        }
+
+        html += `<td>${esc(value)}</td>`;
+      });
+
+      if (key === "players") {
+        html += `<td><button class="btn small" data-edit-player="${esc(row.id)}">EDIT STATS</button></td>`;
+      }
+
+      if (key === "orders") {
+        html += `<td>
+          <select data-order="${esc(row.id)}">
+            ${["Pending", "Processing", "Completed", "Cancelled"].map(x =>
+              `<option ${row.order_status === x ? "selected" : ""}>${x}</option>`
+            ).join("")}
+          </select>
+        </td>`;
+      }
+
+      if (key === "feedback") {
+        html += `<td>
+          <select data-feedback="${esc(row.id)}">
+            ${["New", "Reviewed", "Resolved"].map(x =>
+              `<option ${row.status === x ? "selected" : ""}>${x}</option>`
+            ).join("")}
+          </select>
+        </td>`;
+      }
+
+      html += "</tr>";
     });
 
     html += "</tbody></table>";
-
     $("#tableArea").innerHTML = html;
 
+    $("#tableArea").querySelectorAll("[data-edit-player]").forEach(el => {
+      el.addEventListener("click", () => editPlayer(el.dataset.editPlayer));
+    });
 
-    $("#tableArea")
-      .querySelectorAll("[data-banner-edit]")
-      .forEach(el => {
-        el.addEventListener("click", () => {
-          editBanner(el.dataset.bannerEdit);
-        });
-      });
+    $("#tableArea").querySelectorAll("[data-order]").forEach(el => {
+      el.addEventListener("change", () => updateOrder(el.dataset.order, el.value));
+    });
 
-
-    $("#tableArea")
-      .querySelectorAll("[data-banner-toggle]")
-      .forEach(el => {
-        el.addEventListener("click", () => {
-          toggleBanner(
-            el.dataset.bannerToggle,
-            el.dataset.enabled === "true"
-          );
-        });
-      });
-
-
-    $("#tableArea")
-      .querySelectorAll("[data-banner-delete]")
-      .forEach(el => {
-        el.addEventListener("click", () => {
-          deleteBanner(el.dataset.bannerDelete);
-        });
-      });
+    $("#tableArea").querySelectorAll("[data-feedback]").forEach(el => {
+      el.addEventListener("change", () => updateFeedback(el.dataset.feedback, el.value));
+    });
   }
 
+  async function editPlayer(id) {
+    const player = state.data.players.find(x => String(x.id) === String(id));
+    if (!player) return;
 
-  // =====================================
-  // BANNER FORM HELPERS
-  // =====================================
+    const kills = prompt("Kills", player.kills);
+    if (kills === null) return;
+
+    const deaths = prompt("Deaths", player.deaths);
+    if (deaths === null) return;
+
+    const hearts = prompt("Hearts", player.hearts);
+    if (hearts === null) return;
+
+    const status = prompt("Status", player.status);
+    if (status === null) return;
+
+    const values = [kills, deaths, hearts];
+
+    if (values.some(x => !/^\d+$/.test(String(x)) || Number(x) > 1000000)) {
+      message("#globalMsg", "Stats must be valid non-negative numbers.", true);
+      return;
+    }
+
+    try {
+      const { error } = await db
+        .from("player_profiles")
+        .update({
+          kills: Number(kills),
+          deaths: Number(deaths),
+          hearts: Number(hearts),
+          status: status.trim()
+        })
+        .eq("id", id);
+
+      if (error) throw error;
+
+      await logAction(`Updated player stats: ${player.username}`);
+      await load();
+
+    } catch (error) {
+      message("#globalMsg", friendlyError(error), true);
+    }
+  }
+
+  async function updateOrder(id, status) {
+    try {
+      const { error } = await db
+        .from("orders")
+        .update({ order_status: status })
+        .eq("id", id);
+
+      if (error) throw error;
+
+      await logAction(`Updated order ${id}: ${status}`);
+      await load();
+
+    } catch (error) {
+      message("#globalMsg", friendlyError(error), true);
+    }
+  }
+
+  async function updateFeedback(id, status) {
+    try {
+      const { error } = await db
+        .from("feedback")
+        .update({ status })
+        .eq("id", id);
+
+      if (error) throw error;
+
+      await logAction(`Updated feedback ${id}: ${status}`);
+      await load();
+
+    } catch (error) {
+      message("#globalMsg", friendlyError(error), true);
+    }
+  }
+
+  async function saveNews(e) {
+    e.preventDefault();
+
+    try {
+      const { error } = await db.from("news").insert({
+        title: $("#newsTitle").value.trim(),
+        description: $("#newsDescription").value.trim(),
+        published: $("#newsPublished").checked
+      });
+
+      if (error) throw error;
+
+      e.target.reset();
+      await logAction("Created news article");
+      message("#newsMsg", "News created successfully.");
+      await load();
+
+    } catch (error) {
+      message("#newsMsg", friendlyError(error), true);
+    }
+  }
+
+  async function saveEvent(e) {
+    e.preventDefault();
+
+    try {
+      const { error } = await db.from("events").insert({
+        title: $("#eventTitle").value.trim(),
+        description: $("#eventDescription").value.trim(),
+        event_date: new Date($("#eventDate").value).toISOString(),
+        status: $("#eventStatus").value
+      });
+
+      if (error) throw error;
+
+      e.target.reset();
+      await logAction("Created event");
+      message("#eventMsg", "Event created successfully.");
+      await load();
+
+    } catch (error) {
+      message("#eventMsg", friendlyError(error), true);
+    }
+  }
+
+  function toISTInput(value) {
+    if (!value) return "";
+
+    const date = new Date(value);
+    if (isNaN(date.getTime())) return "";
+
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(date);
+
+    const p = {};
+    parts.forEach(x => p[x.type] = x.value);
+
+    return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+  }
+
+  function istToISO(value) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
+    if (!match) throw new Error("Invalid banner date.");
+
+    const [, y, m, d, h, min] = match;
+    return new Date(Date.UTC(
+      Number(y), Number(m) - 1, Number(d),
+      Number(h) - 5, Number(min) - 30
+    )).toISOString();
+  }
+
+  function isEnabled(value) {
+    return value === true || String(value).toLowerCase() === "true";
+  }
+
+  function renderBanners() {
+    const rows = state.data.banners;
+
+    if (!rows.length) {
+      $("#tableArea").innerHTML =
+        '<div class="empty">No scheduled banners yet. Create one below.</div>';
+      return;
+    }
+
+    let html = `<table><thead><tr>
+      <th>TITLE</th><th>START (IST)</th><th>END (IST)</th>
+      <th>PRIORITY</th><th>STATUS</th><th>ACTIONS</th>
+    </tr></thead><tbody>`;
+
+    rows.forEach(b => {
+      html += `<tr>
+        <td>${esc(b.title)}</td>
+        <td>${esc(formatDate(b.start_at))}</td>
+        <td>${esc(formatDate(b.end_at))}</td>
+        <td>${esc(b.priority)}</td>
+        <td><span class="pill">${isEnabled(b.enabled) ? "Enabled" : "Disabled"}</span></td>
+        <td><div class="form-actions">
+          <button class="btn small" data-banner-edit="${b.id}">EDIT</button>
+          <button class="btn small" data-banner-toggle="${b.id}">${isEnabled(b.enabled) ? "DISABLE" : "ENABLE"}</button>
+          <button class="btn small danger" data-banner-delete="${b.id}">DELETE</button>
+        </div></td>
+      </tr>`;
+    });
+
+    $("#tableArea").innerHTML = html + "</tbody></table>";
+
+    $("#tableArea").querySelectorAll("[data-banner-edit]").forEach(el => {
+      el.addEventListener("click", () => editBanner(el.dataset.bannerEdit));
+    });
+
+    $("#tableArea").querySelectorAll("[data-banner-toggle]").forEach(el => {
+      el.addEventListener("click", () => toggleBanner(el.dataset.bannerToggle));
+    });
+
+    $("#tableArea").querySelectorAll("[data-banner-delete]").forEach(el => {
+      el.addEventListener("click", () => deleteBanner(el.dataset.bannerDelete));
+    });
+  }
 
   function resetBannerForm() {
     $("#bannerForm").reset();
-
     $("#bannerId").value = "";
     $("#bannerPriority").value = "0";
     $("#bannerEnabled").checked = true;
-
-    $("#bannerFormTitle").textContent =
-      "Create Scheduled Banner";
-
-    $("#bannerSubmitBtn").textContent =
-      "SAVE BANNER";
-
+    $("#bannerFormTitle").textContent = "Create Scheduled Banner";
+    $("#bannerSubmitBtn").textContent = "SAVE BANNER";
     $("#bannerCancelBtn").classList.add("hidden");
-
     $("#bannerImagePreview").style.display = "none";
     $("#bannerImagePreview").removeAttribute("src");
-
     message("#bannerMsg", "");
   }
 
-
   function editBanner(id) {
-    const banner = (state.data.banners || []).find(
-      b => String(b.BannerID) === String(id)
-    );
+    const b = state.data.banners.find(x => String(x.id) === String(id));
+    if (!b) return;
 
-    if (!banner) return;
+    $("#bannerId").value = b.id;
+    $("#bannerTitle").value = b.title || "";
+    $("#bannerDescription").value = b.description || "";
+    $("#bannerImageURL").value = b.image_url || "";
+    $("#bannerButton1Text").value = b.button1_text || "";
+    $("#bannerButton1URL").value = b.button1_url || "";
+    $("#bannerButton2Text").value = b.button2_text || "";
+    $("#bannerButton2URL").value = b.button2_url || "";
+    $("#bannerStartAt").value = toISTInput(b.start_at);
+    $("#bannerEndAt").value = toISTInput(b.end_at);
+    $("#bannerPriority").value = b.priority ?? 0;
+    $("#bannerEnabled").checked = isEnabled(b.enabled);
 
-    $("#bannerId").value = banner.BannerID;
-    $("#bannerTitle").value = banner.Title || "";
-    $("#bannerDescription").value = banner.Description || "";
-    $("#bannerImageURL").value = banner.ImageURL || "";
-
-    $("#bannerButton1Text").value = banner.Button1Text || "";
-    $("#bannerButton1URL").value = banner.Button1URL || "";
-
-    $("#bannerButton2Text").value = banner.Button2Text || "";
-    $("#bannerButton2URL").value = banner.Button2URL || "";
-
-    $("#bannerStartAt").value = toISTInput(banner.StartAt);
-    $("#bannerEndAt").value = toISTInput(banner.EndAt);
-
-    $("#bannerPriority").value = banner.Priority ?? 0;
-    $("#bannerEnabled").checked = isEnabled(banner.Enabled);
-
-    $("#bannerFormTitle").textContent =
-      "Edit Scheduled Banner";
-
-    $("#bannerSubmitBtn").textContent =
-      "UPDATE BANNER";
-
+    $("#bannerFormTitle").textContent = "Edit Scheduled Banner";
+    $("#bannerSubmitBtn").textContent = "UPDATE BANNER";
     $("#bannerCancelBtn").classList.remove("hidden");
 
     updateBannerPreview();
-
-    $("#bannerForms").scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-
-    message("#bannerMsg", "Editing selected banner.");
+    $("#bannerForms").scrollIntoView({ behavior: "smooth" });
   }
-
-
-  // =====================================
-  // BANNER IMAGE PREVIEW
-  // =====================================
 
   function updateBannerPreview() {
     const url = $("#bannerImageURL").value.trim();
@@ -569,336 +554,170 @@
     img.style.display = "none";
     img.removeAttribute("src");
 
-    if (!url || !/^https:\/\//i.test(url)) {
-      return;
-    }
+    if (!/^https:\/\//i.test(url)) return;
 
-    img.onload = () => {
-      img.style.display = "block";
-    };
-
-    img.onerror = () => {
-      img.style.display = "none";
-    };
-
+    img.onload = () => img.style.display = "block";
+    img.onerror = () => img.style.display = "none";
     img.src = url;
   }
-
-
-  // =====================================
-  // SAVE / UPDATE BANNER
-  // =====================================
 
   async function saveBanner(e) {
     e.preventDefault();
 
     const id = $("#bannerId").value;
 
-    const payload = {
-      action: id ? "updateBanner" : "addBanner",
-      token: state.token,
-
-      bannerId: id,
-
-      title: $("#bannerTitle").value.trim(),
-      description: $("#bannerDescription").value.trim(),
-      imageURL: $("#bannerImageURL").value.trim(),
-
-      button1Text: $("#bannerButton1Text").value.trim(),
-      button1URL: $("#bannerButton1URL").value.trim(),
-
-      button2Text: $("#bannerButton2Text").value.trim(),
-      button2URL: $("#bannerButton2URL").value.trim(),
-
-      startAt: $("#bannerStartAt").value,
-      endAt: $("#bannerEndAt").value,
-
-      priority: Number($("#bannerPriority").value),
-      enabled: $("#bannerEnabled").checked
-    };
-
-    if (!payload.startAt || !payload.endAt) {
-      message("#bannerMsg", "Start and end date are required.", true);
-      return;
-    }
-
-    if (new Date(payload.endAt) <= new Date(payload.startAt)) {
-      message("#bannerMsg", "End time must be after start time.", true);
-      return;
-    }
-
-    if (!/^https:\/\//i.test(payload.imageURL)) {
-      message("#bannerMsg", "Image URL must start with HTTPS.", true);
-      return;
-    }
-
     try {
+      const start = istToISO($("#bannerStartAt").value);
+      const end = istToISO($("#bannerEndAt").value);
+
+      if (new Date(end) <= new Date(start)) {
+        throw new Error("End time must be after start time.");
+      }
+
+      const imageURL = $("#bannerImageURL").value.trim();
+
+      if (!/^https:\/\//i.test(imageURL)) {
+        throw new Error("Image URL must use HTTPS.");
+      }
+
+      const payload = {
+        title: $("#bannerTitle").value.trim(),
+        description: $("#bannerDescription").value.trim(),
+        image_url: imageURL,
+        button1_text: $("#bannerButton1Text").value.trim(),
+        button1_url: $("#bannerButton1URL").value.trim(),
+        button2_text: $("#bannerButton2Text").value.trim(),
+        button2_url: $("#bannerButton2URL").value.trim(),
+        start_at: start,
+        end_at: end,
+        priority: Number($("#bannerPriority").value),
+        enabled: $("#bannerEnabled").checked
+      };
+
+      if (!payload.title || !payload.priority.toString()) {
+        throw new Error("Please complete the required fields.");
+      }
+
       $("#bannerSubmitBtn").disabled = true;
+      message("#bannerMsg", "Saving banner...");
 
-      message("#bannerMsg", "Saving banner…");
+      let result;
 
-      await api(payload);
+      if (id) {
+        result = await db.from("banners").update(payload).eq("id", id);
+      } else {
+        result = await db.from("banners").insert(payload);
+      }
+
+      if (result.error) throw result.error;
 
       resetBannerForm();
-
-      message("#globalMsg", "Banner saved successfully.");
-
+      await logAction(id ? "Updated banner" : "Created banner");
       await load();
+      message("#bannerMsg", "Banner saved successfully.");
 
-    } catch (err) {
-      message("#bannerMsg", err.message, true);
-
+    } catch (error) {
+      message("#bannerMsg", friendlyError(error), true);
     } finally {
       $("#bannerSubmitBtn").disabled = false;
     }
   }
 
-
-  // =====================================
-  // ENABLE / DISABLE BANNER
-  // =====================================
-
-  async function toggleBanner(id, currentlyEnabled) {
-    const banner = (state.data.banners || []).find(
-      b => String(b.BannerID) === String(id)
-    );
-
-    if (!banner) return;
+  async function toggleBanner(id) {
+    const b = state.data.banners.find(x => String(x.id) === String(id));
+    if (!b) return;
 
     try {
-      await api({
-        action: "updateBanner",
-        token: state.token,
-        bannerId: id,
-        enabled: !currentlyEnabled
-      });
+      const { error } = await db.from("banners")
+        .update({ enabled: !isEnabled(b.enabled) })
+        .eq("id", id);
 
-      message(
-        "#globalMsg",
-        currentlyEnabled
-          ? "Banner disabled."
-          : "Banner enabled."
-      );
+      if (error) throw error;
 
+      await logAction(`Changed banner status: ${b.title}`);
       await load();
 
-    } catch (err) {
-      message("#globalMsg", err.message, true);
+    } catch (error) {
+      message("#globalMsg", friendlyError(error), true);
     }
   }
 
-
-  // =====================================
-  // DELETE BANNER
-  // =====================================
-
   async function deleteBanner(id) {
-    const banner = (state.data.banners || []).find(
-      b => String(b.BannerID) === String(id)
-    );
+    const b = state.data.banners.find(x => String(x.id) === String(id));
+    if (!b) return;
 
-    if (!banner) return;
+    if (!confirm(`Delete banner "${b.title}"?`)) return;
 
-    if (!confirm(
-      `Delete banner "${banner.Title}"? This cannot be undone.`
-    )) {
+    try {
+      const { error } = await db.from("banners").delete().eq("id", id);
+      if (error) throw error;
+
+      await logAction(`Deleted banner: ${b.title}`);
+      resetBannerForm();
+      await load();
+
+    } catch (error) {
+      message("#globalMsg", friendlyError(error), true);
+    }
+  }
+
+  async function initialize() {
+    if (!db) {
+      showLogin();
+      message("#loginMsg", "Supabase client not found. Check js/supabase.js.", true);
+      return;
+    }
+
+    $("#loginForm").addEventListener("submit", login);
+    $("#logoutBtn").addEventListener("click", logout);
+    $("#refreshBtn").addEventListener("click", load);
+    $("#newsForm").addEventListener("submit", saveNews);
+    $("#eventForm").addEventListener("submit", saveEvent);
+    $("#bannerForm").addEventListener("submit", saveBanner);
+    $("#bannerCancelBtn").addEventListener("click", resetBannerForm);
+    $("#bannerResetBtn").addEventListener("click", resetBannerForm);
+    $("#bannerImageURL").addEventListener("input", updateBannerPreview);
+
+    $("#tabs").addEventListener("click", e => {
+      const button = e.target.closest("[data-tab]");
+      if (!button) return;
+
+      state.tab = button.dataset.tab;
+
+      $("#tabs").querySelectorAll(".tab").forEach(el => {
+        el.classList.toggle("active", el === button);
+      });
+
+      render();
+    });
+
+    const { data } = await db.auth.getSession();
+    const session = data.session;
+
+    if (!session) {
+      showLogin();
       return;
     }
 
     try {
-      await api({
-        action: "deleteBanner",
-        token: state.token,
-        bannerId: id
-      });
+      await verifyAdmin(session.user);
+      state.user = session.user;
+      showApp();
+      await load();
+    } catch (error) {
+      await db.auth.signOut();
+      showLogin();
+      message("#loginMsg", friendlyError(error), true);
+    }
 
-      message("#globalMsg", "Banner deleted successfully.");
-
-      if ($("#bannerId").value === id) {
-        resetBannerForm();
+    db.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") {
+        state.user = null;
+        showLogin();
       }
-
-      await load();
-
-    } catch (err) {
-      message("#globalMsg", err.message, true);
-    }
-  }
-
-
-  // =====================================
-  // EXISTING ADMIN ACTIONS
-  // =====================================
-
-  async function update(payload) {
-    try {
-      await api({
-        ...payload,
-        token: state.token
-      });
-
-      message("#globalMsg", "Saved successfully.");
-
-      await load();
-
-    } catch (e) {
-      message("#globalMsg", e.message, true);
-    }
-  }
-
-
-  function editPlayer(id) {
-    const p = (state.data.players || []).find(
-      x => String(x.PlayerID) === String(id)
-    );
-
-    if (!p) return;
-
-    const kills = prompt("Kills", p.Kills ?? 0);
-    if (kills === null) return;
-
-    const deaths = prompt("Deaths", p.Deaths ?? 0);
-    if (deaths === null) return;
-
-    const hearts = prompt("Hearts", p.Hearts ?? 10);
-    if (hearts === null) return;
-
-    const status = prompt(
-      "Status (Active / Banned)",
-      p.Status || "Active"
-    );
-
-    if (status === null) return;
-
-    update({
-      action: "updatePlayer",
-      playerId: id,
-      Kills: kills,
-      Deaths: deaths,
-      Hearts: hearts,
-      Status: status
     });
   }
 
-
-  // =====================================
-  // LOGOUT
-  // =====================================
-
-  function logout(show = true) {
-    state.token = "";
-
-    sessionStorage.removeItem("falconAdminToken");
-
-    showLogin();
-
-    if (show) {
-      message("#loginMsg", "Logged out.");
-    }
-  }
-
-
-  // =====================================
-  // EVENT LISTENERS
-  // =====================================
-
-  $("#loginForm").addEventListener("submit", login);
-
-  $("#logoutBtn").addEventListener("click", () => logout());
-
-  $("#refreshBtn").addEventListener("click", load);
-
-
-  $("#tabs").addEventListener("click", e => {
-    const b = e.target.closest("[data-tab]");
-
-    if (!b) return;
-
-    state.tab = b.dataset.tab;
-
-    $("#tabs")
-      .querySelectorAll(".tab")
-      .forEach(x => {
-        x.classList.toggle("active", x === b);
-      });
-
-    render();
-  });
-
-
-  // NEWS FORM
-  $("#newsForm").addEventListener("submit", async e => {
-    e.preventDefault();
-
-    try {
-      await api({
-        action: "addNews",
-        token: state.token,
-        title: $("#newsTitle").value,
-        description: $("#newsDescription").value,
-        published: $("#newsPublished").checked
-      });
-
-      e.target.reset();
-
-      message("#newsMsg", "News added.");
-
-      await load();
-
-    } catch (err) {
-      message("#newsMsg", err.message, true);
-    }
-  });
-
-
-  // EVENT FORM
-  $("#eventForm").addEventListener("submit", async e => {
-    e.preventDefault();
-
-    try {
-      await api({
-        action: "addEvent",
-        token: state.token,
-        title: $("#eventTitle").value,
-        description: $("#eventDescription").value,
-        date: $("#eventDate").value,
-        status: $("#eventStatus").value
-      });
-
-      e.target.reset();
-
-      message("#eventMsg", "Event added.");
-
-      await load();
-
-    } catch (err) {
-      message("#eventMsg", err.message, true);
-    }
-  });
-
-
-  // BANNER FORM
-  $("#bannerForm").addEventListener("submit", saveBanner);
-
-  $("#bannerCancelBtn").addEventListener("click", resetBannerForm);
-
-  $("#bannerResetBtn").addEventListener("click", resetBannerForm);
-
-  $("#bannerImageURL").addEventListener(
-    "input",
-    updateBannerPreview
-  );
-
-
-  // =====================================
-  // INITIALIZE
-  // =====================================
-
-  if (state.token) {
-    showApp();
-    load();
-  } else {
-    showLogin();
-  }
+  initialize();
 
 })();
