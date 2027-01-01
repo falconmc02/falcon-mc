@@ -1,29 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head>
+
 <meta name="description" content="Discover community events and tournaments for Falcon MC Lifesteal SMP.">
 <link rel="canonical" href="https://falconmc02.github.io/falcon-mc/events.html">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Falcon MC">
 <meta property="og:title" content="Falcon MC Events | Community Tournaments">
 <meta property="og:description" content="Falcon MC community events.">
 <meta property="og:url" content="https://falconmc02.github.io/falcon-mc/events.html">
 <meta property="og:image" content="https://falconmc02.github.io/falcon-mc/assets/falcon-logo.png">
+
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Falcon MC Events | Community Tournaments">
 <meta name="twitter:description" content="Falcon MC community events.">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080706">
+
 <title>Falcon MC Events | Community Tournaments</title>
+
 <link rel="icon" href="assets/falcon-logo.jpg">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/nether-inferno.css">
+
 </head>
+
 <body>
+
 <div class="topline"></div>
 
 <header class="header">
+
   <a class="brand" href="index.html">
     <img src="assets/falcon-logo.jpg" alt="Falcon MC logo">
     <span>
@@ -49,30 +59,37 @@
     <a href="staff.html">STAFF</a>
     <a class="discord-nav" href="https://discord.gg/CxnbXHZHGv" target="_blank" rel="noopener noreferrer">DISCORD ↗</a>
   </nav>
+
 </header>
 
 <main>
+
   <section class="page-hero">
     <h1 class="page-title">COMMUNITY EVENTS</h1>
     <p>FALCON MC · NETHER INFERNO NETWORK</p>
   </section>
 
   <section class="section">
+
     <div class="section-head">
       <div>
         <span class="kicker">COMPETE · WIN · REPEAT</span>
         <h2>FALCON <span>EVENTS</span></h2>
       </div>
+
       <p>Official tournaments, KOTH and community events.</p>
     </div>
 
     <div id="eventFeed" class="p2-grid p2-empty" aria-live="polite">
       Loading Falcon MC events...
     </div>
+
   </section>
+
 </main>
 
 <footer class="footer">
+
   <a class="brand" href="index.html">
     <img src="assets/falcon-logo.jpg" alt="">
     <span>
@@ -80,9 +97,15 @@
       <small>LIFESTEAL NETWORK</small>
     </span>
   </a>
+
   <p>Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Microsoft.</p>
+
   <small>© <span id="year"></span> FALCON MC</small>
-  <a class="footer-discord" href="https://discord.gg/CxnbXHZHGv" target="_blank" rel="noopener noreferrer">JOIN OUR DISCORD COMMUNITY ↗</a>
+
+  <a class="footer-discord" href="https://discord.gg/CxnbXHZHGv" target="_blank" rel="noopener noreferrer">
+    JOIN OUR DISCORD COMMUNITY ↗
+  </a>
+
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
@@ -91,81 +114,83 @@
 <script src="js/main.js"></script>
 <script src="js/phase2.js"></script>
 
+<!-- SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+<!-- DYNAMIC EVENTS FROM SUPABASE -->
 <script>
-// Public events feed from the Falcon MC Google Apps Script.
-const FALCON_EVENTS_API = "https://script.google.com/macros/s/AKfycbxS8TD3Eu7Xm2WgGN3lnOiK4pLtnXL_QT-U9W5ZVYNRwZUCljkZiMbBBwSUSDSzGFc9/exec";
 
 async function loadFalconEvents() {
+
   const feed = document.getElementById("eventFeed");
+
   if (!feed) return;
 
+  feed.textContent = "Loading Falcon MC events...";
+
   try {
-    const response = await fetch(FALCON_EVENTS_API + "?action=events", {
-      cache: "no-store"
-    });
 
-    if (!response.ok) {
-      throw new Error("Events request failed: " + response.status);
+    if (!window.supabaseClient) {
+      throw new Error("Supabase client not initialized.");
     }
 
-    const result = await response.json();
+    const now = new Date().toISOString();
 
-    // The API returns { success: true, events: [...] }.
-    if (!result || result.success !== true || !Array.isArray(result.events)) {
-      throw new Error(
-        (result && result.error) || "Events API returned an unexpected response"
-      );
-    }
+    const { data, error } = await window.supabaseClient
+      .from("events")
+      .select("title, description, event_date, status")
+      .gte("event_date", now)
+      .order("event_date", { ascending: true });
 
-    const events = result.events;
+    if (error) throw error;
+
     feed.replaceChildren();
 
-    if (events.length === 0) {
+    if (!data || data.length === 0) {
+
       feed.classList.add("p2-empty");
-      feed.textContent = "No events are available yet. Check back soon!";
+      feed.textContent = "No upcoming events are available yet. Check back soon!";
+
       return;
     }
 
     feed.classList.remove("p2-empty");
 
-    events.slice().reverse().forEach(item => {
+    data.forEach(item => {
+
       const card = document.createElement("article");
       card.className = "p2-card";
 
       const status = document.createElement("span");
       status.className = "p2-tag";
-      status.textContent = item.Status || "Upcoming";
+      status.textContent = item.status || "Upcoming";
 
       const title = document.createElement("h3");
-      title.textContent = item.Title || "Falcon MC Event";
+      title.textContent = item.title || "Falcon MC Event";
 
       const description = document.createElement("p");
-      description.textContent = item.Description || "";
+      description.textContent = item.description || "";
 
       card.append(status, title, description);
 
-      if (item.Date) {
+      if (item.event_date) {
+
         const date = document.createElement("p");
         date.className = "event-date";
 
-        const rawDate = String(item.Date);
-        const parts = rawDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-
-        const parsed = parts
-          ? new Date(
-              Number(parts[1]),
-              Number(parts[2]) - 1,
-              Number(parts[3])
-            )
-          : new Date(rawDate);
+        const parsed = new Date(item.event_date);
 
         date.textContent = "DATE · " + (
           isNaN(parsed.getTime())
-            ? rawDate
-            : parsed.toLocaleDateString("en-IN", {
+            ? item.event_date
+            : parsed.toLocaleString("en-IN", {
                 day: "numeric",
                 month: "short",
-                year: "numeric"
+                year: "numeric",
+                hour: "numeric",
+                minute: "2-digit",
+                timeZone: "Asia/Kolkata"
               })
         );
 
@@ -173,19 +198,26 @@ async function loadFalconEvents() {
       }
 
       feed.appendChild(card);
+
     });
 
   } catch (error) {
+
     console.error("Falcon MC events loading error:", error);
 
     feed.replaceChildren();
     feed.classList.add("p2-empty");
+
     feed.textContent =
       "Events could not be loaded right now. Please refresh the page later.";
+
   }
+
 }
 
 loadFalconEvents();
+
 </script>
+
 </body>
 </html>
